@@ -1,7 +1,7 @@
 {
   "reviewedOn": "2026-10-04",
   "appVersion": "1.0.5",
-  "note": "Targeted v2 paycycle review on 2026-10-16: updated setup/getting-started; pay-rules and changing-rules remain accurate. Other source reviews retain the recorded baseline; v2 release pending. Targeted follow-up and report review: updated audit-results and evidence-and-reports; v2 not yet released. Targeted local agreement import review on 2026-10-16; updated setup, source evidence, deletion and backup guidance; remaining ledger/history/pay/work/billing/support instructions unchanged. Not a full-site release review. Targeted v2 benefits review on 2026-10-16: new fund/period, source, revision and report guide; updated backup, privacy and history scope. Not a full-site release review. Region-change recovery re-reviewed: valid inputs reformat exactly; partial input remains unchanged and blocks preview until corrected. Scoped cleanup now accepts benefits reports. Targeted device-local activity review on October 16: documented opt-out, exact manual diagnostic preview/Files export, activity-only clear, retention and exclusion from financial backups. Usage days can be personal; no global conversion evidence. Other public steps unchanged. Targeted v2 voice review on October 16: explicit typed/voice reading, selected work date/timezone, required break facts, reviewed proposal and separate final save; temporary audio/permissions/local-only fallback documented. Physical microphone/recognition accuracy is not yet proven. Targeted October 17 protected-backup review: optional per-copy protection, separate password acknowledgement, unlock before replacement preview, no password recovery, legacy compatibility, existing provider-delivery limits. Cross-device and Android/PWA restoration remain distinct evidence. Targeted October 17 precision review: exact seconds through cent rounding; affected active checks require re-review, original closed estimates/revisions remain frozen, explicit closed review appends current-precision comparison. No legal coverage or recovered-money claim. Targeted duration presentation review: clock quantities use minute/second duration labels with hourly rate units; approximate display is marked and never feeds money calculations. Paystub-hour entry/comparison remains distinct. Targeted October17 native crew candidate review: existing mapped public steps unchanged; new candidate Files/adoption instructions remain internal pending native runtime, provider and visual acceptance. This is not a complete public-guide release review. Targeted October17 weekly correction: v2 candidate guidance for exact 168-hour boundary and remuneration classification; no automatic audit clearance or native runtime approval. Targeted October 17 assessment-v4/schema9 review: active weekly re-review, retained earlier comparisons, recorded historical PDF scope and no shortfall marketing from Needs review. Candidate native execution remains pending; no complete release/guide approval. Targeted October18 assessment5/schema10 review: exact base-time evidence for premium-only money lines, explicit active re-review and retained producer4 receipts; native execution and release approval remain pending. Targeted October18 native crew guide: documented the candidate Files workflow, status beside each action and fixed imported scope; ordinary manual changes remain available. Physical/cross-device and release acceptance remain pending. Targeted October 19 native follow-up review: audit-results, evidence-and-reports, and backup-and-restore now describe optional saved-line references, exact-revision report scope, explicit report opt-in, and schema-10 migration without inferred links. This is not a full-site or release-candidate freshness review. Targeted October 19 v3 copy review (iOS 1.1.0 candidate): welcome headline/CTA, Overtime and premiums vs Advanced rules sections, Possible difference / No difference within compared items / Unable to verify result titles, paystub-period-mismatch message and report title; getting-started, pay-rules, audit-results, troubleshooting and glossary updated. Screenshots in user-guide/data/screenshots.json predate this copy and must be recaptured before release; not a release approval. Targeted October 20 Dynamic Type layout re-review: Today work-row content now keeps intrinsic vertical size and audit status aligns to the top when its unchanged scope text wraps; getting-started, recording-work and audit-results instructions remain accurate. Release screenshot recapture is still pending. Targeted October 22 guide-freshness review: Today switches to an inline title at accessibility sizes; Settings purchase/backup rows and local diagnostic disclosures wrap without changing control names, data flows or user steps; the Crew Rules Files type now has one explicit .linepayrules extension and the reviewed guide still matches. No guide copy change was needed. This is not a full-site or release review. Targeted October 23 full-candidate review: typed work-description instructions, unavailable microphone capture, Lineman Pay About label and optional-backup protection copy reconciled. Accessibility colors/geometry retain existing actions. This is not physical-device acceptance or a public 1.1.0 release. Targeted October 24 owner naming correction: Paycheck Audit replaces Lineman Pay on the home screen, Settings and About; support instructions reconciled. Subscription display names and technical identifiers stay unchanged. No publication claim.",
+  "note": "Targeted v2 paycycle review on 2026-10-16: updated setup/getting-started; pay-rules and changing-rules remain accurate. Other source reviews retain the recorded baseline; v2 release pending. Targeted follow-up and report review: updated audit-results and evidence-and-reports; v2 not yet released. Targeted local agreement import review on 2026-10-16; updated setup, source evidence, deletion and backup guidance; remaining ledger/history/pay/work/billing/support instructions unchanged. Not a full-site release review. Targeted v2 benefits review on 2026-10-16: new fund/period, source, revision and report guide; updated backup, privacy and history scope. Not a full-site release review. Region-change recovery re-reviewed: valid inputs reformat exactly; partial input remains unchanged and blocks preview until corrected. Scoped cleanup now accepts benefits reports. Targeted device-local activity review on October 16: documented opt-out, exact manual diagnostic preview/Files export, activity-only clear, retention and exclusion from financial backups. Usage days can be personal; no global conversion evidence. Other public steps unchanged. Targeted v2 voice review on October 16: explicit typed/voice reading, selected work date/timezone, required break facts, reviewed proposal and separate final save; temporary audio/permissions/local-only fallback documented. Physical microphone/recognition accuracy is not yet proven. Targeted October 17 protected-backup review: optional per-copy protection, separate password acknowledgement, unlock before replacement preview, no password recovery, legacy compatibility, existing provider-delivery limits. Cross-device and Android/PWA restoration remain distinct evidence. Targeted October 17 precision review: exact seconds through cent rounding; affected active checks require re-review, original closed estimates/revisions remain frozen, explicit closed review appends current-precision comparison. No legal coverage or recovered-money claim. Targeted duration presentation review: clock quantities use minute/second duration labels with hourly rate units; approximate display is marked and never feeds money calculations. Paystub-hour entry/comparison remains distinct. Targeted October17 native crew candidate review: existing mapped public steps unchanged; new candidate Files/adoption instructions remain internal pending native runtime, provider and visual acceptance. This is not a complete public-guide release review. Targeted October17 weekly correction: v2 candidate guidance for exact 168-hour boundary and remuneration classification; no automatic audit clearance or native runtime approval. Targeted October 17 assessment-v4/schema9 review: active weekly re-review, retained earlier comparisons, recorded historical PDF scope and no shortfall marketing from Needs review. Candidate native execution remains pending; no complete release/guide approval. Targeted October18 assessment5/schema10 review: exact base-time evidence for premium-only money lines, explicit active re-review and retained producer4 receipts; native execution and release approval remain pending. Targeted October18 native crew guide: documented the candidate Files workflow, status beside each action and fixed imported scope; ordinary manual changes remain available. Physical/cross-device and release acceptance remain pending. Targeted October 19 native follow-up review: audit-results, evidence-and-reports, and backup-and-restore now describe optional saved-line references, exact-revision report scope, explicit report opt-in, and schema-10 migration without inferred links. This is not a full-site or release-candidate freshness review. Targeted October 19 v3 copy review (iOS 1.1.0 candidate): welcome headline/CTA, Overtime and premiums vs Advanced rules sections, Possible difference / No difference within compared items / Unable to verify result titles, paystub-period-mismatch message and report title; getting-started, pay-rules, audit-results, troubleshooting and glossary updated. Screenshots in user-guide/data/screenshots.json predate this copy and must be recaptured before release; not a release approval. Targeted October 20 Dynamic Type layout re-review: Today work-row content now keeps intrinsic vertical size and audit status aligns to the top when its unchanged scope text wraps; getting-started, recording-work and audit-results instructions remain accurate. Release screenshot recapture is still pending. Targeted October 22 guide-freshness review: Today switches to an inline title at accessibility sizes; Settings purchase/backup rows and local diagnostic disclosures wrap without changing control names, data flows or user steps; the Crew Rules Files type now has one explicit .linepayrules extension and the reviewed guide still matches. No guide copy change was needed. This is not a full-site or release review. Targeted October 23 full-candidate review: typed work-description instructions, unavailable microphone capture, Lineman Pay About label and optional-backup protection copy reconciled. Accessibility colors/geometry retain existing actions. This is not physical-device acceptance or a public 1.1.0 release. Targeted October 24 owner naming correction: Paycheck Audit replaces Lineman Pay on the home screen, Settings and About; support instructions reconciled. Subscription display names and technical identifiers stay unchanged. No publication claim. Targeted October 22 portable financial transfer and source review: updated backup, privacy, history, profile, period, audit, report, field-review, limits and help instructions against exact mapped source blobs. Reviewed remaining rate/display/editor/commerce-refresh differences individually. The global October 4 full-site baseline/footer is retained: this targeted review is not a fresh complete-site or App Store release attestation. Existing v3 screenshot recapture, physical/provider, accessibility, native and release gates remain separate.",
   "sources": [
     {
       "path": "apps/ios/App/Sources/OnboardingFlowView.swift",
@@ -39,9 +39,9 @@
         "pay-rules",
         "changing-rules"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "08e2e1f94321ded82049d86b5fb469b36e869c18",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "disposition": "reviewed",
+      "blob": "962979b1a4b066ad2fe8a01249ba760964a7a5a1",
+      "reason": "Targeted October 22 portable candidate review: Reviewed four-step setup, ordinary change scopes and explicit portable adoption: material confirmations, rounding choices, copied work and separate default-off future-default choice. Updated pay-profile; ordinary getting-started/pay-rules/changing-rules steps unchanged. Removed text-size cap does not establish native accessibility acceptance. Follow-up AX5 source review: the selected Payroll timezone is displayed below its label in a wrapping Menu at accessibility sizes, with the same bound native Picker and full accessibility value; standard-size Picker and payroll timezone semantics remain unchanged. Existing setup/profile/rule-change instructions still match. Native AX5 acceptance remains pending. Follow-up Scope-menu source review: accessibility sizes stack the same Scope label and full wrapping selected value using AnyLayout; standard sizes keep a horizontal label. Menu choices, bindings, accessibility value, change scopes and save/confirmation logic are unchanged. Existing mapped guide steps still match; no guide wording change required. Native AX5 rendering and release screenshot recapture remain separate pending evidence. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/EntryDrafts.swift",
@@ -59,9 +59,9 @@
         "pay-profile",
         "troubleshooting"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "a6e71444e172b971bd313bd22ff511001526031b",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "disposition": "reviewed",
+      "blob": "c2fb0fde314b1e6fedfc4c3731593e9b0048f2c7",
+      "reason": "Targeted October 22 portable candidate review: Reviewed exact decimal hourly-rate rendering and updated pay-profile; payable totals retain currency rounding, entry separator/rejection troubleshooting remains unchanged. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/TodayView.swift",
@@ -71,7 +71,7 @@
       ],
       "disposition": "reviewed-no-guide-change",
       "blob": "30b798f16846bb58af6463bde363905b430156c8",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "reason": "Targeted October 22 portable candidate review: Reviewed the exact single intrinsic-height wrapping work-kind and hours label (PR132 d0e20b6 candidate). Getting-started and recording-work entry/edit actions and facts are unchanged. Existing first-shift screenshot predates v3 copy; recapture remains a release gate, not attested here. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/AddWorkView.swift",
@@ -79,8 +79,8 @@
         "recording-work"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "5dbef1f20ae4c7d7200ad46be643af9834ce1ae8",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "blob": "ad919cb8d42a5aa5fb80d1e7bcb729a4b9f71c7e",
+      "reason": "Targeted October 22 portable candidate review: Reviewed removal of the accessibility2 editor cap. Recording-work control names, clock facts, break confirmation and separate save remain unchanged; native AX5 acceptance remains separate. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/CalloutEntryWorkflow.swift",
@@ -97,8 +97,8 @@
         "recording-work"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "10ead96e1ef01ec64b9a844e654c28c5f5ece608",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "blob": "28446381cffb463a8d4d94eb1f4af7df6d6d553d",
+      "reason": "Targeted October 22 portable candidate review: Reviewed removal of editor text-size cap and addition of repeat.note automation identifier. Recording-work copy, DST choices and save/draft behavior remain unchanged. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/PayLedgerView.swift",
@@ -118,8 +118,8 @@
         "supported-rules"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "3de681ddf06fa6619ee3e196888e655c5e38c160",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "blob": "199296a0e0fc4ffe0368a4be77122babca160511",
+      "reason": "Targeted October 22 portable candidate review: Reviewed use of current-workspace profile for weekly suggestion, currency, timezone and invalidation, independently of future default. Pay-rules/supported-rules complete-week review steps and no automatic paycheck clearance remain accurate. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/HistoryView.swift",
@@ -127,9 +127,9 @@
         "history",
         "pay-periods"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "2c659bd73e3ed1f215a2823c9b53ae497f5b7444",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "disposition": "reviewed",
+      "blob": "53285f25c86bdabd5794760f0b09f565df343042",
+      "reason": "Targeted October 22 portable candidate review: Reviewed Imported financial evidence navigation; updated history with frozen source receipt scope and linked transfer guidance. Native history/period steps remain unchanged. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/PaystubImportView.swift",
@@ -138,9 +138,9 @@
         "confirming-fields",
         "paystub-layouts"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "bede500bd62eca42758d504ab8f9875f4af6ac4d",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "disposition": "reviewed",
+      "blob": "fff1022714c60a20fa820852eb8d06b34e3d0ad3",
+      "reason": "Targeted October 22 portable candidate review: Reviewed selected-period currency instead of future-default currency and removed text-size cap. Updated confirming-fields; importing-paychecks/paystub-layouts source selection and mapping steps remain accurate. Existing review screenshot must be recaptured for the release candidate. Follow-up accessibility-footer source review: identical action guidance and save-error text move into a scrolling section after Note at accessibility sizes; only the save action stays pinned. Standard-size layout, confirmation predicates, save/comparison logic and wording remain unchanged. Updated confirming-fields location instruction; importing-paychecks/paystub-layouts steps remain accurate. Native AX5 rerun is pending, not approved by this source review. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/AuditDetailView.swift",
@@ -176,9 +176,9 @@
       "guides": [
         "backup-and-restore"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "ee7571959088790cec79aa43fcbb1d2237a68c13",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "disposition": "reviewed",
+      "blob": "c814da79be0ed8e40427d2b08df97a173bde06db",
+      "reason": "Targeted October 22 portable candidate review: Reviewed password-required portable export, unlock/preview/separate replacement, frozen-receipt/work-snapshot counts and local/commerce exclusions. Updated backup-and-restore to distinguish complete iPhone backup from unsupported-kind-refusing transfer. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/SettingsView.swift",
@@ -188,9 +188,9 @@
         "support",
         "benefits"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "9b9f5653d6a17f2b5d4375e03ae4510947e56329",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "disposition": "reviewed",
+      "blob": "658bfb54ffea14341e4a92f4d17e3fc5570af0cf",
+      "reason": "Targeted October 22 portable candidate review: Reviewed Current workspace rules, Future default and unresolved-future-default notices plus precise rate display. Updated linked privacy/backup/profile guidance; Pro, support and benefits entry steps unchanged. No runtime or release approval inferred. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/AboutLinePayView.swift",
@@ -225,8 +225,8 @@
         "pro-and-billing"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "ff5914fa9548e1967074aa0cfddd785b69e64cad",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "blob": "b64095e1e658044c2e6eb6334707f99a7bdc5cf7",
+      "reason": "Targeted October 22 portable candidate review: Reviewed atomic complete billing-detail refresh, generation ownership, immediate entitlement revocation and clearing details on subscription identity changes. Pro-and-billing access, grace/retry/expired notices, Apple-controlled terms and user actions remain unchanged; no live commerce acceptance claimed. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/TrialReminder.swift",
@@ -311,7 +311,8 @@
         "backup-and-restore"
       ],
       "disposition": "reviewed",
-      "blob": "7c85932b732e5ddc9982a59a765d97dd8f0dcbda"
+      "blob": "1eca746af3c4018f6fe09a6738a8a3f6520f1f12",
+      "reason": "Targeted October 22 portable candidate review: Reviewed retained imported originals included in complete backup and filename remapping on restore; updated backup guidance. Portable transfer and complete native backup remain distinct."
     },
     {
       "path": "apps/ios/App/Sources/EvidenceReceiptView.swift",
@@ -327,9 +328,9 @@
       "guides": [
         "evidence-and-reports"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "85187d02b84b08cc0adf00f0a521343bd9e63460",
-      "reason": "1.2.0 localization (2026-12-11): visible English strings wrapped in String(localized:) for the 33-language catalog; English wording, navigation and behavior unchanged, so no guide instruction changes."
+      "disposition": "reviewed",
+      "blob": "572e756b2bf22c5b8dafc0d4f8b114ae3679576e",
+      "reason": "Targeted October 22 portable candidate review: Reviewed exact hourly-rate explanations in component captions and rule snapshot. Updated evidence-and-reports; report scope and source/follow-up opt-ins unchanged; existing screenshot recapture and native PDF release acceptance remain separate. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/BenefitAuditEditorView.swift",
@@ -479,9 +480,9 @@
         "privacy-and-deletion",
         "backup-and-restore"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "4906854170cc9f5cf4252b9a67093ca7380ea5be",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "disposition": "reviewed",
+      "blob": "1aa9d05af5a96112bc59b1de7494e3e8427760bd",
+      "reason": "Targeted October 22 portable candidate review: Reviewed explicit protected financial export with whole-state inventory and retained evidence reads before write. Updated backup/privacy guidance; no automatic network or synchronization path introduced. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/VoiceWorkProposal.swift",
@@ -529,7 +530,8 @@
         "privacy-and-deletion"
       ],
       "disposition": "reviewed",
-      "blob": "94600b9ae1eed91ea6b4e5295d20627ed78cdde5"
+      "blob": "21a22a5b6a4b407a0ea25add27cd98e34489de37",
+      "reason": "Targeted October 22 portable candidate review: Reviewed protected portable export and complete-payload format dispatch before restore preview. Updated backup/privacy guidance; native complete backup remains fallback, failed format/integrity checks do not offer subset import. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/CalculationRevisionPolicy.swift",
@@ -547,9 +549,9 @@
         "expected-pay",
         "audit-results"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "007921c6d0e9004a822474e8541972d93edd4117",
-      "reason": "Targeted October 19 review: imported follow-ups now reject unknown or cross-revision comparison references; guide-described worker steps and audit meanings are unchanged."
+      "disposition": "reviewed",
+      "blob": "e9f332b605375263c35396eae1553a22abb2efda",
+      "reason": "Targeted October 22 portable candidate review: Reviewed imported typed-state validation and current-owner identity checks distinct from future default. Audit-results now distinguishes frozen receipts from new native calculations; expected-pay meaning unchanged."
     },
     {
       "path": "apps/ios/App/Sources/AuditAssessment.swift",
@@ -577,8 +579,8 @@
         "crew-rule-drafts"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "e2541229a706afde992c8b6419903a0b7a06d160",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "blob": "2f86e2f08167b5ec1913fc218a72d859b8107e3f",
+      "reason": "Targeted October 22 portable candidate review: Reviewed precise confirmed hourly-rate display only. Crew-rule draft permission, amount omission, explicit preparation/future scope and Files steps remain unchanged; no expanded transfer or source approval claim. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/PaycheckResolutionView.swift",
@@ -607,9 +609,9 @@
         "audit-results",
         "evidence-and-reports"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "d8d80923fdbb3eb3955b817f7ed776b36a6d727f",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "disposition": "reviewed",
+      "blob": "757b6194ead6209507c87bf0b424b7beedb2f0b5",
+      "reason": "Targeted October 22 portable candidate review: Reviewed schema12 imported typed archive, identities, originals, adoptions and optional current-workspace owner with legacy defaults. Updated backup/audit/evidence guidance; migration/native/release gates remain separate. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged."
     },
     {
       "path": "apps/ios/App/Sources/AppModel.swift",
@@ -617,18 +619,59 @@
         "audit-results",
         "evidence-and-reports"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "9332930875a1e8ecc818b668b549d0c671c97173",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "disposition": "reviewed",
+      "blob": "96c0070de220c892267ac0c97aa616f8bd252995",
+      "reason": "Targeted October 22 portable candidate review: Reviewed separate current profile/future default, explicit adopted copied work and confirmations, inherited weekly references, generic-profile-edit refusal, closure without inventing future rules and preserved originals. Updated audit/evidence/profile/period guidance; no source engine/legal certification inferred. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
-      "path": "apps/ios/App/Sources/CrewRuleSharingAvailability.swift",
+      "path": "apps/ios/App/Sources/PortableStateMapping.swift",
       "guides": [
-        "crew-rule-drafts"
+        "backup-and-restore",
+        "privacy-and-deletion",
+        "pay-profile"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "51d18061203a920f9290afc187648494fae8254a",
-      "reason": "October 24 owner release scope: crew-rule sharing hidden and view guarded until native Files QA; development guide clearly marked unavailable; ordinary manual rule editing and saved records unchanged."
+      "disposition": "reviewed",
+      "blob": "8bf96d2b033e6e3876523c4ddde177426319f116",
+      "reason": "Targeted October 22 portable candidate review: Whole-state refusal, exact activation capability versus preserved unknown evidence, independent current/future contexts, retained original validation and re-export behavior reviewed against transfer/profile guidance. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
+    },
+    {
+      "path": "apps/ios/App/Sources/NativePortableStateWriter.swift",
+      "guides": [
+        "backup-and-restore",
+        "history"
+      ],
+      "disposition": "reviewed",
+      "blob": "9f22ff4d7b27b80090b75be980c471adffe68a28",
+      "reason": "Targeted October 22 portable candidate review: Native financial writer reviewed: agreement/unsupported saved records and legacy assessment refusal, frozen rule/work/receipt mappings, original attachment retention and precise unknown-field markers. Guidance describes narrow transfer scope rather than complete parity. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
+    },
+    {
+      "path": "apps/ios/App/Sources/PortableReceiptEvidenceView.swift",
+      "guides": [
+        "history",
+        "audit-results",
+        "pay-profile"
+      ],
+      "disposition": "reviewed",
+      "blob": "16b1ddc7a254cc5b183f9041aae7bbb254441265",
+      "reason": "Targeted October 22 portable candidate review: Reviewed original-result/producer/engine/scope/amount/reason disclosures, read-only work snapshots, landing and explicit new-confirmed-copy actions; no recalculation or legal certification claimed. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
+    },
+    {
+      "path": "apps/ios/App/Sources/PortableAdoptionSetupView.swift",
+      "guides": [
+        "pay-profile"
+      ],
+      "disposition": "reviewed",
+      "blob": "60cbf5f7c4914ae5b38970ffe3ca8f9900d4d135",
+      "reason": "Targeted October 22 portable candidate review: Reviewed source-context proposals and no-current-snapshot message; confirmation and native copying remain explicit and original evidence stays unchanged. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
+    },
+    {
+      "path": "apps/ios/App/Sources/BackupArchive.swift",
+      "guides": [
+        "backup-and-restore"
+      ],
+      "disposition": "reviewed",
+      "blob": "5e3f8b19d1b8cfb73afda0405e874c136d73c586",
+      "reason": "Targeted October 22 portable candidate review: Reviewed imported work-snapshot/period counts, original digest validation and unsupported-transfer error disclosure; complete native backup remains separate. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
     }
   ]
 }

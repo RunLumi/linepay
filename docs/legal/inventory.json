@@ -8,10 +8,11 @@
     "apps/ios/App/Resources/Assets.xcassets/LinePaycheckLogo.imageset/Contents.json": "3150826f0ed62748d052f037f65fa26af38dd19949c4a01dc7891e1a4d7716eb",
     "apps/ios/App/Resources/Assets.xcassets/LinePaycheckLogo.imageset/LinePaycheckLogo.png": "61110be652b87f654c831b0ffd316aacc2692aec165e4bf572ee6881200c27eb",
     "apps/ios/App/Resources/InfoPlist.xcstrings": "444edc4d759013d371d4e0ec0cdeb3feaba76fd50fd3793cd3fc22820f77c067",
-    "apps/ios/App/Resources/Localizable.xcstrings": "55343b2d22a17612837797a6d98c7fefd8d087b780860fe2a8f4324657009ec6",
+    "apps/ios/App/Resources/Localizable.xcstrings": "e7eeeec29bb5f83b4210c57a583e989e5ca209684fa5705a4cbf7a818bd4824c",
     "apps/ios/App/Resources/PrivacyInfo.xcprivacy": "528ab3fca910d2ac2f3ef256d5ea4c2327303a7a4a5efb9236987f3018e311f3",
+    "apps/ios/App/Resources/portable-state-schema-v1.json": "1c96624d4cb81e63bfcdc7874dde34e0404ae1eca8251e70125ae860d62b1bc7",
     "apps/ios/LinePay.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "0f8b5904e88e6d3ddc03068d6dae893ae25d13d43210eb5f3f658a7fc0aa9cf1",
     "apps/ios/Packages/LinePayDomain/Package.swift": "ae426d7f1b9fd425dc3ff83efffeffcfee0a723f181a8569c57d6676c2ff99d5",
-    "apps/ios/project.yml": "e7e94b3ef915ee595476d06845822494aac74614430d497462860cacd12ecb65"
+    "apps/ios/project.yml": "72122ce40c71e12944cd5902a8697641eacd588109b4448f60a803ffc52e3c69"
   }
 }

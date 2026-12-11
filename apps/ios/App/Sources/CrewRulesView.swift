@@ -80,7 +80,7 @@ struct CrewRulesView: View {
                                 Text(
                                     String(
                                         localized:
-                                            "Worker-confirmed rate: \(LinePayFormat.money(origin.adoption.hourlyRate))/hour"
+                                            "Worker-confirmed rate: \(LinePayFormat.rate(origin.adoption.hourlyRate))/hour"
                                     )
                                 )
                                 .monospacedDigit()
