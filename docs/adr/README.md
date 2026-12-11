@@ -47,3 +47,5 @@
 - [0032-weekly-zero-basis-allocation](0032-weekly-zero-basis-allocation.md)
 - [0033-paycheck-audit-display-brand](0033-paycheck-audit-display-brand.md)
 - [0034-portable-financial-state](0034-portable-financial-state.md)
+- [0035-android-confirmed-benefit-receipts](0035-android-confirmed-benefit-receipts.md)
+- [0036-android-confirmed-paycheck-lines](0036-android-confirmed-paycheck-lines.md)
