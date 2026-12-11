@@ -28,7 +28,7 @@ account, backend, network permission, ad/analytics SDK, or Android automatic bac
   only within the same scope. Schema 4 retains separate, replay-validated receipts and appended
   revisions through local storage and encrypted backups; wages and paycheck checks are unchanged.
   Caps, eligibility exceptions and remittance timing are not verified. See
-  [the receipt decision](../../docs/adr/0033-android-confirmed-benefit-receipts.md).
+  [the receipt decision](../../docs/adr/0035-android-confirmed-benefit-receipts.md).
 - The Files picker supports password-protected manual pay-data backup and an explicit review before
   replacing local data. Diagnostic export contains only opt-in coarse usage counts, not wages or
   pay dates.
