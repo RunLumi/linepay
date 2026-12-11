@@ -1,0 +1,47 @@
+{
+  "locale": "en-US",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Is your paycheck right?",
+      "caption": "Compare your paystub with the hours you worked.",
+      "qualifier": "Illustrative data · First paycheck check free · Pro for ongoing checks"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Know your pay before payday",
+      "caption": "Log shifts. See your expected gross pay.",
+      "qualifier": "Illustrative data"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Scan. Review. Compare.",
+      "caption": "Paystub figures read on your iPhone. You confirm each one.",
+      "qualifier": "Illustrative data"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Spot possible overtime gaps",
+      "caption": "Configured double time, checked line by line.",
+      "qualifier": "Illustrative data"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Every number explained",
+      "caption": "Trace each line to your work and your paystub.",
+      "qualifier": "Illustrative data"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Built for complex pay",
+      "caption": "Callout minimums, per diem and dated rules.",
+      "qualifier": "Illustrative data"
+    }
+  ]
+}

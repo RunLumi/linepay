@@ -128,7 +128,10 @@ final class SubscriptionStore {
             products = try await operations.loadProducts().sorted { rank($0.id) < rank($1.id) }
             errorMessage =
                 products.isEmpty
-                ? "App Store prices are unavailable. Your saved pay data remains accessible." : nil
+                ? String(
+                    localized:
+                        "App Store prices are unavailable. Your saved pay data remains accessible.")
+                : nil
             var trial: ProPlan.FreeTrial?
             if let annual = product(id: Self.yearlyProductID)?.subscription,
                 let offer = annual.introductoryOffer, offer.paymentMode == .freeTrial,
@@ -145,7 +148,10 @@ final class SubscriptionStore {
             products = []
             plans = []
             errorMessage =
-                "App Store prices could not be loaded. Verified access and saved pay data do not depend on this request."
+                String(
+                    localized:
+                        "App Store prices could not be loaded. Verified access and saved pay data do not depend on this request."
+                )
             LinePayLog.storeKit.error("Product metadata unavailable")
         }
     }
@@ -163,10 +169,12 @@ final class SubscriptionStore {
         isPro = entitled
         hasCheckedEntitlements = true
         // Never reject an entitlement just because its paid period expired: StoreKit includes grace.
-        notice = nil
-        renewalDate = nil
-        willAutoRenew = nil
-        isTrial = false
+        // StoreKit lookups suspend. Publish one complete status snapshot so concurrent
+        // refreshes never expose a temporary "not a trial" state during a live trial.
+        var nextNotice: String?
+        var nextRenewalDate: Date?
+        var nextWillAutoRenew: Bool?
+        var nextIsTrial = false
         for product in products {
             guard let subscription = product.subscription,
                 let statuses = try? await subscription.status
@@ -180,10 +188,10 @@ final class SubscriptionStore {
                 if entitled, transaction.revocationDate == nil, !transaction.isUpgraded,
                     status.state == .subscribed || status.state == .inGracePeriod
                 {
-                    renewalDate = transaction.expirationDate
-                    willAutoRenew = renewal.willAutoRenew
-                    isTrial = transaction.offer?.paymentMode == .freeTrial
-                    if isTrial {
+                    nextRenewalDate = transaction.expirationDate
+                    nextWillAutoRenew = renewal.willAutoRenew
+                    nextIsTrial = transaction.offer?.paymentMode == .freeTrial
+                    if nextIsTrial {
                         localActivity?.record(
                             .verifiedTrialObserved, once: .transaction(transaction.id))
                     } else if let price = transaction.price, price > 0 {
@@ -196,19 +204,37 @@ final class SubscriptionStore {
                 // StoreKit test device, so do not suppress the user-facing notice while
                 // Apple's signed status is already in grace.
                 if status.state == .inGracePeriod {
-                    notice =
-                        "Pro remains active during Apple's billing grace period. Review payment details in your App Store account."
+                    nextNotice =
+                        String(
+                            localized:
+                                "Pro remains active during Apple's billing grace period. Review payment details in your App Store account."
+                        )
                 } else if renewal.isInBillingRetry && !entitled {
-                    notice =
-                        "Apple is retrying subscription payment. Existing records remain available."
+                    nextNotice =
+                        String(
+                            localized:
+                                "Apple is retrying subscription payment. Existing records remain available."
+                        )
                 } else if status.state == .expired && !entitled {
-                    notice = "Pro has expired. Existing audits and work records remain available."
+                    nextNotice =
+                        String(
+                            localized:
+                                "Pro has expired. Existing audits and work records remain available."
+                        )
                 } else if status.state == .revoked && !entitled {
-                    notice =
-                        "The App Store entitlement is no longer active. Existing records remain available."
+                    nextNotice =
+                        String(
+                            localized:
+                                "The App Store entitlement is no longer active. Existing records remain available."
+                        )
                 }
             }
         }
+        guard generation == refreshGeneration else { return }
+        notice = nextNotice
+        renewalDate = nextRenewalDate
+        willAutoRenew = nextWillAutoRenew
+        isTrial = nextIsTrial
         // Only once Apple's signed status is known: a reminder about a trial that will no longer
         // bill (cancelled, or already converted) is noise.
         if observesStoreKit, renewalDate != nil, willAutoRenew == false || !isTrial {
@@ -222,7 +248,7 @@ final class SubscriptionStore {
 
     func purchase(productID: String) async -> Bool {
         guard purchasingEnabled else {
-            errorMessage = "Purchasing is disabled in this debug build."
+            errorMessage = String(localized: "Purchasing is disabled in this debug build.")
             return false
         }
         do {
@@ -241,43 +267,53 @@ final class SubscriptionStore {
                 errorMessage =
                     isPro
                     ? nil
-                    : "Apple verified the purchase; access is still refreshing. Restore purchases to check again."
+                    : String(
+                        localized:
+                            "Apple verified the purchase; access is still refreshing. Restore purchases to check again."
+                    )
                 return isPro
             case .unverified:
-                errorMessage = "The App Store could not verify the purchase."
+                errorMessage = String(localized: "The App Store could not verify the purchase.")
                 return false
             case .pending:
-                errorMessage = "This purchase is awaiting App Store approval."
+                errorMessage = String(localized: "This purchase is awaiting App Store approval.")
                 return false
             case .cancelled:
                 errorMessage = nil
                 return false
             case .unknown:
-                errorMessage = "The purchase could not be completed."
+                errorMessage = String(localized: "The purchase could not be completed.")
                 return false
             }
         } catch StoreKitError.userCancelled {
             errorMessage = nil
             return false
         } catch {
-            errorMessage = "The purchase could not be completed. Try again later."
+            errorMessage = String(
+                localized: "The purchase could not be completed. Try again later.")
             return false
         }
     }
     func restorePurchases() async {
         guard purchasingEnabled else {
-            errorMessage = "Purchasing is disabled in this debug build."
+            errorMessage = String(localized: "Purchasing is disabled in this debug build.")
             return
         }
         do {
             try await operations.synchronize()
             await refreshEntitlements()
-            errorMessage = isPro ? nil : "No active Pro purchase was found for this Apple account."
-            if isPro { notice = "LinePaycheck Pro restored." }
+            errorMessage =
+                isPro
+                ? nil
+                : String(localized: "No active Pro purchase was found for this Apple account.")
+            if isPro { notice = String(localized: "LinePaycheck Pro restored.") }
         } catch {
             await refreshEntitlements()
             errorMessage =
-                "Purchases could not be synchronized. Verified local entitlements were checked; your records are unchanged."
+                String(
+                    localized:
+                        "Purchases could not be synchronized. Verified local entitlements were checked; your records are unchanged."
+                )
         }
     }
     private func rank(_ id: String) -> Int { id == Self.yearlyProductID ? 0 : 1 }

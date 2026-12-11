@@ -10,7 +10,7 @@ struct OCRFieldProvenanceView: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("paystub.ocr-original-reading")
             LabeledContent(
-                "Source page",
+                String(localized: "Source page"),
                 value: (0..<10_000).contains(suggestion.region.page)
                     ? String(suggestion.region.page + 1) : "Unavailable"
             )
@@ -26,7 +26,10 @@ struct OCRFieldProvenanceView: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("paystub.ocr-confidence")
             Text(
-                "This score describes the original text recognition. It does not verify the amount, period or pay rule. Check the original before confirming."
+                String(
+                    localized:
+                        "This score describes the original text recognition. It does not verify the amount, period or pay rule. Check the original before confirming."
+                )
             )
             .font(.footnote)
             .foregroundStyle(LinePayColor.textSecondary)

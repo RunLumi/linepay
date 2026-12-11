@@ -17,11 +17,14 @@ struct EvidenceReceiptView: View {
                     Text(workKindTitle(entry.interval.kind)).font(.headline)
                     Text(LinePayFormat.shiftTimes(entry.interval))
                     LabeledContent(
-                        "Actual work",
+                        String(localized: "Actual work"),
                         value: LinePayFormat.workDuration(entry.interval.durationHours))
                     if let text = LinePayFormat.breakDuration(entry.interval) { Text(text) }
                     Text(
-                        "Payroll timezone: \(LinePayFormat.timeZoneName(entry.interval.timeZoneIdentifier))"
+                        String(
+                            localized:
+                                "Payroll timezone: \(LinePayFormat.timeZoneName(entry.interval.timeZoneIdentifier))"
+                        )
                     ).font(.footnote)
                     if !entry.note.isEmpty { Text(entry.note) }
                 } else {
@@ -35,23 +38,32 @@ struct EvidenceReceiptView: View {
                 if component.category == .calloutGuarantee, let rule = agreement.calloutMinimum {
                     LabeledContent(
                         "Minimum",
-                        value: "\(LinePayFormat.workDuration(rule.minimumHours)) paid equivalent")
+                        value: String(
+                            localized:
+                                "\(LinePayFormat.workDuration(rule.minimumHours)) paid equivalent"))
                     Text(
-                        "Actual clock time remains unchanged. The amount below is a derived top-up."
+                        String(
+                            localized:
+                                "Actual clock time remains unchanged. The amount below is a derived top-up."
+                        )
                     )
                     .font(.footnote)
                 }
                 if let hours = component.hours, component.multiplier != nil {
                     LabeledContent(
                         component.category == .calloutGuarantee
-                            ? "Additional paid equivalent" : "Worked time",
+                            ? String(localized: "Additional paid equivalent")
+                            : String(localized: "Worked time"),
                         value: LinePayFormat.workDuration(hours))
                     Text(componentFormula(component, fallbackRate: agreement.hourlyRate) ?? "")
                         .monospacedDigit().textSelection(.enabled)
                 }
                 LabeledContent("Rounded amount", value: LinePayFormat.money(component.amount))
                 Text(
-                    "Rounded to \(agreement.rounding.scale) decimal places using this rule snapshot."
+                    String(
+                        localized:
+                            "Rounded to \(agreement.rounding.scale) decimal places using this rule snapshot."
+                    )
                 )
                 .font(.footnote)
             }
@@ -76,7 +88,10 @@ struct RuleSnapshotSummary: View {
         LabeledContent("Rule version", value: agreement.version)
         if let timestamp = agreement.confirmedEpochSeconds {
             Text(
-                "Confirmed by you: \(Date(timeIntervalSince1970: TimeInterval(timestamp)).formatted(date: .abbreviated, time: .shortened))"
+                String(
+                    localized:
+                        "Confirmed by you: \(Date(timeIntervalSince1970: TimeInterval(timestamp)).formatted(date: .abbreviated, time: .shortened))"
+                )
             )
             .font(.footnote)
         } else {
@@ -117,7 +132,9 @@ struct RuleSourcesView: View {
                         Text(source.title).font(.headline)
                         Text(
                             source.ruleKey?.title
-                                ?? "Agreement-level reference; not verified for each rule"
+                                ?? String(
+                                    localized:
+                                        "Agreement-level reference; not verified for each rule")
                         )
                         .font(.footnote).foregroundStyle(LinePayColor.textSecondary)
                         if let section = source.section { Text(section) }
@@ -143,7 +160,10 @@ struct RuleSourcesView: View {
                             Link("Open source link", destination: url).frame(minHeight: 44)
                         }
                         Text(
-                            "Added by you. LinePaycheck has not independently verified this source."
+                            String(
+                                localized:
+                                    "Added by you. LinePaycheck has not independently verified this source."
+                            )
                         )
                         .font(.footnote)
                     }.padding(.vertical, 6)
@@ -151,7 +171,11 @@ struct RuleSourcesView: View {
             }
         }
         .linePayCanvas()
-        .navigationTitle(keys == nil ? "Rules used" : "Rule sources")
+        .navigationTitle(
+            keys == nil
+                ? String(localized: "Rules used")
+                : String(localized: "Rule sources")
+        )
         .navigationBarTitleDisplayMode(.inline)
     }
 }

@@ -1,4 +1,4 @@
-# ADR 0033: Android confirmed employer contribution receipts
+# ADR 0035: Android confirmed employer contribution receipts
 
 Status: accepted for implementation. October 22, 2026. Owner-authorized Android v2 scope;
 local-only data-flow decision remains binding.

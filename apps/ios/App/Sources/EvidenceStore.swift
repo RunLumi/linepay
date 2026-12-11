@@ -138,7 +138,8 @@ final class LocalEvidenceStore: EvidenceStoring {
     func unreferencedFiles(excluding filenames: Set<String>) throws -> [PaystubEvidence] {
         try ownedFiles().filter { !filenames.contains($0.lastPathComponent) }.map {
             PaystubEvidence(
-                storedFilename: $0.lastPathComponent, originalFilename: "Interrupted local import",
+                storedFilename: $0.lastPathComponent,
+                originalFilename: String(localized: "Interrupted local import"),
                 mediaType: "application/octet-stream", sourceKind: .file)
         }
     }

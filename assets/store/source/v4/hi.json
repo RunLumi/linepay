@@ -1,0 +1,47 @@
+{
+  "locale": "hi",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "क्या आपकी सैलरी सही है?",
+      "caption": "सैलरी स्लिप को अपने काम के घंटों से मिलाइए।",
+      "qualifier": "उदाहरण डेटा · पहली पे-स्लिप जाँच मुफ़्त · आगे की जाँच के लिए Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "पेडे से पहले जानें सैलरी",
+      "caption": "शिफ़्ट दर्ज करें, अनुमानित ग्रॉस सैलरी देखें।",
+      "qualifier": "उदाहरण डेटा"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "स्कैन। जाँच। तुलना।",
+      "caption": "आँकड़े iPhone पर पढ़े जाते हैं। पुष्टि आप करते हैं।",
+      "qualifier": "उदाहरण डेटा"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "ओवरटाइम में संभावित अंतर",
+      "caption": "सेट किया दोगुना रेट, हर लाइन की जाँच।",
+      "qualifier": "उदाहरण डेटा"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "हर संख्या की व्याख्या",
+      "caption": "हर लाइन को अपने काम और सैलरी स्लिप से जोड़ें।",
+      "qualifier": "उदाहरण डेटा"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "जटिल वेतन के लिए बना",
+      "caption": "कॉल-आउट न्यूनतम, दैनिक भत्ता और तारीख़ वाले नियम।",
+      "qualifier": "उदाहरण डेटा"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "locale": "nl-NL",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Klopt je loon?",
+      "caption": "Vergelijk je loonstrook met je gewerkte uren.",
+      "qualifier": "Illustratieve gegevens · Eerste check gratis · Pro voor verdere controles"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Weet je loon vóór betaaldag",
+      "caption": "Log je diensten. Zie je verwachte brutoloon.",
+      "qualifier": "Illustratieve gegevens"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Scan. Check. Vergelijk.",
+      "caption": "Bedragen gelezen op je iPhone. Jij bevestigt elk.",
+      "qualifier": "Illustratieve gegevens"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Mogelijke gaten in overwerk",
+      "caption": "Ingestelde dubbele toeslag, regel voor regel gecheckt.",
+      "qualifier": "Illustratieve gegevens"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Elk bedrag uitgelegd",
+      "caption": "Volg elke regel naar je werk en je loonstrook.",
+      "qualifier": "Illustratieve gegevens"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Gemaakt voor ingewikkeld loon",
+      "caption": "Oproepminima, dagvergoeding en regels met datum.",
+      "qualifier": "Illustratieve gegevens"
+    }
+  ]
+}

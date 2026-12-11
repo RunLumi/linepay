@@ -1,0 +1,47 @@
+{
+  "locale": "el",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Σωστός ο μισθός σου;",
+      "caption": "Σύγκρινε το εκκαθαριστικό με τις ώρες εργασίας.",
+      "qualifier": "Ενδεικτικά δεδομένα · Ο πρώτος έλεγχος δωρεάν · Pro για τους επόμενους ελέγχους"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Ξέρε τι θα πάρεις",
+      "caption": "Κατέγραψε βάρδιες. Δες τις αναμενόμενες μικτές αποδοχές.",
+      "qualifier": "Ενδεικτικά δεδομένα"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Σάρωσε. Έλεγξε. Σύγκρινε.",
+      "caption": "Τα ποσά διαβάζονται στο iPhone. Επιβεβαιώνεις εσύ.",
+      "qualifier": "Ενδεικτικά δεδομένα"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Πιθανές διαφορές στις υπερωρίες",
+      "caption": "Ρυθμισμένο διπλό ωρομίσθιο, έλεγχος γραμμή γραμμή.",
+      "qualifier": "Ενδεικτικά δεδομένα"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Κάθε ποσό εξηγημένο",
+      "caption": "Ακολούθησε κάθε γραμμή ως τη δουλειά και το εκκαθαριστικό.",
+      "qualifier": "Ενδεικτικά δεδομένα"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Φτιαγμένο για σύνθετες αμοιβές",
+      "caption": "Ελάχιστα κλήσης, ημερήσια έξοδα, κανόνες με ημερομηνία.",
+      "qualifier": "Ενδεικτικά δεδομένα"
+    }
+  ]
+}

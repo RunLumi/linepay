@@ -60,9 +60,13 @@ struct LiveAuditView: View {
             let difference = paid.assessment?.difference, difference.amount > 0
         {
             return
-                "This check found a possible difference of \(LinePayFormat.money(difference)). Pro checks every paycheck after this one."
+                String(
+                    localized:
+                        "This check found a possible difference of \(LinePayFormat.money(difference)). Pro checks every paycheck after this one."
+                )
         }
-        return "Your free check is used. Pro checks every paycheck after this one."
+        return
+            String(localized: "Your free check is used. Pro checks every paycheck after this one.")
     }
 }
 
@@ -74,8 +78,10 @@ struct AuditProOfferView: View {
     var body: some View {
         Group {
             Button(
-                subscriptionStore.annualTrialDuration.map { "Try Pro free for \($0)" }
-                    ?? "Check every paycheck with Pro"
+                subscriptionStore.annualTrialDuration.map {
+                    String(localized: "Try Pro free for \($0)")
+                }
+                    ?? String(localized: "Check every paycheck with Pro")
             ) { onViewPro() }
             .buttonStyle(LinePayPrimaryButtonStyle())
             .accessibilityIdentifier("audit.view-pro")
@@ -117,7 +123,10 @@ struct AuditDetailView: View {
                     if !presentation.isCurrent {
                         AuditStatusView(status: .needsReview)
                         Text(
-                            "This comparison needs a new review. Earlier audit revisions remain recorded."
+                            String(
+                                localized:
+                                    "This comparison needs a new review. Earlier audit revisions remain recorded."
+                            )
                         )
                         Text(presentation.explanation).font(.footnote)
                         if context.requiresAssessmentReview,
@@ -141,7 +150,7 @@ struct AuditDetailView: View {
                         AuditStatusView(status: .assessment(assessment))
                         if let difference = assessment.difference, difference.amount != 0 {
                             PayAmount(
-                                label: "Possible gross difference",
+                                label: String(localized: "Possible gross difference"),
                                 money: Money(
                                     amount: difference.amount.magnitude,
                                     currencyCode: difference.currencyCode),
@@ -150,8 +159,14 @@ struct AuditDetailView: View {
                             .accessibilityIdentifier("audit.difference")
                             Text(
                                 difference.amount > 0
-                                    ? "Your paystub shows less than the expected gross for the work and rules you confirmed."
-                                    : "Your paystub shows more than the expected gross. Check for work or pay lines that are not recorded here."
+                                    ? String(
+                                        localized:
+                                            "Your paystub shows less than the expected gross for the work and rules you confirmed."
+                                    )
+                                    : String(
+                                        localized:
+                                            "Your paystub shows more than the expected gross. Check for work or pay lines that are not recorded here."
+                                    )
                             )
                             .font(.subheadline)
                         }
@@ -160,7 +175,8 @@ struct AuditDetailView: View {
                         LineGapComparison(difference: assessment.difference)
                         Text(
                             assessment.scope == .grossOnly
-                                ? "Compared: gross total" : "Compared: confirmed lines"
+                                ? String(localized: "Compared: gross total")
+                                : String(localized: "Compared: confirmed lines")
                         )
                         .font(.footnote).accessibilityIdentifier("audit.scope")
                         Text(paid.confirmation?.grossBasis.title ?? "Gross basis not confirmed")
@@ -174,7 +190,10 @@ struct AuditDetailView: View {
                     } else {
                         AuditStatusView(status: .needsReview)
                         Text(
-                            "This older audit compared gross totals without recording their basis. Review the paycheck to create an evidence-aware revision; the original record is preserved."
+                            String(
+                                localized:
+                                    "This older audit compared gross totals without recording their basis. Review the paycheck to create an evidence-aware revision; the original record is preserved."
+                            )
                         )
                     }
                     if let onCorrect {
@@ -200,8 +219,11 @@ struct AuditDetailView: View {
                                     Text("Confirmed \(format(comparison.paid, comparison))")
                                     Text(
                                         comparison.differs
-                                            ? "Difference \(format(comparison.difference, comparison))"
-                                            : "No difference in this item"
+                                            ? String(
+                                                localized:
+                                                    "Difference \(format(comparison.difference, comparison))"
+                                            )
+                                            : String(localized: "No difference in this item")
                                     )
                                     .foregroundStyle(
                                         comparison.differs
@@ -226,7 +248,10 @@ struct AuditDetailView: View {
                         Button("Remove this original", role: .destructive) { showingRemove = true }
                     } else {
                         Text(
-                            "No original is available for this audit. Confirmed values are still retained."
+                            String(
+                                localized:
+                                    "No original is available for this audit. Confirmed values are still retained."
+                            )
                         )
                     }
                 }
@@ -240,7 +265,10 @@ struct AuditDetailView: View {
                         .linePayRowAction()
                         .accessibilityIdentifier("audit.export")
                     Text(
-                        "Preview a short PDF of this comparison before you share it. It contains sensitive pay data. Your records and exports stay available without Pro."
+                        String(
+                            localized:
+                                "Preview a short PDF of this comparison before you share it. It contains sensitive pay data. Your records and exports stay available without Pro."
+                        )
                     ).font(.footnote)
                 }
             }
@@ -264,7 +292,7 @@ struct AuditDetailView: View {
         .navigationTitle("Paycheck result").navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showingReport) { ReportSharingView(context: context) }
         .confirmationDialog(
-            "Delete this original from the device?", isPresented: $showingRemove,
+            String(localized: "Delete this original from the device?"), isPresented: $showingRemove,
             titleVisibility: .visible
         ) {
             Button("Remove original", role: .destructive) {
@@ -275,13 +303,16 @@ struct AuditDetailView: View {
             }
         } message: {
             Text(
-                "Every audit revision sharing this source loses access to the original. Confirmed amounts and calculation records remain. Copies you exported to Files are not removed."
+                String(
+                    localized:
+                        "Every audit revision sharing this source loses access to the original. Confirmed amounts and calculation records remain. Copies you exported to Files are not removed."
+                )
             )
         }
     }
     private func format(_ value: Decimal, _ comparison: PaycheckComparison) -> String {
         comparison.unit == .hours
-            ? "\(LinePayFormat.hours(value)) h"
+            ? String(localized: "\(LinePayFormat.hours(value)) h")
             : LinePayFormat.money(Money(amount: value, currencyCode: comparison.currencyCode))
     }
 }
@@ -292,25 +323,42 @@ struct PaycheckComparisonDetail: View {
     let comparison: PaycheckComparison
     var body: some View {
         List {
-            Section("This comparison") {
+            Section {
                 Text(comparison.field.title).font(.title2.bold())
-                LabeledContent("Expected", value: formatted(comparison.expected))
-                LabeledContent("Confirmed paid", value: formatted(comparison.paid))
-                LabeledContent("Difference", value: formatted(comparison.difference))
+                LabeledContent("Expected") {
+                    Text(formatted(comparison.expected))
+                        .foregroundStyle(LinePayColor.textPrimary).monospacedDigit()
+                }
+                LabeledContent("Confirmed paid") {
+                    Text(formatted(comparison.paid))
+                        .foregroundStyle(LinePayColor.textPrimary).monospacedDigit()
+                }
+                LabeledContent("Difference") {
+                    Text(formatted(comparison.difference))
+                        .foregroundStyle(LinePayColor.textPrimary).monospacedDigit()
+                }
+            } header: {
+                Text("This comparison").foregroundStyle(LinePayColor.textSecondary)
             }
             if let calculation = context.calculation {
-                Section("Only the work behind this line") {
+                Section {
                     let selected = calculation.components.filter {
                         comparison.componentIDs.contains($0.id)
                     }
                     if selected.isEmpty {
                         Text(
-                            "No applicable expected components. Check whether your recorded work or selected paystub layout is incomplete."
+                            String(
+                                localized:
+                                    "No applicable expected components. Check whether your recorded work or selected paystub layout is incomplete."
+                            )
                         )
                     }
                     ForEach(selected) { component in
                         NavigationLink(
-                            "\(componentTitle(component)): \(LinePayFormat.money(component.amount))"
+                            String(
+                                localized:
+                                    "\(componentTitle(component)): \(LinePayFormat.money(component.amount))"
+                            )
                         ) {
                             EvidenceReceiptView(
                                 component: component,
@@ -319,9 +367,12 @@ struct PaycheckComparisonDetail: View {
                                 work: context.workEntries, model: model)
                         }
                     }
+                } header: {
+                    Text("Only the work behind this line").foregroundStyle(
+                        LinePayColor.textSecondary)
                 }
             }
-            Section("Paystub evidence") {
+            Section {
                 if let paid = context.paystub {
                     Text("Confirmed \(comparison.field.title): \(formatted(comparison.paid))")
                         .monospacedDigit()
@@ -340,11 +391,17 @@ struct PaycheckComparisonDetail: View {
                         Text(text).font(.caption.monospaced()).textSelection(.enabled)
                     }
                 }
+            } header: {
+                Text("Paystub evidence").foregroundStyle(LinePayColor.textSecondary)
             }
             Section {
                 Text(
-                    "Check this line on your paystub or with payroll. A difference is not a determination of wages legally owed."
-                ).font(.footnote)
+                    String(
+                        localized:
+                            "Check this line on your paystub or with payroll. A difference is not a determination of wages legally owed."
+                    )
+                ).font(.footnote).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("audit.line-scope")
             }
         }
         .linePayCanvas()
@@ -352,7 +409,7 @@ struct PaycheckComparisonDetail: View {
     }
     private func formatted(_ value: Decimal) -> String {
         comparison.unit == .hours
-            ? "\(LinePayFormat.hours(value)) h"
+            ? String(localized: "\(LinePayFormat.hours(value)) h")
             : LinePayFormat.money(Money(amount: value, currencyCode: comparison.currencyCode))
     }
 }

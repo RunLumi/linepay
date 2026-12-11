@@ -331,6 +331,22 @@ final class PaydayJourneyTests: XCTestCase {
         tapContaining("Double-time pay")
         XCTAssertTrue(app.navigationBars["Double-time pay"].waitForExistence(timeout: 10))
         capture("store-v3-05-line-evidence")
+        if #available(iOS 26.0, *) {
+            try auditVisibleEvidenceContrast("amounts")
+            let scope = app.staticTexts["audit.line-scope"]
+            for _ in 0..<10 {
+                if scope.exists, scope.isHittable,
+                    scope.frame.minY >= app.navigationBars.firstMatch.frame.maxY,
+                    scope.frame.maxY <= app.tabBars.firstMatch.frame.minY
+                {
+                    break
+                }
+                dragContent(upBy: 0.15)
+            }
+            XCTAssertGreaterThanOrEqual(scope.frame.minY, app.navigationBars.firstMatch.frame.maxY)
+            XCTAssertLessThanOrEqual(scope.frame.maxY, app.tabBars.firstMatch.frame.minY)
+            try auditVisibleEvidenceContrast("scope-fully-visible")
+        }
         tapContaining("Overtime")
         XCTAssertTrue(app.navigationBars["Why this amount?"].waitForExistence(timeout: 10))
         capture("store-v3-05-alt-why-this-amount")
@@ -370,6 +386,107 @@ final class PaydayJourneyTests: XCTestCase {
         advanceSetupStep(to: "Step 3 of 4")
         dragContent(upBy: 0.62)
         capture("store-v3-06-advanced-rules")
+    }
+
+    /// Localized v4 store captures. Opt-in: `LINEPAY_STORE_CAPTURE=v4 LINEPAY_STORE_LANG=de`.
+    /// Navigation uses identifiers and tab positions only, so it works in every app language.
+    func testV4LocalizedStoreScreenshots() throws {
+        let environment = ProcessInfo.processInfo.environment
+        try XCTSkipUnless(
+            environment["LINEPAY_STORE_CAPTURE"] == "v4", "Store captures run only on request")
+        let language = environment["LINEPAY_STORE_LANG"] ?? "en"
+        let languageCode = language.split(separator: "-").first.map(String.init) ?? language
+        let locale = languageCode + "_US"  // Fixture pay is USD; keep its currency, localize text.
+
+        launch(scenario: "store-week-sourced", language: language, locale: locale)
+        tabAt(1)
+        tap("pay.open-audit")
+        XCTAssertTrue(
+            app.descendants(matching: .any)["audit.difference"].firstMatch
+                .waitForExistence(timeout: 10))
+        capture("store-v3-01-paycheck-result")
+        dragContent(upBy: 0.55)
+        dragContent(upBy: 0.48)
+        let doubleTime = app.buttons["audit.line.doubleTimePay"].firstMatch
+        XCTAssertTrue(doubleTime.waitForExistence(timeout: 5))
+        capture("store-v3-04-line-differences")
+        if !doubleTime.isHittable { scrollTo(doubleTime) }
+        doubleTime.tap()
+        XCTAssertTrue(
+            app.descendants(matching: .any)["audit.line-scope"].firstMatch
+                .waitForExistence(timeout: 10))
+        capture("store-v3-05-line-evidence")
+        app.terminate()
+
+        launch(scenario: "store-week", language: language, locale: locale)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10))
+        settle()
+        capture("store-v3-02-today")
+        app.terminate()
+
+        launch(scenario: "store-week-scan", language: language, locale: locale)
+        tabAt(1)
+        tap("pay.check-paycheck")
+        tap("paystub.resume")
+        XCTAssertTrue(app.textFields["paystub.inline.gross"].waitForExistence(timeout: 10))
+        capture("store-v3-03-scan-review")
+        app.terminate()
+
+        launch(scenario: "store-week-advanced", language: language, locale: locale)
+        tabAt(3)
+        tap("settings.edit-rules")
+        let next = app.buttons["pay-profile.continue"].firstMatch
+        for _ in 0..<2 {
+            XCTAssertTrue(next.waitForExistence(timeout: 8))
+            scrollTo(next)
+            next.tap()
+        }
+        settle()
+        dragContent(upBy: 0.62)
+        capture("store-v3-06-advanced-rules")
+    }
+
+    /// Paced walkthrough for App Store preview videos. The host records the Simulator screen; this test
+    /// attaches wall-clock marks so the recording can be trimmed to exactly the scripted span.
+    func testV4LocalizedAppPreviewWalkthrough() throws {
+        let environment = ProcessInfo.processInfo.environment
+        try XCTSkipUnless(
+            environment["LINEPAY_STORE_CAPTURE"] == "preview",
+            "Preview walkthroughs run only on request")
+        let language = environment["LINEPAY_STORE_LANG"] ?? "en"
+        let languageCode = language.split(separator: "-").first.map(String.init) ?? language
+        launch(scenario: "store-week-sourced", language: language, locale: languageCode + "_US")
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10))
+        settle()
+        let start = Date().timeIntervalSince1970
+        hold(3.0)
+        tabAt(1)
+        hold(2.0)
+        tap("pay.open-audit")
+        XCTAssertTrue(
+            app.descendants(matching: .any)["audit.difference"].firstMatch
+                .waitForExistence(timeout: 10))
+        hold(3.5)
+        dragContent(upBy: 0.55)
+        dragContent(upBy: 0.48)
+        let doubleTime = app.buttons["audit.line.doubleTimePay"].firstMatch
+        XCTAssertTrue(doubleTime.waitForExistence(timeout: 5))
+        hold(2.5)
+        if !doubleTime.isHittable { scrollTo(doubleTime) }
+        doubleTime.tap()
+        XCTAssertTrue(
+            app.descendants(matching: .any)["audit.line-scope"].firstMatch
+                .waitForExistence(timeout: 10))
+        hold(3.5)
+        let end = Date().timeIntervalSince1970
+        let mark = XCTAttachment(string: "\(start) \(end)")
+        mark.name = "preview-mark"
+        mark.lifetime = .keepAlways
+        add(mark)
+    }
+
+    private func hold(_ seconds: TimeInterval) {
+        _ = XCTWaiter.wait(for: [XCTestExpectation(description: "hold")], timeout: seconds)
     }
 
     func testCurrentAuditCanOpenItsCorrectionWithoutLosingNavigation() throws {
@@ -461,7 +578,7 @@ final class PaydayJourneyTests: XCTestCase {
         XCTAssertTrue(about.waitForExistence(timeout: 10))
         XCTAssertTrue(about.isHittable, "About navigation must remain reachable at large text")
         about.tap()
-        XCTAssertTrue(app.navigationBars["About LinePaycheck"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars["About Paycheck Audit"].waitForExistence(timeout: 10))
         capture("45-about")
         let guide = app.descendants(matching: .any)
             .matching(identifier: "settings.user-guide").firstMatch
@@ -664,11 +781,12 @@ final class PaydayJourneyTests: XCTestCase {
 
     private func launch(
         reset: Bool = true, scenario: String = "empty", commerce: Bool = false,
-        store: String? = nil, largeText: Bool = false
+        store: String? = nil, largeText: Bool = false, language: String = "en",
+        locale: String = "en_US"
     ) {
         app = XCUIApplication()
         app.launchArguments =
-            ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+            ["--ui-testing", "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
             + (reset ? ["--reset-ui-state"] : [])
         app.launchArguments += [
             "-UIPreferredContentSizeCategoryName",
@@ -689,6 +807,16 @@ final class PaydayJourneyTests: XCTestCase {
         XCTAssertGreaterThan(
             app.windows.firstMatch.frame.height, 600,
             "Supported iPhones must not use the legacy 320-by-480 launch window")
+    }
+    /// Selects a tab by position (0 Today, 1 Pay, 2 History, 3 Settings) for localized runs.
+    private func tabAt(_ index: Int) {
+        let element = app.tabBars.buttons.element(boundBy: index)
+        XCTAssertTrue(element.waitForExistence(timeout: 10))
+        element.tap()
+    }
+    /// Lets entrance animations finish before a store capture.
+    private func settle() {
+        _ = XCTWaiter.wait(for: [XCTestExpectation(description: "settle")], timeout: 1.5)
     }
     private func tab(_ label: String) {
         let element = app.tabBars.buttons[label]
@@ -814,6 +942,35 @@ final class PaydayJourneyTests: XCTestCase {
         XCTAssertEqual(app.buttons["paystub.audit"].label, "Compare with expected pay")
         tap("paystub.audit")
     }
+    private func auditVisibleEvidenceContrast(_ state: String) throws {
+        let top = app.navigationBars.firstMatch.frame.maxY
+        let bottom = app.tabBars.firstMatch.frame.minY
+        XCTAssertGreaterThan(bottom, top, "The evidence reading viewport must be present")
+        let viewport = CGRect(
+            x: 0, y: top, width: app.windows.firstMatch.frame.width, height: bottom - top)
+        try app.performAccessibilityAudit(for: .contrast) { [self] issue in
+            let details =
+                "Evidence contrast \(state): \(issue.compactDescription) / \(issue.detailedDescription) / \(issue.element?.debugDescription ?? "unmapped")"
+            print(details)
+            let report = XCTAttachment(string: details)
+            report.name = "evidence-contrast-\(state)"
+            report.lifetime = .keepAlways
+            add(report)
+            if let element = issue.element,
+                !app.navigationBars.descendants(matching: .any).allElementsBoundByIndex.contains(
+                    element),
+                !app.tabBars.descendants(matching: .any).allElementsBoundByIndex.contains(element),
+                !viewport.contains(element.frame)
+            {
+                print(
+                    "Evidence contrast outside reading viewport: \(element.frame), \(element.label)"
+                )
+                return true
+            }
+            return false
+        }
+    }
+
     private func capture(_ name: String) {
         let image = XCTAttachment(screenshot: app.screenshot())
         image.name = name

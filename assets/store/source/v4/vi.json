@@ -1,0 +1,47 @@
+{
+  "locale": "vi",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Lương của bạn đúng chưa?",
+      "caption": "So phiếu lương với số giờ bạn đã làm.",
+      "qualifier": "Dữ liệu minh họa · Kiểm tra lương đầu tiên miễn phí · Pro cho các lần kiểm tra tiếp theo"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Biết lương trước ngày nhận",
+      "caption": "Ghi ca làm. Xem lương gộp dự kiến.",
+      "qualifier": "Dữ liệu minh họa"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Quét. Xem lại. So sánh.",
+      "caption": "Số liệu đọc ngay trên iPhone. Bạn xác nhận từng dòng.",
+      "qualifier": "Dữ liệu minh họa"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Có thể lệch tiền tăng ca",
+      "caption": "Hệ số x2 đã cài, kiểm tra từng dòng.",
+      "qualifier": "Dữ liệu minh họa"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Mỗi con số đều rõ nguồn",
+      "caption": "Truy từng dòng về giờ làm và phiếu lương.",
+      "qualifier": "Dữ liệu minh họa"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Dành cho lương phức tạp",
+      "caption": "Mức tối thiểu khi gọi, công tác phí, quy tắc theo ngày.",
+      "qualifier": "Dữ liệu minh họa"
+    }
+  ]
+}

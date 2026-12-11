@@ -1,0 +1,47 @@
+{
+  "locale": "hu",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Rendben van a fizetésed?",
+      "caption": "Vesd össze a bérjegyzéket a ledolgozott órákkal.",
+      "qualifier": "Illusztratív adatok · Az első ellenőrzés ingyenes · További ellenőrzésekhez Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Tudd a bért fizetés előtt",
+      "caption": "Rögzítsd a műszakokat. Lásd a várható bruttót.",
+      "qualifier": "Illusztratív adatok"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Szkenneld. Nézd át. Hasonlítsd.",
+      "caption": "A számokat az iPhone olvassa. Te hagyod jóvá.",
+      "qualifier": "Illusztratív adatok"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Lehetséges túlóra-eltérések",
+      "caption": "A beállított dupla díj, soronként ellenőrizve.",
+      "qualifier": "Illusztratív adatok"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Minden szám magyarázattal",
+      "caption": "Kövesd a sort a munkádig és a bérjegyzékig.",
+      "qualifier": "Illusztratív adatok"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Összetett bérekhez",
+      "caption": "Készenléti minimum, napidíj és dátumhoz kötött szabályok.",
+      "qualifier": "Illusztratív adatok"
+    }
+  ]
+}

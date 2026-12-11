@@ -1,0 +1,47 @@
+{
+  "locale": "or-IN",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "ଆପଣଙ୍କ ବେତନ ଠିକ୍ ଅଛି କି?",
+      "caption": "ପେସ୍ଲିପ୍‌କୁ ଆପଣଙ୍କ କାମ ଘଣ୍ଟା ସହ ତୁଳନା କରନ୍ତୁ।",
+      "qualifier": "ଉଦାହରଣ ତଥ୍ୟ · ପ୍ରଥମ ପେସ୍ଲିପ୍ ଯାଞ୍ଚ ମାଗଣା · ପରବର୍ତ୍ତୀ ଯାଞ୍ଚ ପାଇଁ Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "ବେତନ ପୂର୍ବରୁ ଜାଣନ୍ତୁ",
+      "caption": "ସିଫ୍ଟ ଲେଖନ୍ତୁ, ଆଶା କରାଯାଇଥିବା ମୋଟ ବେତନ ଦେଖନ୍ତୁ।",
+      "qualifier": "ଉଦାହରଣ ତଥ୍ୟ"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "ସ୍କାନ୍। ଯାଞ୍ଚ। ତୁଳନା।",
+      "caption": "ସଂଖ୍ୟା iPhone ରେ ପଢ଼ାଯାଏ। ନିଶ୍ଚିତ ଆପଣ କରନ୍ତି।",
+      "qualifier": "ଉଦାହରଣ ତଥ୍ୟ"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "ଓଭରଟାଇମରେ ସମ୍ଭାବ୍ୟ ଅନ୍ତର",
+      "caption": "ସେଟ୍ ଦୁଇଗୁଣ ହାର, ପ୍ରତି ଧାଡ଼ି ଯାଞ୍ଚ।",
+      "qualifier": "ଉଦାହରଣ ତଥ୍ୟ"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "ପ୍ରତି ସଂଖ୍ୟାର ବ୍ୟାଖ୍ୟା",
+      "caption": "ପ୍ରତି ଧାଡ଼ିକୁ କାମ ଓ ପେସ୍ଲିପ୍ ସହ ଯୋଡ଼ନ୍ତୁ।",
+      "qualifier": "ଉଦାହରଣ ତଥ୍ୟ"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "ଜଟିଳ ବେତନ ପାଇଁ ତିଆରି",
+      "caption": "କଲ୍-ଆଉଟ୍ ନ୍ୟୂନତମ, ଦୈନିକ ଭତ୍ତା ଓ ତାରିଖ ନିୟମ।",
+      "qualifier": "ଉଦାହରଣ ତଥ୍ୟ"
+    }
+  ]
+}

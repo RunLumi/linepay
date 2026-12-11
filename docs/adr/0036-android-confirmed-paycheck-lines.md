@@ -1,4 +1,4 @@
-# ADR 0035: Android confirmed paycheck lines and hours
+# ADR 0036: Android confirmed paycheck lines and hours
 
 Status: accepted for bounded implementation. October 22, 2026. Native device and release evidence remain separate gates.
 

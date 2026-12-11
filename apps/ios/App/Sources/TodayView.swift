@@ -3,6 +3,7 @@ import SwiftUI
 
 struct TodayView: View {
     let model: AppModel
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     var onOpenHistory: () -> Void = {}
     var onOpenPay: () -> Void = {}
     @State private var showingAdd = false
@@ -19,7 +20,7 @@ struct TodayView: View {
                 if let active = model.activePeriod {
                     Section {
                         Text(
-                            "This pay period · "
+                            String(localized: "This pay period · ")
                                 + LinePayFormat.payPeriod(
                                     active.window,
                                     timeZoneIdentifier: model.currentTimeZoneIdentifier)
@@ -31,7 +32,7 @@ struct TodayView: View {
                                 .accessibilityIdentifier("today.no-work")
                         } else {
                             PayAmount(
-                                label: "Expected wages so far",
+                                label: String(localized: "Expected wages so far"),
                                 money: model.calculation?.expectedWages, prominent: true
                             )
                             .accessibilityIdentifier("today.expected-wages")
@@ -42,10 +43,15 @@ struct TodayView: View {
                             if let allowance = model.calculation?.expectedAllowances,
                                 allowance.amount > 0
                             {
-                                PayAmount(label: "Separate expected per diem", money: allowance)
+                                PayAmount(
+                                    label: String(localized: "Separate expected per diem"),
+                                    money: allowance)
                             }
                             Text(
-                                "\(LinePayFormat.workDuration(model.totalHours)) worked · \(model.workEntries.count) \(model.workEntries.count == 1 ? "shift" : "shifts")"
+                                String(
+                                    localized:
+                                        "\(LinePayFormat.workDuration(model.totalHours)) worked · \(model.workEntries.count) \(model.workEntries.count == 1 ? "shift" : "shifts")"
+                                )
                             )
                             .font(.footnote).monospacedDigit()
                         }
@@ -54,7 +60,7 @@ struct TodayView: View {
                         }
                         if !(active.agreement.unsupportedRuleNotes ?? "").isEmpty {
                             Label(
-                                "Some agreement rules are not configured",
+                                String(localized: "Some agreement rules are not configured"),
                                 systemImage: "exclamationmark.triangle"
                             ).foregroundStyle(LinePayColor.review)
                         }
@@ -87,7 +93,10 @@ struct TodayView: View {
                         }
                         if model.workDraft != nil {
                             Text(
-                                "Finish or discard your unsaved work draft before repeating, editing, or deleting another shift."
+                                String(
+                                    localized:
+                                        "Finish or discard your unsaved work draft before repeating, editing, or deleting another shift."
+                                )
                             )
                             .font(.footnote)
                             .foregroundStyle(LinePayColor.textSecondary)
@@ -100,7 +109,9 @@ struct TodayView: View {
                         }
                         if !model.workEntries.isEmpty {
                             Button(
-                                active.paystub == nil ? "Check paycheck" : "View paycheck result"
+                                active.paystub == nil
+                                    ? String(localized: "Check paycheck")
+                                    : String(localized: "View paycheck result")
                             ) {
                                 onOpenPay()
                             }
@@ -114,7 +125,10 @@ struct TodayView: View {
                     Section {
                         if model.workEntries.isEmpty {
                             Text(
-                                "Add each shift after you work it. The estimate updates as you go."
+                                String(
+                                    localized:
+                                        "Add each shift after you work it. The estimate updates as you go."
+                                )
                             )
                             .foregroundStyle(LinePayColor.textSecondary)
                         }
@@ -123,25 +137,14 @@ struct TodayView: View {
                                 editing = entry
                             } label: {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    ViewThatFits(in: .horizontal) {
-                                        HStack(alignment: .firstTextBaseline) {
-                                            Text(workKindTitle(entry.interval.kind))
-                                                .font(.headline)
-                                            Spacer(minLength: LinePaySpacing.compact)
-                                            Text(
-                                                "\(LinePayFormat.hours(entry.interval.durationHours)) h"
-                                            )
-                                            .font(.headline).monospacedDigit()
-                                        }
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text(workKindTitle(entry.interval.kind))
-                                                .font(.headline)
-                                            Text(
-                                                "\(LinePayFormat.hours(entry.interval.durationHours)) h"
-                                            )
-                                            .font(.headline).monospacedDigit()
-                                        }
-                                    }
+                                    Text(
+                                        String(
+                                            localized:
+                                                "\(workKindTitle(entry.interval.kind)) · \(LinePayFormat.hours(entry.interval.durationHours)) h"
+                                        )
+                                    )
+                                    .font(.headline).monospacedDigit()
+                                    .fixedSize(horizontal: false, vertical: true)
                                     Text(LinePayFormat.shiftTimes(entry.interval))
                                         .font(.subheadline)
                                     if let text = LinePayFormat.breakDuration(entry.interval) {
@@ -179,6 +182,7 @@ struct TodayView: View {
                     } header: {
                         Text("Work log")
                             .font(.headline)
+                            .accessibilityIdentifier("today.work-heading")
                             .textCase(nil)
                             .foregroundStyle(LinePayColor.textPrimary)
                             .accessibilityAddTraits(.isHeader)
@@ -187,7 +191,10 @@ struct TodayView: View {
                     Section {
                         Text("Ready for the next work period").font(.title2.bold())
                         Text(
-                            "Your last period is closed. Start the next one to keep logging shifts."
+                            String(
+                                localized:
+                                    "Your last period is closed. Start the next one to keep logging shifts."
+                            )
                         )
                         .foregroundStyle(LinePayColor.textSecondary)
                         Button("Start pay period") { showingStart = true }.buttonStyle(
@@ -210,6 +217,11 @@ struct TodayView: View {
             .listStyle(.plain)
             .linePayCanvas()
             .navigationTitle("Today")
+            .navigationBarTitleDisplayMode(
+                dynamicTypeSize.isAccessibilitySize
+                    ? .inline
+                    : .large
+            )
             .safeAreaInset(edge: .bottom) {
                 if let undo {
                     HStack {
@@ -250,14 +262,22 @@ struct TodayView: View {
         let pending = model.history.filter { $0.paystub == nil }
         guard let first = pending.first else { return nil }
         guard pending.count == 1 else {
-            return "\(pending.count) closed periods are waiting for their paychecks"
+            return String(
+                localized: "\(pending.count) closed periods are waiting for their paychecks")
         }
         return
-            "Add the paycheck for \(LinePayFormat.payPeriod(first.window, timeZoneIdentifier: model.timeZoneIdentifier(for: first)))"
+            String(
+                localized:
+                    "Add the paycheck for \(LinePayFormat.payPeriod(first.window, timeZoneIdentifier: model.timeZoneIdentifier(for: first)))"
+            )
     }
 
     private var workButtonTitle: String {
-        if model.workDraft?.templateSource != nil { return "Resume repeated shift" }
-        return model.workDraft != nil ? "Resume work draft" : "Add work"
+        if model.workDraft?.templateSource != nil {
+            return String(localized: "Resume repeated shift")
+        }
+        return model.workDraft != nil
+            ? String(localized: "Resume work draft")
+            : String(localized: "Add work")
     }
 }

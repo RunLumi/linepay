@@ -14,17 +14,17 @@ struct LineGapMark: View {
 extension PaystubField {
     var title: String {
         switch self {
-        case .periodStart: "Period starts"
-        case .periodEnd: "Period ends"
-        case .grossPay: "Gross pay"
-        case .regularHours: "Regular hours"
-        case .regularPay: "Regular pay"
-        case .overtimeHours: "Overtime hours"
-        case .overtimePay: "Overtime pay"
-        case .doubleTimeHours: "Double-time hours"
-        case .doubleTimePay: "Double-time pay"
-        case .calloutPay: "Callout guarantee"
-        case .perDiemPay: "Per diem"
+        case .periodStart: String(localized: "Period starts")
+        case .periodEnd: String(localized: "Period ends")
+        case .grossPay: String(localized: "Gross pay")
+        case .regularHours: String(localized: "Regular hours")
+        case .regularPay: String(localized: "Regular pay")
+        case .overtimeHours: String(localized: "Overtime hours")
+        case .overtimePay: String(localized: "Overtime pay")
+        case .doubleTimeHours: String(localized: "Double-time hours")
+        case .doubleTimePay: String(localized: "Double-time pay")
+        case .calloutPay: String(localized: "Callout guarantee")
+        case .perDiemPay: String(localized: "Per diem")
         }
     }
 }
@@ -32,13 +32,13 @@ extension PaystubField {
 extension PayRuleKey {
     var title: String {
         switch self {
-        case .base: "Base rate"
-        case .schedule: "Regular schedule"
-        case .weekday: "Weekday premium"
-        case .date: "Date premium"
-        case .dailyOvertime: "Daily overtime"
-        case .callout: "Callout minimum"
-        case .perDiem: "Per diem"
+        case .base: String(localized: "Base rate")
+        case .schedule: String(localized: "Regular schedule")
+        case .weekday: String(localized: "Weekday premium")
+        case .date: String(localized: "Date premium")
+        case .dailyOvertime: String(localized: "Daily overtime")
+        case .callout: String(localized: "Callout minimum")
+        case .perDiem: String(localized: "Per diem")
         }
     }
 }
@@ -46,36 +46,36 @@ extension PayRuleKey {
 extension PaystubGrossBasis {
     var title: String {
         switch self {
-        case .unconfirmed: "Not confirmed"
-        case .wagesOnly: "Wages only; per diem is separate"
-        case .wagesAndPerDiem: "Wages and per diem together"
+        case .unconfirmed: String(localized: "Not confirmed")
+        case .wagesOnly: String(localized: "Wages only; per diem is separate")
+        case .wagesAndPerDiem: String(localized: "Wages and per diem together")
         }
     }
 }
 extension PaystubLineLayout {
     var title: String {
         switch self {
-        case .unconfirmed: "Not confirmed"
-        case .fullRateBuckets: "Each line includes its full hourly pay"
-        case .basePlusPremium: "Base pay for all hours, plus premium-only lines"
+        case .unconfirmed: String(localized: "Not confirmed")
+        case .fullRateBuckets: String(localized: "Each line includes its full hourly pay")
+        case .basePlusPremium: String(localized: "Base pay for all hours, plus premium-only lines")
         }
     }
 }
 extension PaystubHoursBasis {
     var title: String {
         switch self {
-        case .unconfirmed: "Not confirmed"
-        case .actualWork: "Actual worked hours"
-        case .paidEquivalents: "Includes guaranteed paid hours"
+        case .unconfirmed: String(localized: "Not confirmed")
+        case .actualWork: String(localized: "Actual worked hours")
+        case .paidEquivalents: String(localized: "Includes guaranteed paid hours")
         }
     }
 }
 extension PaystubGuaranteeLayout {
     var title: String {
         switch self {
-        case .unconfirmed: "Not confirmed"
-        case .separateLine: "Separate callout guarantee line"
-        case .includedInHourlyLines: "Included in the hourly earnings lines"
+        case .unconfirmed: String(localized: "Not confirmed")
+        case .separateLine: String(localized: "Separate callout guarantee line")
+        case .includedInHourlyLines: String(localized: "Included in the hourly earnings lines")
         }
     }
 }
@@ -123,7 +123,11 @@ struct CheckSummaryRows: View {
             Text(LinePayFormat.money(assessment.paidGross)).monospacedDigit()
         }
         if let difference = assessment.difference, difference.amount != 0 {
-            LabeledContent(difference.amount > 0 ? "Paystub is lower by" : "Paystub is higher by") {
+            LabeledContent(
+                difference.amount > 0
+                    ? String(localized: "Paystub is lower by")
+                    : String(localized: "Paystub is higher by")
+            ) {
                 Text(
                     LinePayFormat.money(
                         Money(
@@ -141,19 +145,19 @@ struct CheckSummaryRows: View {
 struct ComparisonAmounts: View {
     let expected: Money?
     let paid: Money
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: 24) {
-                PayAmount(label: "Expected, same basis", money: expected)
-                    .fixedSize(horizontal: true, vertical: true)
-                Spacer(minLength: 0)
-                PayAmount(label: "Confirmed paid", money: paid)
-                    .fixedSize(horizontal: true, vertical: true)
-            }
-            VStack(alignment: .leading, spacing: 16) {
-                PayAmount(label: "Expected, same basis", money: expected)
-                PayAmount(label: "Confirmed paid", money: paid)
-            }
+        let layout =
+            horizontalSizeClass == .compact || dynamicTypeSize >= .xxxLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: LinePaySpacing.standard))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: LinePaySpacing.section))
+        layout {
+            PayAmount(label: String(localized: "Expected, same basis"), money: expected)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            PayAmount(label: String(localized: "Confirmed paid"), money: paid)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
@@ -175,33 +179,33 @@ struct LineGapComparison: View {
 
 func workKindTitle(_ kind: WorkKind) -> String {
     switch kind {
-    case .regular: "Regular work"
-    case .callout: "Callout"
-    case .other: "Other work"
+    case .regular: String(localized: "Regular work")
+    case .callout: String(localized: "Callout")
+    case .other: String(localized: "Other work")
     }
 }
 
 func componentTitle(_ component: PayComponent) -> String {
     switch component.category {
-    case .calloutGuarantee: return "Callout minimum top-up"
-    case .perDiem: return "Per diem"
+    case .calloutGuarantee: return String(localized: "Callout minimum top-up")
+    case .perDiem: return String(localized: "Per diem")
     case .workedHours:
         let multiplier = component.multiplier ?? 1
-        guard multiplier != 1 else { return "Regular hours" }
+        guard multiplier != 1 else { return String(localized: "Regular hours") }
         let keys = component.ruleKeys ?? []
         let name =
             if keys.contains(.dailyOvertime) {
                 "Overtime"
             } else if keys.contains(.date) {
-                "Holiday or date premium"
+                String(localized: "Holiday or date premium")
             } else if keys.contains(.weekday) {
-                "Weekday premium"
+                String(localized: "Weekday premium")
             } else if keys.contains(.schedule) {
-                "Outside-schedule premium"
+                String(localized: "Outside-schedule premium")
             } else {
-                "Premium hours"
+                String(localized: "Premium hours")
             }
-        return "\(name) · \(LinePayFormat.decimal(multiplier))×"
+        return String(localized: "\(name) · \(LinePayFormat.decimal(multiplier))×")
     }
 }
 
@@ -213,10 +217,13 @@ func componentFormula(_ component: PayComponent, fallbackRate: Money) -> String?
     case .workedHours, .calloutGuarantee:
         guard let hours = component.hours, let multiplier = component.multiplier else { return nil }
         let rate = LinePayFormat.money(component.baseRate ?? fallbackRate)
-        let prefix = component.category == .calloutGuarantee ? "Top-up " : ""
+        let prefix = component.category == .calloutGuarantee ? String(localized: "Top-up ") : ""
         return multiplier == 1
-            ? "\(prefix)\(LinePayFormat.workDuration(hours)) at \(rate)/h"
-            : "\(prefix)\(LinePayFormat.workDuration(hours)) at \(rate)/h × \(LinePayFormat.decimal(multiplier))"
+            ? String(localized: "\(prefix)\(LinePayFormat.workDuration(hours)) at \(rate)/h")
+            : String(
+                localized:
+                    "\(prefix)\(LinePayFormat.workDuration(hours)) at \(rate)/h × \(LinePayFormat.decimal(multiplier))"
+            )
     }
 }
 
@@ -228,7 +235,10 @@ struct CalculationProblemView: View {
                 .font(.headline)
             Text(message)
             Text(
-                "Review work and rule effective dates in Settings. No zero estimate has been substituted."
+                String(
+                    localized:
+                        "Review work and rule effective dates in Settings. No zero estimate has been substituted."
+                )
             )
             .font(.footnote)
         }

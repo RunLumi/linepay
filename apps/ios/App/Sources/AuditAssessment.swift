@@ -16,17 +16,24 @@ struct AuditAssessment {
     ) -> AuditAssessment {
         guard let paystub else {
             return AuditAssessment(
-                status: .notAudited, explanation: "No paycheck confirmed.", hours: [],
+                status: .notAudited, explanation: String(localized: "No paycheck confirmed."),
+                hours: [],
                 isCurrent: false)
         }
         if requiresCalculationReview {
             return review(
-                "Calculation precision changed. Re-run this check; earlier audit revisions are retained."
+                String(
+                    localized:
+                        "Calculation precision changed. Re-run this check; earlier audit revisions are retained."
+                )
             )
         }
         if requiresAssessmentReview {
             return review(
-                "Paycheck comparison safeguards changed. Review this paycheck again; the earlier comparison and its amounts remain recorded."
+                String(
+                    localized:
+                        "Paycheck comparison safeguards changed. Review this paycheck again; the earlier comparison and its amounts remain recorded."
+                )
             )
         }
         let amounts = [
@@ -35,13 +42,19 @@ struct AuditAssessment {
         ].compactMap { $0 }
         guard amounts.allSatisfy({ $0.currencyCode == paystub.grossPay.currencyCode }) else {
             return review(
-                "Confirmed lines use different currencies. Review the original before comparing.")
+                String(
+                    localized:
+                        "Confirmed lines use different currencies. Review the original before comparing."
+                ))
         }
         guard let calculation, let assessment = paystub.assessment,
             let confirmation = paystub.confirmation
         else {
             return review(
-                "This audit needs an evidence-aware review with its recorded work and original facts."
+                String(
+                    localized:
+                        "This audit needs an evidence-aware review with its recorded work and original facts."
+                )
             )
         }
         if assessment.verdict == .notComparable {
@@ -59,7 +72,10 @@ struct AuditAssessment {
             assessment.difference == reconciliation.difference
         else {
             return review(
-                "Work, rules or calculation changed. Re-run the audit before relying on this comparison."
+                String(
+                    localized:
+                        "Work, rules or calculation changed. Re-run the audit before relying on this comparison."
+                )
             )
         }
         let legacy = legacyScopeNote(
@@ -87,7 +103,10 @@ struct AuditAssessment {
             })
         {
             notes.append(
-                "Earlier premium-only comparison: values remain as recorded. Its base-pay mapping used rounded decimal hours, which can differ at a half-cent. An explicit new review uses exact base-time evidence and keeps the earlier check."
+                String(
+                    localized:
+                        "Earlier premium-only comparison: values remain as recorded. Its base-pay mapping used rounded decimal hours, which can differ at a half-cent. An explicit new review uses exact base-time evidence and keeps the earlier check."
+                )
             )
         }
         return notes.isEmpty ? nil : notes.joined(separator: "\n")
@@ -104,7 +123,10 @@ struct AuditAssessment {
                 agreement: agreement, calculation: calculation)
         else { return nil }
         return
-            "Earlier weekly comparison: values remain as recorded. That comparison did not record verified workweek-to-paycheck mapping. An explicit new review uses current safeguards and keeps the earlier check."
+            String(
+                localized:
+                    "Earlier weekly comparison: values remain as recorded. That comparison did not record verified workweek-to-paycheck mapping. An explicit new review uses current safeguards and keeps the earlier check."
+            )
     }
 
     private static func review(_ reason: String) -> AuditAssessment {

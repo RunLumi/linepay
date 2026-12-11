@@ -1,0 +1,47 @@
+{
+  "locale": "id",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Gajimu sudah pas?",
+      "caption": "Bandingkan slip gaji dengan jam kerjamu.",
+      "qualifier": "Data ilustrasi · Cek slip gaji pertama gratis · Pro untuk pemeriksaan berikutnya"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Tahu gaji sebelum gajian",
+      "caption": "Catat shift. Lihat perkiraan gaji kotor.",
+      "qualifier": "Data ilustrasi"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Pindai. Periksa. Bandingkan.",
+      "caption": "Angka dibaca di iPhone. Kamu yang konfirmasi.",
+      "qualifier": "Data ilustrasi"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Cek kemungkinan selisih lembur",
+      "caption": "Upah lembur ganda diatur, dicek per baris.",
+      "qualifier": "Data ilustrasi"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Tiap angka ada penjelasannya",
+      "caption": "Telusuri tiap baris ke jam kerja dan slip gaji.",
+      "qualifier": "Data ilustrasi"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Dibuat untuk gaji rumit",
+      "caption": "Minimum panggilan, uang harian, aturan bertanggal.",
+      "qualifier": "Data ilustrasi"
+    }
+  ]
+}
