@@ -1,0 +1,47 @@
+{
+  "locale": "gu-IN",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "તમારો પગાર સાચો છે?",
+      "caption": "પગાર સ્લિપને તમારા કામના કલાકો સાથે સરખાવો.",
+      "qualifier": "ઉદાહરણ ડેટા · પહેલી પે-સ્લિપ તપાસ મફત · આગળની ચકાસણીઓ માટે Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "પગાર પહેલાં જ જાણો",
+      "caption": "શિફ્ટ નોંધો, અંદાજિત કુલ પગાર જુઓ.",
+      "qualifier": "ઉદાહરણ ડેટા"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "સ્કેન. તપાસ. સરખામણી.",
+      "caption": "આંકડા iPhone પર વંચાય છે. પુષ્ટિ તમે કરો.",
+      "qualifier": "ઉદાહરણ ડેટા"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "ઓવરટાઇમમાં સંભવિત તફાવત",
+      "caption": "સેટ કરેલો બમણો દર, દરેક લાઇન તપાસાય.",
+      "qualifier": "ઉદાહરણ ડેટા"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "દરેક આંકડાની સમજ",
+      "caption": "દરેક લાઇનને કામ અને પગાર સ્લિપ સાથે જોડો.",
+      "qualifier": "ઉદાહરણ ડેટા"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "જટિલ પગાર માટે બનાવેલ",
+      "caption": "કૉલ-આઉટ લઘુતમ, દૈનિક ભથ્થું અને તારીખ મુજબ નિયમો.",
+      "qualifier": "ઉદાહરણ ડેટા"
+    }
+  ]
+}

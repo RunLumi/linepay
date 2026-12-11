@@ -1,0 +1,47 @@
+{
+  "locale": "pt-PT",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "O seu salário está certo?",
+      "caption": "Compare o recibo de vencimento com as horas trabalhadas.",
+      "qualifier": "Dados ilustrativos · Primeira verificação grátis · Pro para as verificações seguintes"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Saiba o que vai receber",
+      "caption": "Registe turnos. Veja o bruto esperado.",
+      "qualifier": "Dados ilustrativos"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Digitalize. Reveja. Compare.",
+      "caption": "Valores lidos no iPhone. Confirma cada um.",
+      "qualifier": "Dados ilustrativos"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Horas extra: possíveis falhas",
+      "caption": "Pagamento a dobrar configurado, verificado linha a linha.",
+      "qualifier": "Dados ilustrativos"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Cada valor explicado",
+      "caption": "Siga cada linha até ao seu trabalho e recibo.",
+      "qualifier": "Dados ilustrativos"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Feito para salários complexos",
+      "caption": "Mínimos de chamada, ajudas de custo e regras datadas.",
+      "qualifier": "Dados ilustrativos"
+    }
+  ]
+}

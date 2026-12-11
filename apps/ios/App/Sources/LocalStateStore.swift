@@ -126,9 +126,14 @@ enum LocalStateStoreError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .invalidState:
-            "The local file contains invalid or oversized records. Your saved file was not overwritten."
+            String(
+                localized:
+                    "The local file contains invalid or oversized records. Your saved file was not overwritten."
+            )
         case .unsupportedSchema(let version):
-            "This LinePaycheck data uses unsupported local schema version \(version)."
+            String(
+                localized:
+                    "This LinePaycheck data uses unsupported local schema version \(version).")
         }
     }
 }

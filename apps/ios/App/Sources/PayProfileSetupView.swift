@@ -34,7 +34,9 @@ struct PayProfileSetupView: View {
     /// "Canadian dollar (CAD)": the name a worker recognises, with the code printed on paystubs.
     static func currencyName(_ code: String) -> String {
         let name = Locale.current.localizedString(forCurrencyCode: code) ?? code
-        return name == code ? code : "\(name.prefix(1).uppercased() + name.dropFirst()) (\(code))"
+        return name == code
+            ? code
+            : String(localized: "\(name.prefix(1).uppercased() + name.dropFirst()) (\(code))")
     }
     private var zone: TimeZone { TimeZone(identifier: draft.timeZoneIdentifier) ?? .current }
     private var step: Int { min(3, max(0, draft.setupStep)) }
@@ -55,7 +57,10 @@ struct PayProfileSetupView: View {
                 if draft.crewRuleAdoption != nil {
                     Section("Worker-provided draft") {
                         Text(
-                            "The original draft and your reviewed amount choices will be retained with the new rule version. For an existing profile these rules apply only to future periods. To change the imported terms, return to Crew rule drafts and prepare them again."
+                            String(
+                                localized:
+                                    "The original draft and your reviewed amount choices will be retained with the new rule version. For an existing profile these rules apply only to future periods. To change the imported terms, return to Crew rule drafts and prepare them again."
+                            )
                         )
                         .font(.footnote)
                     }
@@ -89,14 +94,22 @@ struct PayProfileSetupView: View {
                             .accessibilityIdentifier("pay-profile.continue")
                             .accessibilityValue("step-\(step)")
                     } else {
-                        Button(editing ? "Save reviewed rules" : "Use these rules") { advance() }
-                            .buttonStyle(LinePayPrimaryButtonStyle())
-                            .accessibilityIdentifier("pay-profile.save")
-                            .accessibilityValue("step-\(step)")
+                        Button(
+                            editing
+                                ? String(localized: "Save reviewed rules")
+                                : String(localized: "Use these rules")
+                        ) { advance() }
+                        .buttonStyle(LinePayPrimaryButtonStyle())
+                        .accessibilityIdentifier("pay-profile.save")
+                        .accessibilityValue("step-\(step)")
                     }
                 }
             }
-            .navigationTitle(editing ? "Edit pay rules" : "Set up my pay")
+            .navigationTitle(
+                editing
+                    ? String(localized: "Edit pay rules")
+                    : String(localized: "Set up my pay")
+            )
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -126,7 +139,10 @@ struct PayProfileSetupView: View {
             guard !isClosing else { return }
             do { try model.saveSetupDraft(value) } catch {
                 errorMessage =
-                    "This draft could not be saved. Keep this screen open and free device storage."
+                    String(
+                        localized:
+                            "This draft could not be saved. Keep this screen open and free device storage."
+                    )
             }
         }
         .onChange(of: draft.timeZoneIdentifier) { old, new in rebase(from: old, to: new) }
@@ -137,7 +153,10 @@ struct PayProfileSetupView: View {
         } message: {
             if let preview = changePreview {
                 Text(
-                    "\(selectedScope.title). \(changeExplanation) Open-period total, including per diem: \(preview.before.map(LinePayFormat.money) ?? "Unavailable") → \(preview.after.map(LinePayFormat.money) ?? "Unavailable"). \(preview.workCount) saved work entries. Earlier audit revisions remain unchanged."
+                    String(
+                        localized:
+                            "\(selectedScope.title). \(changeExplanation) Open-period total, including per diem: \(preview.before.map(LinePayFormat.money) ?? "Unavailable") → \(preview.after.map(LinePayFormat.money) ?? "Unavailable"). \(preview.workCount) saved work entries. Earlier audit revisions remain unchanged."
+                    )
                 )
             }
         }
@@ -146,15 +165,22 @@ struct PayProfileSetupView: View {
                 Form {
                     Section("Do not force a close-enough rule") {
                         Text(
-                            "Weekly overtime, rest-period premiums, unusual stacking, meal penalties and travel guarantees are not automatically inferred. Record anything missing below."
+                            String(
+                                localized:
+                                    "Weekly overtime, rest-period premiums, unusual stacking, meal penalties and travel guarantees are not automatically inferred. Record anything missing below."
+                            )
                         )
                         TextField(
-                            "Rule or source to check", text: $draft.unsupportedRuleNotes,
+                            String(localized: "Rule or source to check"),
+                            text: $draft.unsupportedRuleNotes,
                             axis: .vertical
                         )
                         .lineLimit(3...8)
                         Text(
-                            "A nonempty note marks this agreement and its audits as incomplete. LinePaycheck will not call an incomplete audit a clean match."
+                            String(
+                                localized:
+                                    "A nonempty note marks this agreement and its audits as incomplete. LinePaycheck will not call an incomplete audit a clean match."
+                            )
                         )
                         .font(.footnote)
                     }
@@ -184,7 +210,8 @@ struct PayProfileSetupView: View {
                 .accessibilityIdentifier("pay-profile.currency")
             }
             LinePayTextField(
-                "Base hourly rate, \(draft.resolvedCurrencyCode)", text: $draft.hourlyRate,
+                String(localized: "Base hourly rate, \(draft.resolvedCurrencyCode)"),
+                text: $draft.hourlyRate,
                 focus: $editingField, identifier: "pay-profile.hourly-rate"
             )
             .linePayNumberEntry()
@@ -192,11 +219,14 @@ struct PayProfileSetupView: View {
                 ForEach(timeZones, id: \.self) { Text(LinePayFormat.timeZoneName($0)).tag($0) }
             }
             LinePayTextField(
-                "Profile name", text: $draft.name, focus: $editingField,
+                String(localized: "Profile name"), text: $draft.name, focus: $editingField,
                 identifier: "pay-profile.name")
         } footer: {
             Text(
-                "Your straight-time rate before any premium, for example \(rateExample). The payroll timezone decides which day a shift counts on, not where your phone is."
+                String(
+                    localized:
+                        "Your straight-time rate before any premium, for example \(rateExample). The payroll timezone decides which day a shift counts on, not where your phone is."
+                )
             )
         }
         .task {
@@ -215,22 +245,30 @@ struct PayProfileSetupView: View {
             }.accessibilityIdentifier("pay-profile.cadence")
             if !editing {
                 DatePicker(
-                    "First day of this pay period", selection: $draft.periodStartDate,
+                    String(localized: "First day of this pay period"),
+                    selection: $draft.periodStartDate,
                     displayedComponents: .date)
                 if draft.preferredCadence == .manual {
                     DatePicker(
-                        "Current period ends", selection: $draft.manualPeriodEndDate,
+                        String(localized: "Current period ends"),
+                        selection: $draft.manualPeriodEndDate,
                         displayedComponents: .date)
                 }
                 LabeledContent("This period", value: periodPreview).monospacedDigit()
             } else {
                 Text(
-                    "Cadence changes apply to future periods. Correct current dates separately in Settings; no entered date will be silently ignored."
+                    String(
+                        localized:
+                            "Cadence changes apply to future periods. Correct current dates separately in Settings; no entered date will be silently ignored."
+                    )
                 )
             }
         } footer: {
             Text(
-                "Check a recent paystub for the dates it covers. Shifts must fall inside the period to count. When a period ends, you can keep logging the next one while its paycheck is pending."
+                String(
+                    localized:
+                        "Check a recent paystub for the dates it covers. Shifts must fall inside the period to count. When a period ends, you can keep logging the next one while its paycheck is pending."
+                )
             )
         }
     }
@@ -238,15 +276,19 @@ struct PayProfileSetupView: View {
     @ViewBuilder private var rules: some View {
         Section {
             ruleToggle(
-                "Daily overtime", detail: "A higher rate after a set number of hours in one day.",
+                String(localized: "Daily overtime"),
+                detail: String(localized: "A higher rate after a set number of hours in one day."),
                 isOn: $draft.useDailyOvertime)
             if draft.useDailyOvertime {
-                number("After this many hours in a day", $draft.overtimeAfterHours)
-                number("Multiplier (1.5 = time and a half)", $draft.overtimeMultiplier)
+                number(
+                    String(localized: "After this many hours in a day"), $draft.overtimeAfterHours)
+                number(
+                    String(localized: "Multiplier (1.5 = time and a half)"),
+                    $draft.overtimeMultiplier)
                 ForEach($draft.additionalOvertimeTiers) { $tier in
                     VStack(alignment: .leading) {
-                        number("Then after this many hours", $tier.afterHours)
-                        number("Multiplier (2 = double time)", $tier.multiplier)
+                        number(String(localized: "Then after this many hours"), $tier.afterHours)
+                        number(String(localized: "Multiplier (2 = double time)"), $tier.multiplier)
                         Button("Remove tier", role: .destructive) {
                             draft.additionalOvertimeTiers.removeAll { $0.id == tier.id }
                         }
@@ -257,47 +299,66 @@ struct PayProfileSetupView: View {
                 }
             }
             ruleToggle(
-                "Sunday premium", detail: "A multiplier for every hour worked on Sunday.",
+                String(localized: "Sunday premium"),
+                detail: String(localized: "A multiplier for every hour worked on Sunday."),
                 isOn: $draft.useSundayPremium)
-            if draft.useSundayPremium { number("Sunday multiplier", $draft.sundayMultiplier) }
+            if draft.useSundayPremium {
+                number(String(localized: "Sunday multiplier"), $draft.sundayMultiplier)
+            }
         } header: {
             Text("Overtime and premiums")
         } footer: {
             Text(
-                "Everything starts off. Turn on only what your employer or pay agreement actually pays; anything left off is not configured, not ruled out."
+                String(
+                    localized:
+                        "Everything starts off. Turn on only what your employer or pay agreement actually pays; anything left off is not configured, not ruled out."
+                )
             )
         }
         Section {
             ruleToggle(
-                "Callout minimum", detail: "Guaranteed paid hours when you are called out.",
+                String(localized: "Callout minimum"),
+                detail: String(localized: "Guaranteed paid hours when you are called out."),
                 isOn: $draft.useCalloutMinimum)
             if draft.useCalloutMinimum {
-                number("Minimum paid hours", $draft.calloutMinimumHours)
+                number(String(localized: "Minimum paid hours"), $draft.calloutMinimumHours)
                 Text(
-                    "This isolated minimum is evaluated once per confirmed physical callout event. Keep actual worked time separate; adjacent Callout rows are not automatically the same event."
+                    String(
+                        localized:
+                            "This isolated minimum is evaluated once per confirmed physical callout event. Keep actual worked time separate; adjacent Callout rows are not automatically the same event."
+                    )
                 )
                 .font(.footnote)
                 .foregroundStyle(LinePayColor.textSecondary)
             }
             ruleToggle(
-                "Flat per diem",
-                detail: "A fixed allowance for each day you work, kept apart from wages.",
+                String(localized: "Flat per diem"),
+                detail: String(
+                    localized: "A fixed allowance for each day you work, kept apart from wages."),
                 isOn: $draft.usePerDiem)
             if draft.usePerDiem {
-                number("\(draft.resolvedCurrencyCode) per worked date", $draft.perDiemAmount)
+                number(
+                    String(localized: "\(draft.resolvedCurrencyCode) per worked date"),
+                    $draft.perDiemAmount)
             }
         } header: {
             Text("Advanced rules")
         } footer: {
             Text(
-                "Optional rules for callouts and per diem, common in utility and field work. They stay off unless you confirm them."
+                String(
+                    localized:
+                        "Optional rules for callouts and per diem, common in utility and field work. They stay off unless you confirm them."
+                )
             )
         }
         Section {
             ruleToggle(
-                "Weekly overtime review",
+                String(localized: "Weekly overtime review"),
                 detail:
-                    "Checks hours over 40 in a complete workweek, in a separate review on the Pay screen.",
+                    String(
+                        localized:
+                            "Checks hours over 40 in a complete workweek, in a separate review on the Pay screen."
+                    ),
                 isOn: $draft.useWeeklyOvertime)
             if draft.useWeeklyOvertime {
                 Picker("Workweek starts", selection: $draft.weeklyWorkweekStart) {
@@ -306,15 +367,18 @@ struct PayProfileSetupView: View {
                     }
                 }
                 Toggle(
-                    "Covered, nonexempt hourly work confirmed",
+                    String(localized: "Covered, nonexempt hourly work confirmed"),
                     isOn: $draft.weeklyApplicabilityConfirmed)
                 Text(
-                    "This restricted layer requires a complete single-employer workweek. It does not establish state, public-agency, or CBA coverage, and unknown weeks remain needs review."
+                    String(
+                        localized:
+                            "This restricted layer requires a complete single-employer workweek. It does not establish state, public-agency, or CBA coverage, and unknown weeks remain needs review."
+                    )
                 ).font(.footnote)
             }
         }
         Section("Additional rules") {
-            DisclosureGroup("Other weekdays") {
+            DisclosureGroup(String(localized: "Other weekdays")) {
                 ForEach($draft.additionalWeekdayPremiums) { $premium in
                     Picker("Weekday", selection: $premium.weekday) {
                         ForEach(Weekday.allCases.filter { $0 != .sunday }, id: \.self) {
@@ -330,7 +394,7 @@ struct PayProfileSetupView: View {
                     draft.additionalWeekdayPremiums.append(WeekdayPremiumDraft())
                 }
             }
-            DisclosureGroup("Outside-schedule pay") {
+            DisclosureGroup(String(localized: "Outside-schedule pay")) {
                 Toggle("Use regular schedule", isOn: $draft.useRegularSchedule)
                 if draft.useRegularSchedule {
                     ForEach(Weekday.allCases, id: \.self) { day in
@@ -347,28 +411,33 @@ struct PayProfileSetupView: View {
                                 }))
                     }
                     DatePicker(
-                        "Schedule starts", selection: $draft.regularStartTime,
+                        String(localized: "Schedule starts"), selection: $draft.regularStartTime,
                         displayedComponents: .hourAndMinute)
                     DatePicker(
-                        "Schedule ends", selection: $draft.regularEndTime,
+                        String(localized: "Schedule ends"), selection: $draft.regularEndTime,
                         displayedComponents: .hourAndMinute)
-                    number("Outside-schedule multiplier", $draft.outsideScheduleMultiplier)
+                    number(
+                        String(localized: "Outside-schedule multiplier"),
+                        $draft.outsideScheduleMultiplier)
                     Text(
-                        "This setup uses the same daytime schedule on selected days. Overnight schedule windows are unsupported; do not approximate them."
+                        String(
+                            localized:
+                                "This setup uses the same daytime schedule on selected days. Overnight schedule windows are unsupported; do not approximate them."
+                        )
                     ).font(.footnote)
                 }
             }
-            DisclosureGroup("Holidays and specific dates") {
+            DisclosureGroup(String(localized: "Holidays and specific dates")) {
                 ForEach($draft.datePremiums) { $premium in
                     DatePicker("Premium date", selection: $premium.date, displayedComponents: .date)
-                    number("Date multiplier", $premium.multiplier)
+                    number(String(localized: "Date multiplier"), $premium.multiplier)
                     Button("Remove date", role: .destructive) {
                         draft.datePremiums.removeAll { $0.id == premium.id }
                     }
                 }
                 Button("Add premium date") { draft.datePremiums.append(DatePremiumDraft()) }
             }
-            DisclosureGroup("Agreement effective dates") {
+            DisclosureGroup(String(localized: "Agreement effective dates")) {
                 Toggle("Effective start", isOn: $draft.useEffectiveStart)
                 if draft.useEffectiveStart {
                     DatePicker(
@@ -382,7 +451,7 @@ struct PayProfileSetupView: View {
             }
         }
         Section {
-            DisclosureGroup("Where these rules come from (optional)") {
+            DisclosureGroup(String(localized: "Where these rules come from (optional)")) {
                 sourceFields
             }
         }
@@ -405,7 +474,9 @@ struct PayProfileSetupView: View {
             TextField("Section or note", text: $draft.sourceSection)
             sourceRulePicker($draft.sourceRuleKey)
             ForEach($draft.additionalSources) { $source in
-                DisclosureGroup(source.title.isEmpty ? "Additional source" : source.title) {
+                DisclosureGroup(
+                    source.title.isEmpty ? String(localized: "Additional source") : source.title
+                ) {
                     TextField("Title", text: $source.title)
                     TextField("URL", text: $source.url).keyboardType(.URL)
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
@@ -427,11 +498,15 @@ struct PayProfileSetupView: View {
             Section("What LinePaycheck will calculate") {
                 AgreementSummaryView(agreement: agreement)
                 LabeledContent(
-                    "Payroll timezone", value: LinePayFormat.timeZoneName(draft.timeZoneIdentifier))
+                    String(localized: "Payroll timezone"),
+                    value: LinePayFormat.timeZoneName(draft.timeZoneIdentifier))
                 LabeledContent("Pay cadence", value: draft.preferredCadence.title)
                 if !editing { LabeledContent("First period", value: periodPreview) }
                 Text(
-                    "Where premiums overlap, the highest applicable multiplier wins; premiums are not added together. A callout top-up uses the highest worked multiplier. Confirm these semantics match your agreement."
+                    String(
+                        localized:
+                            "Where premiums overlap, the highest applicable multiplier wins; premiums are not added together. A callout top-up uses the highest worked multiplier. Confirm these semantics match your agreement."
+                    )
                 )
                 .font(.footnote)
             }
@@ -472,7 +547,7 @@ struct PayProfileSetupView: View {
                     }
                     if draft.editScope == .datedChange {
                         DatePicker(
-                            "New rules start",
+                            String(localized: "New rules start"),
                             selection: Binding(
                                 get: {
                                     ruleChangeDate
@@ -481,16 +556,20 @@ struct PayProfileSetupView: View {
                         )
                         .accessibilityIdentifier("pay-profile.change-date")
                         Text(
-                            "Starts at midnight in the frozen payroll timezone, after the last recorded work date. Spanning callout guarantees may require review."
+                            String(
+                                localized:
+                                    "Starts at midnight in the frozen payroll timezone, after the last recorded work date. Spanning callout guarantees may require review."
+                            )
                         ).font(.footnote)
                     }
                     if let old = model.activePeriod?.agreement {
-                        DisclosureGroup("Previous current-period rules") {
+                        DisclosureGroup(String(localized: "Previous current-period rules")) {
                             AgreementSummaryView(agreement: old)
                         }
                         LabeledContent("Current rate", value: LinePayFormat.money(old.hourlyRate))
                         LabeledContent(
-                            "Reviewed rate", value: LinePayFormat.money(agreement.hourlyRate))
+                            String(localized: "Reviewed rate"),
+                            value: LinePayFormat.money(agreement.hourlyRate))
                     }
                     Text(changeExplanation)
                         .accessibilityIdentifier("pay-profile.scope-explanation")
@@ -503,7 +582,10 @@ struct PayProfileSetupView: View {
             Section { ComparisonScopeView(showDetails: true) }
             Section("Confirmation") {
                 Text(
-                    "These are the rules you entered, not rules inferred from your union or employer. Review the summary before using them."
+                    String(
+                        localized:
+                            "These are the rules you entered, not rules inferred from your union or employer. Review the summary before using them."
+                    )
                 )
                 if agreement.sources.isEmpty {
                     Text("Confirmed by you; no source attached.").font(.footnote)
@@ -514,9 +596,9 @@ struct PayProfileSetupView: View {
 
     private var editScopeTitle: String {
         switch draft.editScope {
-        case .futurePeriods: "Future work periods only"
-        case .datedChange: "New rules from a date"
-        case .currentPeriod: "Recalculate this entire current period"
+        case .futurePeriods: String(localized: "Future work periods only")
+        case .datedChange: String(localized: "New rules from a date")
+        case .currentPeriod: String(localized: "Recalculate this entire current period")
         }
     }
 
@@ -571,13 +653,16 @@ struct PayProfileSetupView: View {
 
     private var stepPurpose: String {
         switch step {
-        case 0: "Your base pay. Everything else builds on it."
-        case 1: "The dates your paycheck covers."
-        case 2: "Turn on only the extras your employer or pay agreement actually pays."
+        case 0: String(localized: "Your base pay. Everything else builds on it.")
+        case 1: String(localized: "The dates your paycheck covers.")
+        case 2:
+            String(
+                localized: "Turn on only the extras your employer or pay agreement actually pays.")
         default:
             editing
-                ? "Check the change and choose which work it applies to."
-                : "Check the summary. You can change these rules later in Settings."
+                ? String(localized: "Check the change and choose which work it applies to.")
+                : String(
+                    localized: "Check the summary. You can change these rules later in Settings.")
         }
     }
 
@@ -624,7 +709,10 @@ struct PayProfileSetupView: View {
                 cadence: draft.preferredCadence, startDate: draft.periodStartDate,
                 manualEndDate: draft.manualPeriodEndDate,
                 timeZoneIdentifier: draft.timeZoneIdentifier)
-        else { return "Choose valid dates; twice-monthly periods start on the 1st or 16th." }
+        else {
+            return String(
+                localized: "Choose valid dates; twice-monthly periods start on the 1st or 16th.")
+        }
         let formatter = DateIntervalFormatter()
         formatter.dateStyle = .medium
         formatter.timeStyle = .none
@@ -661,7 +749,7 @@ struct AgreementSummaryView: View {
         LabeledContent("Base rate", value: "\(LinePayFormat.money(agreement.hourlyRate))/hr")
         ForEach(Array(agreement.dailyOvertimeTiers.enumerated()), id: \.offset) { _, tier in
             LabeledContent(
-                "Daily overtime after \(LinePayFormat.hours(tier.afterHours)) h",
+                String(localized: "Daily overtime after \(LinePayFormat.hours(tier.afterHours)) h"),
                 value: "\(LinePayFormat.decimal(tier.multiplier))×")
         }
         ForEach(Array(agreement.weekdayPremiums.enumerated()), id: \.offset) { _, premium in
@@ -671,29 +759,37 @@ struct AgreementSummaryView: View {
         }
         ForEach(Array(agreement.datePremiums.enumerated()), id: \.offset) { _, premium in
             LabeledContent(
-                "Premium date \(LinePayFormat.localDate(premium.date))",
+                String(localized: "Premium date \(LinePayFormat.localDate(premium.date))"),
                 value: "\(LinePayFormat.decimal(premium.multiplier))×")
         }
         if let rule = agreement.calloutMinimum {
             LabeledContent(
-                "Callout minimum", value: "\(LinePayFormat.hours(rule.minimumHours)) paid h")
+                String(localized: "Callout minimum"),
+                value: String(localized: "\(LinePayFormat.hours(rule.minimumHours)) paid h"))
             Text(
-                "One isolated minimum per confirmed physical callout event; actual worked time stays separate."
+                String(
+                    localized:
+                        "One isolated minimum per confirmed physical callout event; actual worked time stays separate."
+                )
             )
             .font(.footnote)
         }
         if let rule = agreement.flatPerDiem {
             LabeledContent(
-                "Per diem per worked date", value: LinePayFormat.money(rule.amountPerWorkDate))
+                String(localized: "Per diem per worked date"),
+                value: LinePayFormat.money(rule.amountPerWorkDate))
         }
         if let rule = agreement.weeklyOvertime {
             LabeledContent(
-                "Weekly overtime",
+                String(localized: "Weekly overtime"),
                 value:
                     "After \(LinePayFormat.hours(rule.thresholdHours)) h; starts \(Calendar(identifier: .gregorian).weekdaySymbols[rule.workweekStart.rawValue - 1])"
             )
             Text(
-                "Restricted covered/nonexempt hourly profile; not a complete statutory or CBA determination."
+                String(
+                    localized:
+                        "Restricted covered/nonexempt hourly profile; not a complete statutory or CBA determination."
+                )
             ).font(.footnote)
         }
         ForEach(Array(agreement.regularSchedule.enumerated()), id: \.offset) { _, window in
@@ -705,7 +801,7 @@ struct AgreementSummaryView: View {
         }
         if !agreement.regularSchedule.isEmpty {
             LabeledContent(
-                "Outside schedule",
+                String(localized: "Outside schedule"),
                 value: "\(LinePayFormat.decimal(agreement.outsideScheduleMultiplier))×")
         }
         if let date = agreement.effectiveStart {

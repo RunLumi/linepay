@@ -1,0 +1,47 @@
+{
+  "locale": "uk",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Зарплату пораховано вірно?",
+      "caption": "Звірте розрахунковий листок з відпрацьованими годинами.",
+      "qualifier": "Умовні дані · Перша перевірка безкоштовно · Подальші перевірки — у Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Знайте виплату наперед",
+      "caption": "Вносьте робочі зміни. Бачте очікуване брутто.",
+      "qualifier": "Умовні дані"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Скан. Перевірка. Звірка.",
+      "caption": "Цифри листка читає iPhone. Ви підтверджуєте кожну.",
+      "qualifier": "Умовні дані"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Розбіжності в понаднормових?",
+      "caption": "Подвійна ставка з налаштувань, рядок за рядком.",
+      "qualifier": "Умовні дані"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Кожна цифра з поясненням",
+      "caption": "Простежте кожен рядок до роботи й листка.",
+      "qualifier": "Умовні дані"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Для складної оплати праці",
+      "caption": "Мінімум за виклик, добові й правила за датами.",
+      "qualifier": "Умовні дані"
+    }
+  ]
+}

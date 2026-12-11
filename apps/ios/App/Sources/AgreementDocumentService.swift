@@ -95,10 +95,16 @@ struct AgreementDocumentService: Sendable {
             let notice: String?
             if incomplete {
                 notice =
-                    "Reading was limited to 128 pages, 250,000 characters and 64 candidate clauses. Unread or omitted clauses remain unverified; review the complete original."
+                    String(
+                        localized:
+                            "Reading was limited to 128 pages, 250,000 characters and 64 candidate clauses. Unread or omitted clauses remain unverified; review the complete original."
+                    )
             } else if candidates.isEmpty {
                 notice =
-                    "No supported candidate clauses were found. Keep the original and enter confirmed rules manually."
+                    String(
+                        localized:
+                            "No supported candidate clauses were found. Keep the original and enter confirmed rules manually."
+                    )
             } else {
                 notice = nil
             }

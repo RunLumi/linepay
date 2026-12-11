@@ -1,0 +1,47 @@
+{
+  "locale": "pl",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Pensja się zgadza?",
+      "caption": "Porównaj pasek wypłaty z przepracowanymi godzinami.",
+      "qualifier": "Dane poglądowe · Pierwsza kontrola gratis · Kolejne sprawdzenia z Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Wiesz, ile dostaniesz",
+      "caption": "Zapisuj zmiany. Zobacz oczekiwaną kwotę brutto.",
+      "qualifier": "Dane poglądowe"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Skanuj. Sprawdzaj. Porównuj.",
+      "caption": "Kwoty z paska czyta iPhone. Każdą potwierdzasz Ty.",
+      "qualifier": "Dane poglądowe"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Możliwe luki w nadgodzinach",
+      "caption": "Ustawiona stawka x2, sprawdzana wiersz po wierszu.",
+      "qualifier": "Dane poglądowe"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Każda kwota wyjaśniona",
+      "caption": "Powiąż każdy wiersz z pracą i paskiem wypłaty.",
+      "qualifier": "Dane poglądowe"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Dla złożonych wypłat",
+      "caption": "Minima za wezwanie, diety i reguły z datą.",
+      "qualifier": "Dane poglądowe"
+    }
+  ]
+}

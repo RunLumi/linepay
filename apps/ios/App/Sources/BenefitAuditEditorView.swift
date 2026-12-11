@@ -30,18 +30,26 @@ struct BenefitAuditEditorView: View {
                     Text("Step \(step + 1) of 4").font(.caption)
                     Text(
                         [
-                            "Fund and covered dates", "Rules and eligible units", "Statement facts",
-                            "Review this check",
+                            String(localized: "Fund and covered dates"),
+                            String(localized: "Rules and eligible units"),
+                            String(localized: "Statement facts"),
+                            String(localized: "Review this check"),
                         ][step]
                     ).font(.title2.bold())
                     Text(
-                        "Employer contributions stay separate from wages, allowances and employee deductions."
+                        String(
+                            localized:
+                                "Employer contributions stay separate from wages, allowances and employee deductions."
+                        )
                     ).font(.footnote)
                 }
                 if draft.decimalSeparator != String(NumberEntry.decimalSeparator) {
                     Section("Saved number format") {
                         Text(
-                            "This draft uses \(draft.decimalSeparator) as its decimal separator. Your current region uses \(String(NumberEntry.decimalSeparator)). Complete or correct partial entries using the saved format, then convert before previewing."
+                            String(
+                                localized:
+                                    "This draft uses \(draft.decimalSeparator) as its decimal separator. Your current region uses \(String(NumberEntry.decimalSeparator)). Complete or correct partial entries using the saved format, then convert before previewing."
+                            )
                         )
                         Button("Use this region's number format") { convertNumberFormat() }
                             .linePayRowAction().accessibilityIdentifier("benefits.convert-format")
@@ -86,7 +94,8 @@ struct BenefitAuditEditorView: View {
                     Button(
                         step == 3
                             ? (textSize.isAccessibilitySize
-                                ? "Preview check" : "Preview benefits check") : "Continue"
+                                ? String(localized: "Preview check")
+                                : String(localized: "Preview benefits check")) : "Continue"
                     ) {
                         do {
                             try model.keepBenefitDraft(draft)
@@ -96,7 +105,10 @@ struct BenefitAuditEditorView: View {
                                 guard draft.decimalSeparator == String(NumberEntry.decimalSeparator)
                                 else {
                                     throw AppModelError.invalidField(
-                                        "Convert the saved number format before previewing")
+                                        String(
+                                            localized:
+                                                "Convert the saved number format before previewing")
+                                    )
                                 }
                                 preview = BenefitDraftPreview(
                                     input: draft, result: try draft.calculate())
@@ -161,24 +173,25 @@ struct BenefitAuditEditorView: View {
         Group {
             Section("One employer benefit fund") {
                 LinePayTextField(
-                    "Fund name", text: $draft.fundName, focus: $editing,
+                    String(localized: "Fund name"), text: $draft.fundName, focus: $editing,
                     identifier: "benefits.fund-name")
                 Picker("Benefit category", selection: $draft.kind) {
                     ForEach(BenefitKind.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
-                currency("Contribution currency", selection: $draft.currencyCode)
+                currency(String(localized: "Contribution currency"), selection: $draft.currencyCode)
                 Text("No fund membership, rate or eligibility is inferred from this name.").font(
                     .footnote)
             }
             Section("Work dates covered by this check") {
                 DatePicker(
-                    "First covered date", selection: $draft.start, displayedComponents: .date)
+                    String(localized: "First covered date"), selection: $draft.start,
+                    displayedComponents: .date)
                 DatePicker(
-                    "Last covered date",
+                    String(localized: "Last covered date"),
                     selection: benefitLastDate($draft.end, zone: draft.timeZoneIdentifier),
                     displayedComponents: .date)
                 Picker(
-                    "Payroll timezone",
+                    String(localized: "Payroll timezone"),
                     selection: Binding(get: { draft.timeZoneIdentifier }, set: changeZone)
                 ) {
                     ForEach(
@@ -189,7 +202,10 @@ struct BenefitAuditEditorView: View {
                     }
                 }
                 Text(
-                    "Use the fund statement's work period, which may span several wage pay periods. Prefilled dates need your review."
+                    String(
+                        localized:
+                            "Use the fund statement's work period, which may span several wage pay periods. Prefilled dates need your review."
+                    )
                 ).font(.footnote)
             }
         }
@@ -207,11 +223,15 @@ struct BenefitAuditEditorView: View {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(line.basis.title).font(.headline)
                             Text(
-                                "Rate: \(line.rate.isEmpty ? "not entered" : line.rate) · Units: \(line.quantity.isEmpty ? "not entered" : line.quantity)"
+                                String(
+                                    localized:
+                                        "Rate: \(line.rate.isEmpty ? "not entered" : line.rate) · Units: \(line.quantity.isEmpty ? "not entered" : line.quantity)"
+                                )
                             ).monospacedDigit()
                             Label(
                                 line.eligibilityConfirmed
-                                    ? "Reviewed eligibility" : "Eligibility needs review",
+                                    ? String(localized: "Reviewed eligibility")
+                                    : String(localized: "Eligibility needs review"),
                                 systemImage: line.eligibilityConfirmed
                                     ? "checkmark.circle" : "circle"
                             )
@@ -232,7 +252,10 @@ struct BenefitAuditEditorView: View {
                     .linePayRowAction().accessibilityIdentifier("benefits.add-segment")
                 }
                 Text(
-                    "A rate change needs separate nonoverlapping dates. For another fund, create another check. Eligible units may differ from clock hours or paid overtime hours."
+                    String(
+                        localized:
+                            "A rate change needs separate nonoverlapping dates. For another fund, create another check. Eligible units may differ from clock hours or paid overtime hours."
+                    )
                 ).font(.footnote)
             }
             Section("Round the total for this fund") {
@@ -246,7 +269,10 @@ struct BenefitAuditEditorView: View {
                     ForEach(0...8, id: \.self) { Text("\($0)").tag($0) }
                 }
                 Text(
-                    "Check the applicable rounding rule. Segment amounts are summed exactly, then rounded once for this fund; the app does not choose a legal policy for you."
+                    String(
+                        localized:
+                            "Check the applicable rounding rule. Segment amounts are summed exactly, then rounded once for this fund; the app does not choose a legal policy for you."
+                    )
                 ).font(.footnote)
             }
         }
@@ -258,17 +284,22 @@ struct BenefitAuditEditorView: View {
                 Toggle("I have an employer contribution statement", isOn: $draft.hasStatement)
                     .accessibilityIdentifier("benefits.has-statement")
                 Text(
-                    "An absent statement stays unverified. A deduction from your wages is not an employer contribution."
+                    String(
+                        localized:
+                            "An absent statement stays unverified. A deduction from your wages is not an employer contribution."
+                    )
                 ).font(.footnote)
             }
             if draft.hasStatement {
                 Section("Statement values I read") {
                     LinePayTextField(
-                        "Employer contribution amount (optional)", text: $draft.statementAmount,
+                        String(localized: "Employer contribution amount (optional)"),
+                        text: $draft.statementAmount,
                         focus: $editing, identifier: "benefits.statement-amount"
                     ).linePayNumberEntry()
                     LinePayTextField(
-                        "Reported eligible units (optional)", text: $draft.statementQuantity,
+                        String(localized: "Reported eligible units (optional)"),
+                        text: $draft.statementQuantity,
                         focus: $editing, identifier: "benefits.statement-units"
                     ).linePayNumberEntry()
                     Picker("Reported unit basis", selection: $draft.statementBasis) {
@@ -276,28 +307,35 @@ struct BenefitAuditEditorView: View {
                             Text($0.title).tag($0)
                         }
                     }
-                    currency("Statement currency", selection: $draft.statementCurrencyCode)
+                    currency(
+                        String(localized: "Statement currency"),
+                        selection: $draft.statementCurrencyCode)
                     ConfirmationCheckRow(
-                        "This statement is for this fund", isOn: $draft.statementMatchesFund
+                        String(localized: "This statement is for this fund"),
+                        isOn: $draft.statementMatchesFund
                     )
                     .accessibilityIdentifier("benefits.statement-fund")
                     Text("Decimal separator for this saved draft: \(draft.decimalSeparator).").font(
                         .footnote)
                     Text(
-                        "Leave missing values empty. Enter zero only when you have confirmed that the statement actually reports zero."
+                        String(
+                            localized:
+                                "Leave missing values empty. Enter zero only when you have confirmed that the statement actually reports zero."
+                        )
                     ).font(.footnote)
                 }
                 Section("Statement work dates") {
                     DatePicker(
-                        "First statement work date", selection: $draft.statementStart,
+                        String(localized: "First statement work date"),
+                        selection: $draft.statementStart,
                         displayedComponents: .date)
                     DatePicker(
-                        "Last statement work date",
+                        String(localized: "Last statement work date"),
                         selection: benefitLastDate(
                             $draft.statementEnd, zone: draft.statementTimeZoneIdentifier),
                         displayedComponents: .date)
                     Picker(
-                        "Statement payroll timezone",
+                        String(localized: "Statement payroll timezone"),
                         selection: Binding(
                             get: { draft.statementTimeZoneIdentifier },
                             set: { new in
@@ -335,7 +373,10 @@ struct BenefitAuditEditorView: View {
                         }.accessibilityIdentifier("benefits.draft-original")
                     } else {
                         Text(
-                            "No original retained. Manual values remain your recorded observations."
+                            String(
+                                localized:
+                                    "No original retained. Manual values remain your recorded observations."
+                            )
                         ).font(.footnote)
                     }
                 }
@@ -350,7 +391,10 @@ struct BenefitAuditEditorView: View {
                     .headline)
                 Text("\(draft.kind.title) · \(draft.currencyCode) · \(draft.timeZoneIdentifier)")
                 Text(
-                    "Decimal separator for this saved draft: \(draft.decimalSeparator). It stays fixed if the device region changes."
+                    String(
+                        localized:
+                            "Decimal separator for this saved draft: \(draft.decimalSeparator). It stays fixed if the device region changes."
+                    )
                 ).font(.footnote)
                 ForEach($draft.segments) { $line in
                     VStack(alignment: .leading, spacing: 8) {
@@ -358,10 +402,16 @@ struct BenefitAuditEditorView: View {
                         Text("Rate \(line.rate) · \(line.basis.quantityTitle): \(line.quantity)")
                             .monospacedDigit()
                         Text(
-                            "Eligible dates: \(benefitDateRange(line.start, line.end, zone: draft.timeZoneIdentifier))"
+                            String(
+                                localized:
+                                    "Eligible dates: \(benefitDateRange(line.start, line.end, zone: draft.timeZoneIdentifier))"
+                            )
                         ).font(.footnote)
                         Text(
-                            "Rule applies: \(benefitDateRange(line.effectiveStart, line.effectiveEnd, zone: draft.timeZoneIdentifier))"
+                            String(
+                                localized:
+                                    "Rule applies: \(benefitDateRange(line.effectiveStart, line.effectiveEnd, zone: draft.timeZoneIdentifier))"
+                            )
                         ).font(.footnote)
                         if !line.reference.isEmpty { Text(line.reference).font(.footnote) }
                         ForEach(Array(line.sources.enumerated()), id: \.offset) { _, source in
@@ -376,48 +426,62 @@ struct BenefitAuditEditorView: View {
                             }
                         }
                         ConfirmationCheckRow(
-                            "Eligible units reviewed",
+                            String(localized: "Eligible units reviewed"),
                             isOn: $line.eligibilityConfirmed
                         )
                         .buttonStyle(.plain).accessibilityIdentifier("benefits.confirm-segment")
                     }
                 }
                 ConfirmationCheckRow(
-                    "Rules and source reviewed",
+                    String(localized: "Rules and source reviewed"),
                     isOn: $draft.rulesConfirmed
                 )
                 .accessibilityIdentifier("benefits.confirm-rules")
                 ConfirmationCheckRow(
-                    "Whole period covered",
+                    String(localized: "Whole period covered"),
                     isOn: $draft.completeEligibilityConfirmed
                 )
                 .accessibilityIdentifier("benefits.confirm-complete")
                 if draft.hasStatement {
                     Text(
-                        "Statement amount: \(draft.statementCurrencyCode) \(draft.statementAmount.isEmpty ? "not entered" : draft.statementAmount)"
+                        String(
+                            localized:
+                                "Statement amount: \(draft.statementCurrencyCode) \(draft.statementAmount.isEmpty ? "not entered" : draft.statementAmount)"
+                        )
                     ).monospacedDigit()
                     Text(
-                        "Statement units: \(draft.statementQuantity.isEmpty ? "not entered" : draft.statementQuantity) · \(draft.statementBasis.title)"
+                        String(
+                            localized:
+                                "Statement units: \(draft.statementQuantity.isEmpty ? "not entered" : draft.statementQuantity) · \(draft.statementBasis.title)"
+                        )
                     ).monospacedDigit()
                     Text(
-                        "\(benefitDateRange(draft.statementStart, draft.statementEnd, zone: draft.statementTimeZoneIdentifier)) · \(draft.statementTimeZoneIdentifier)"
+                        String(
+                            localized:
+                                "\(benefitDateRange(draft.statementStart, draft.statementEnd, zone: draft.statementTimeZoneIdentifier)) · \(draft.statementTimeZoneIdentifier)"
+                        )
                     ).font(.footnote)
                     Text(
                         draft.statementMatchesFund
-                            ? "Marked as the same fund" : "Fund match not confirmed"
+                            ? String(localized: "Marked as the same fund")
+                            : String(localized: "Fund match not confirmed")
                     ).font(.footnote)
                     ConfirmationCheckRow(
-                        "Statement facts reviewed",
+                        String(localized: "Statement facts reviewed"),
                         isOn: $draft.statementConfirmed
                     )
                     .accessibilityIdentifier("benefits.confirm-statement")
                 }
                 LinePayTextField(
                     draft.recordID == nil
-                        ? "Private note (optional)" : "Why I am correcting this check",
+                        ? String(localized: "Private note (optional)")
+                        : String(localized: "Why I am correcting this check"),
                     text: $draft.note, focus: $editing, identifier: "benefits.note")
                 Text(
-                    "A preview does not save a check. Review its scope, then explicitly save. Earlier revisions remain unchanged."
+                    String(
+                        localized:
+                            "A preview does not save a check. Review its scope, then explicitly save. Earlier revisions remain unchanged."
+                    )
                 ).font(.footnote)
             }
         }
@@ -429,7 +493,10 @@ struct BenefitAuditEditorView: View {
             try model.keepBenefitDraft(converted)
             draft = model.benefitAuditDraft ?? converted
             formatNotice =
-                "Numbers were reformatted for this region without changing their values. Review them again before saving."
+                String(
+                    localized:
+                        "Numbers were reformatted for this region without changing their values. Review them again before saving."
+                )
             errorMessage = nil
         } catch { errorMessage = benefitErrorMessage(error) }
     }
@@ -493,7 +560,9 @@ private struct BenefitReviewPreview: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 LinePayBottomBar {
                     Button(
-                        textSize.isAccessibilitySize ? "Save check" : "Save reviewed benefits check"
+                        textSize.isAccessibilitySize
+                            ? String(localized: "Save check")
+                            : String(localized: "Save reviewed benefits check")
                     ) {
                         do { onSaved(try model.saveBenefitCheck(preview.input)) } catch {
                             errorMessage = benefitErrorMessage(error)

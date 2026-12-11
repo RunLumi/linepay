@@ -51,7 +51,7 @@ struct ComparisonScopeView: View {
             if showDetails {
                 details
             } else {
-                DisclosureGroup("Supported rules and limitations") { details }
+                DisclosureGroup(String(localized: "Supported rules and limitations")) { details }
             }
         }
         .accessibilityIdentifier("legal.comparison-scope")

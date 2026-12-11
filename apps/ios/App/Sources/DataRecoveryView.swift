@@ -19,8 +19,10 @@ struct DataRecoveryView: View {
                         Text("Your saved LinePaycheck data needs attention")
                             .font(.title.bold())
                         Text(
-                            "LinePaycheck could not safely read the local state file, so it did not "
-                                + "overwrite it or invent a partial recovery."
+                            String(
+                                localized:
+                                    "LinePaycheck could not safely read the local state file, so it did not overwrite it or invent a partial recovery."
+                            )
                         )
                         .foregroundStyle(LinePayColor.textSecondary)
                     }
@@ -41,8 +43,10 @@ struct DataRecoveryView: View {
                         .tint(LinePayColor.brandPrimary)
 
                         Text(
-                            "Export the raw local file before resetting or restoring to preserve it "
-                                + "for support or manual recovery."
+                            String(
+                                localized:
+                                    "Export the raw local file before resetting or restoring to preserve it for support or manual recovery."
+                            )
                         )
                         .font(.footnote)
                         .foregroundStyle(LinePayColor.textSecondary)
@@ -58,7 +62,7 @@ struct DataRecoveryView: View {
                     NavigationLink("Support and recovery information") {
                         LegalTextView(kind: .support)
                     }
-                    BackupRestoreEntryPoint(title: "Restore from iCloud Drive")
+                    BackupRestoreEntryPoint(title: String(localized: "Restore from iCloud Drive"))
 
                     Button(role: .destructive) {
                         showingResetConfirmation = true
@@ -79,7 +83,7 @@ struct DataRecoveryView: View {
             .navigationTitle("Data recovery")
         }
         .confirmationDialog(
-            "Reset LinePay?",
+            String(localized: "Reset LinePay?"),
             isPresented: $showingResetConfirmation,
             titleVisibility: .visible
         ) {
@@ -87,7 +91,10 @@ struct DataRecoveryView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text(
-                "This removes the unreadable local state and stored paystub evidence from this iPhone. Backups saved in iCloud Drive or Files are not deleted."
+                String(
+                    localized:
+                        "This removes the unreadable local state and stored paystub evidence from this iPhone. Backups saved in iCloud Drive or Files are not deleted."
+                )
             )
         }
     }

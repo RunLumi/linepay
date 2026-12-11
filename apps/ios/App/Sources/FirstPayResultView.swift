@@ -14,13 +14,20 @@ struct FirstWorkIntroductionView: View {
                     VStack(alignment: .leading, spacing: LinePaySpacing.compact) {
                         Text("Add a shift you worked.").font(.title2.bold())
                         Text(
-                            "Pick one from this pay period\(periodText). You'll see what it should pay under the rules you just set, and every step of the math."
+                            String(
+                                localized:
+                                    "Pick one from this pay period\(periodText). You'll see what it should pay under the rules you just set, and every step of the math."
+                            )
                         )
                         .foregroundStyle(LinePayColor.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.vertical, 4)
-                    Button(model.workDraft == nil ? "Add a shift" : "Resume my work draft") {
+                    Button(
+                        model.workDraft == nil
+                            ? String(localized: "Add a shift")
+                            : String(localized: "Resume my work draft")
+                    ) {
                         addingWork = true
                     }
                     .buttonStyle(LinePayPrimaryButtonStyle())
@@ -74,21 +81,28 @@ struct FirstPayResultView: View {
                 if let context = model.periodContext(), let calculation = context.calculation {
                     Section {
                         PayAmount(
-                            label: "Expected wages for this work", money: calculation.expectedWages,
+                            label: String(localized: "Expected wages for this work"),
+                            money: calculation.expectedWages,
                             prominent: true
                         )
                         .onAppear { model.observedExpectedPay(periodID: context.id) }
                         if calculation.expectedAllowances.amount > 0 {
                             PayAmount(
-                                label: "Separate expected per diem",
+                                label: String(localized: "Separate expected per diem"),
                                 money: calculation.expectedAllowances)
                         }
                         Text(
-                            "\(LinePayFormat.workDuration(model.totalHours)) worked · pay period \(LinePayFormat.payPeriod(context.window, timeZoneIdentifier: context.timeZoneIdentifier))"
+                            String(
+                                localized:
+                                    "\(LinePayFormat.workDuration(model.totalHours)) worked · pay period \(LinePayFormat.payPeriod(context.window, timeZoneIdentifier: context.timeZoneIdentifier))"
+                            )
                         )
                         .font(.subheadline).monospacedDigit()
                         Text(
-                            "Based only on the rules you confirmed and the work logged so far. Overtime or premiums you did not turn on are not included. Keep adding shifts; when the paycheck arrives, compare it with the full period."
+                            String(
+                                localized:
+                                    "Based only on the rules you confirmed and the work logged so far. Overtime or premiums you did not turn on are not included. Keep adding shifts; when the paycheck arrives, compare it with the full period."
+                            )
                         )
                         .font(.footnote).foregroundStyle(LinePayColor.textSecondary)
                     }
@@ -102,7 +116,8 @@ struct FirstPayResultView: View {
                         work: context.workEntries, model: model)
                 } else {
                     CalculationProblemView(
-                        message: model.calculationError ?? "Review your saved work and rules.")
+                        message: model.calculationError
+                            ?? String(localized: "Review your saved work and rules."))
                     Button("Return to my work") { complete() }.linePayRowAction()
                 }
                 if let errorMessage {

@@ -1,0 +1,47 @@
+{
+  "locale": "tr",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Maaşın doğru mu?",
+      "caption": "Maaş bordronu çalıştığın saatlerle karşılaştır.",
+      "qualifier": "Örnek veriler · İlk maaş kontrolü ücretsiz · Sonraki kontroller için Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Maaş gününden önce öğren",
+      "caption": "Vardiyaları kaydet. Beklenen brüt ücreti gör.",
+      "qualifier": "Örnek veriler"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Tara. İncele. Karşılaştır.",
+      "caption": "Bordro rakamları iPhone'da okunur. Onaylayan sensin.",
+      "qualifier": "Örnek veriler"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Olası mesai farklarını yakala",
+      "caption": "Tanımlı çift ücret, satır satır kontrol edilir.",
+      "qualifier": "Örnek veriler"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Her rakam açıklanır",
+      "caption": "Her satırın izini işe ve bordroya kadar sür.",
+      "qualifier": "Örnek veriler"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Karmaşık maaşlara göre",
+      "caption": "Çağrı asgarisi, harcırah ve tarihli kurallar.",
+      "qualifier": "Örnek veriler"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "locale": "zh-Hant",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "薪水有算對嗎？",
+      "caption": "把薪資單和你的工時對一對。",
+      "qualifier": "示意資料 · 首次薪資核對免費 · 後續核對需 Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "發薪前，先知道能領多少",
+      "caption": "記錄班次，查看預估稅前薪資。",
+      "qualifier": "示意資料"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "掃描。核對。比較。",
+      "caption": "薪資單數字在 iPhone 上辨識，由你逐項確認。",
+      "qualifier": "示意資料"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "找出可能的加班落差",
+      "caption": "依設定的雙倍薪資，逐行核對。",
+      "qualifier": "示意資料"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "每個數字都有依據",
+      "caption": "每一行都能追溯到工時和薪資單。",
+      "qualifier": "示意資料"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "為複雜薪資而生",
+      "caption": "最低出勤保障、津貼和依日期生效的規則。",
+      "qualifier": "示意資料"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "locale": "pa-IN",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "ਕੀ ਤੁਹਾਡੀ ਤਨਖ਼ਾਹ ਸਹੀ ਹੈ?",
+      "caption": "ਪੇ-ਸਲਿੱਪ ਨੂੰ ਆਪਣੇ ਕੰਮ ਦੇ ਘੰਟਿਆਂ ਨਾਲ ਮਿਲਾਓ।",
+      "qualifier": "ਉਦਾਹਰਨ ਡੇਟਾ · ਪਹਿਲੀ ਪੇ-ਸਲਿੱਪ ਜਾਂਚ ਮੁਫ਼ਤ · ਅਗਲੀਆਂ ਜਾਂਚਾਂ ਲਈ Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "ਤਨਖ਼ਾਹ ਤੋਂ ਪਹਿਲਾਂ ਜਾਣੋ",
+      "caption": "ਸ਼ਿਫ਼ਟ ਦਰਜ ਕਰੋ, ਅਨੁਮਾਨਿਤ ਕੁੱਲ ਤਨਖ਼ਾਹ ਵੇਖੋ।",
+      "qualifier": "ਉਦਾਹਰਨ ਡੇਟਾ"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "ਸਕੈਨ। ਜਾਂਚ। ਤੁਲਨਾ।",
+      "caption": "ਅੰਕੜੇ iPhone ’ਤੇ ਪੜ੍ਹੇ ਜਾਂਦੇ ਹਨ। ਪੁਸ਼ਟੀ ਤੁਸੀਂ ਕਰੋ।",
+      "qualifier": "ਉਦਾਹਰਨ ਡੇਟਾ"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "ਓਵਰਟਾਈਮ ਵਿੱਚ ਸੰਭਾਵੀ ਫ਼ਰਕ",
+      "caption": "ਤੈਅ ਕੀਤੀ ਦੁੱਗਣੀ ਦਰ, ਹਰ ਲਾਈਨ ਦੀ ਜਾਂਚ।",
+      "qualifier": "ਉਦਾਹਰਨ ਡੇਟਾ"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "ਹਰ ਅੰਕੜੇ ਦੀ ਵਿਆਖਿਆ",
+      "caption": "ਹਰ ਲਾਈਨ ਨੂੰ ਕੰਮ ਅਤੇ ਪੇ-ਸਲਿੱਪ ਨਾਲ ਜੋੜੋ।",
+      "qualifier": "ਉਦਾਹਰਨ ਡੇਟਾ"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "ਗੁੰਝਲਦਾਰ ਤਨਖ਼ਾਹ ਲਈ ਬਣਿਆ",
+      "caption": "ਕਾਲ-ਆਊਟ ਘੱਟੋ-ਘੱਟ, ਰੋਜ਼ਾਨਾ ਭੱਤਾ ਅਤੇ ਤਾਰੀਖ਼ ਨਿਯਮ।",
+      "qualifier": "ਉਦਾਹਰਨ ਡੇਟਾ"
+    }
+  ]
+}

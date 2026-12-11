@@ -1,0 +1,47 @@
+{
+  "locale": "es-MX",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "¿Tu pago está bien?",
+      "caption": "Compara tu recibo de nómina con tus horas trabajadas.",
+      "qualifier": "Datos ilustrativos · Primera revisión gratis · Pro para revisiones continuas"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Sabe cuánto cobrarás",
+      "caption": "Registra turnos. Ve tu sueldo bruto esperado.",
+      "qualifier": "Datos ilustrativos"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Escanea. Revisa. Compara.",
+      "caption": "Cifras leídas en tu iPhone. Tú confirmas cada una.",
+      "qualifier": "Datos ilustrativos"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Posibles huecos en tiempo extra",
+      "caption": "Pago doble configurado, revisado línea por línea.",
+      "qualifier": "Datos ilustrativos"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Cada cifra, explicada",
+      "caption": "Rastrea cada línea a tu trabajo y a tu recibo.",
+      "qualifier": "Datos ilustrativos"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Hecha para pagos complejos",
+      "caption": "Mínimos por llamado, viáticos y reglas con fecha.",
+      "qualifier": "Datos ilustrativos"
+    }
+  ]
+}
