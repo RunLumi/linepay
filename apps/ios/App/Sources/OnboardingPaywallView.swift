@@ -47,7 +47,10 @@ struct ProPaywallView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Remind me before I'm charged").font(.headline)
                                     Text(
-                                        "A notification \(TrialReminder.leadDays) days before the trial ends. Asked once, kept on this iPhone."
+                                        String(
+                                            localized:
+                                                "A notification \(TrialReminder.leadDays) days before the trial ends. Asked once, kept on this iPhone."
+                                        )
                                     )
                                     .font(.subheadline)
                                     .foregroundStyle(LinePayColor.textSecondary)
@@ -67,7 +70,7 @@ struct ProPaywallView: View {
             // Identify only the scrolling content: an identifier applied outside the inset would
             // replace the purchase controls' own identifiers.
             .accessibilityIdentifier("paywall.screen")
-            .linePayHardTopEdge()
+            .linePayHardScrollEdges()
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // Keep the purchase terms and the free escape route reachable without scrolling.
                 // At accessibility sizes they flow inline instead of covering the content.
@@ -130,16 +133,22 @@ struct ProPaywallView: View {
     private var benefits: some View {
         VStack(alignment: .leading, spacing: LinePaySpacing.standard) {
             benefit(
-                "doc.text.viewfinder", title: "Every payday, not just the first",
+                "doc.text.viewfinder", title: String(localized: "Every payday, not just the first"),
                 detail:
-                    "Your first check is free. Pro checks each paycheck after that: scan the paystub or type in its gross pay."
+                    String(
+                        localized:
+                            "Your first check is free. Pro checks each paycheck after that: scan the paystub or type in its gross pay."
+                    )
             )
             benefit(
-                "list.bullet.rectangle", title: "Follow every possible difference",
-                detail: "Trace it back to the hours, rule and calculation behind it.")
+                "list.bullet.rectangle",
+                title: String(localized: "Follow every possible difference"),
+                detail: String(
+                    localized: "Trace it back to the hours, rule and calculation behind it."))
             benefit(
-                "square.and.arrow.up", title: "Keep a record of every check",
-                detail: "Save the evidence behind each check and share it when you choose.")
+                "square.and.arrow.up", title: String(localized: "Keep a record of every check"),
+                detail: String(
+                    localized: "Save the evidence behind each check and share it when you choose."))
         }
     }
 
@@ -171,17 +180,25 @@ struct ProPaywallView: View {
                 .padding(.bottom, LinePaySpacing.compact)
             timelineStep(
                 "lock.open", when: "Today",
-                detail: "Pro unlocks. Nothing is charged today.", isLast: false)
+                detail: String(localized: "Pro unlocks. Nothing is charged today."), isLast: false)
             timelineStep(
                 remindBeforeTrialEnds && store.purchasingEnabled ? "bell" : "calendar",
                 when: remind,
                 detail: remindBeforeTrialEnds && store.purchasingEnabled
-                    ? "We remind you the trial ends in \(TrialReminder.leadDays) days. Cancel at least 24 hours before it ends in Apple subscription settings and you pay nothing."
-                    : "Cancel at least 24 hours before the trial ends in Apple subscription settings and you pay nothing.",
+                    ? String(
+                        localized:
+                            "We remind you the trial ends in \(TrialReminder.leadDays) days. Cancel at least 24 hours before it ends in Apple subscription settings and you pay nothing."
+                    )
+                    : String(
+                        localized:
+                            "Cancel at least 24 hours before the trial ends in Apple subscription settings and you pay nothing."
+                    ),
                 isLast: false)
             timelineStep(
                 "creditcard", when: ends,
-                detail: "Your annual plan starts: \(plan.displayPrice) for the \(plan.periodName).",
+                detail: String(
+                    localized:
+                        "Your annual plan starts: \(plan.displayPrice) for the \(plan.periodName)."),
                 isLast: true)
         }
         .padding(LinePaySpacing.standard)
@@ -239,10 +256,14 @@ struct ProPaywallView: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(alignment: .firstTextBaseline, spacing: LinePaySpacing.compact) {
-                        Text(yearly ? "Annual · Recommended" : "Monthly").font(.headline)
+                        Text(
+                            yearly
+                                ? String(localized: "Annual · Recommended")
+                                : String(localized: "Monthly")
+                        ).font(.headline)
                         Spacer(minLength: 0)
                         if yearly, let percent = store.annualSavingsPercent {
-                            badge("Save \(percent)%")
+                            badge(String(localized: "Save \(percent)%"))
                         }
                     }
                     Text(priceLine(plan)).font(.title3.bold().monospacedDigit())
@@ -268,19 +289,20 @@ struct ProPaywallView: View {
     }
 
     private func priceLine(_ plan: ProPlan?) -> String {
-        plan.map { "\($0.displayPrice) / \($0.periodName)" } ?? "Price unavailable"
+        plan.map { String(localized: "\($0.displayPrice) / \($0.periodName)") }
+            ?? String(localized: "Price unavailable")
     }
 
     private func planDetail(_ plan: ProPlan) -> String {
         switch (plan.period, plan.freeTrial) {
         case (.year, let trial?):
             let equivalent = plan.monthlyEquivalent.map { " Works out to \($0)/month." } ?? ""
-            return "\(trial.duration) free, then billed yearly.\(equivalent)"
+            return String(localized: "\(trial.duration) free, then billed yearly.\(equivalent)")
         case (.year, nil):
             let equivalent = plan.monthlyEquivalent.map { " Works out to \($0)/month." } ?? ""
-            return "Billed yearly, starting today.\(equivalent)"
+            return String(localized: "Billed yearly, starting today.\(equivalent)")
         case (.month, _):
-            return "Billed monthly, starting today. No free trial."
+            return String(localized: "Billed monthly, starting today. No free trial.")
         }
     }
 
@@ -336,7 +358,10 @@ struct ProPaywallView: View {
     private var footer: some View {
         VStack(alignment: .leading, spacing: LinePaySpacing.compact) {
             Text(
-                "No LinePaycheck account. Your pay data stays on this iPhone by default, and saved records stay readable if Pro ends."
+                String(
+                    localized:
+                        "No LinePaycheck account. Your pay data stays on this iPhone by default, and saved records stay readable if Pro ends."
+                )
             )
             .font(.footnote).foregroundStyle(LinePayColor.textSecondary)
             .fixedSize(horizontal: false, vertical: true)
@@ -367,29 +392,55 @@ struct ProPaywallView: View {
     }
     private var purchaseTitle: String {
         if isPurchasing { return "Purchasing…" }
-        guard canPurchase else { return store.isLoading ? "Loading prices…" : "Prices unavailable" }
-        if let trial = selectedTrial { return "Start my \(trial.length) free trial" }
-        return selectedPlan?.period == .year ? "Subscribe yearly" : "Subscribe monthly"
+        guard canPurchase else {
+            return store.isLoading
+                ? String(localized: "Loading prices…")
+                : String(localized: "Prices unavailable")
+        }
+        if let trial = selectedTrial {
+            return String(localized: "Start my \(trial.length) free trial")
+        }
+        return selectedPlan?.period == .year
+            ? String(localized: "Subscribe yearly")
+            : String(localized: "Subscribe monthly")
     }
     private var billingTerms: String {
         guard let plan = selectedPlan else {
             return
-                "Pro can be bought once the App Store supplies its price. Your saved work and free features remain available."
+                String(
+                    localized:
+                        "Pro can be bought once the App Store supplies its price. Your saved work and free features remain available."
+                )
         }
         if let trial = plan.freeTrial {
             return
-                "\(trial.duration) free, then \(plan.displayPrice) per \(plan.periodName), renewing automatically. Cancel at least 24 hours before the trial ends to avoid being charged."
+                String(
+                    localized:
+                        "\(trial.duration) free, then \(plan.displayPrice) per \(plan.periodName), renewing automatically. Cancel at least 24 hours before the trial ends to avoid being charged."
+                )
         }
         return
-            "\(plan.displayPrice) billed today and every \(plan.periodName) until you cancel in Apple subscription settings."
+            String(
+                localized:
+                    "\(plan.displayPrice) billed today and every \(plan.periodName) until you cancel in Apple subscription settings."
+            )
     }
     private var confirmationText: String {
         guard let date = store.renewalDate else {
             return
-                "Apple verified your Pro access. Your saved work is ready to continue. Manage billing in Apple subscription settings."
+                String(
+                    localized:
+                        "Apple verified your Pro access. Your saved work is ready to continue. Manage billing in Apple subscription settings."
+                )
         }
-        let action = store.willAutoRenew == true ? "Renews" : "Ends"
-        let prefix = store.isTrial ? "Your free trial is active. " : "Your subscription is active. "
+        let action =
+            store.willAutoRenew == true
+            ? String(localized: "Renews")
+            : String(localized: "Ends")
+        let prefix =
+            store.isTrial
+            ? String(localized: "Your free trial is active. ")
+            : String(localized: "Your subscription is active. ")
         var reminder = ""
         if store.isTrial, remindBeforeTrialEnds {
             reminder =
@@ -399,12 +450,16 @@ struct ProPaywallView: View {
                 ?? " No reminder was set: notifications for LinePaycheck are off or unavailable."
         }
         return prefix
-            + "\(action) on \(date.formatted(date: .abbreviated, time: .shortened)).\(reminder) Manage billing in Apple subscription settings."
+            + String(
+                localized:
+                    "\(action) on \(date.formatted(date: .abbreviated, time: .shortened)).\(reminder) Manage billing in Apple subscription settings."
+            )
     }
     private func purchase() {
         guard canPurchase else { return }
         isPurchasing = true
-        let renewalPrice = selectedPlan.map { "\($0.displayPrice) per \($0.periodName)" } ?? ""
+        let renewalPrice =
+            selectedPlan.map { String(localized: "\($0.displayPrice) per \($0.periodName)") } ?? ""
         Task {
             let purchased = await store.purchase(productID: selectedProductID)
             if purchased, store.isTrial, remindBeforeTrialEnds, let ends = store.renewalDate {

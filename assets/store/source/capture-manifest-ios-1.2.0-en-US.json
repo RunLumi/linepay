@@ -1,0 +1,125 @@
+{
+  "platform": "ios",
+  "locale": "en-US",
+  "displayType": "APP_IPHONE_67",
+  "fixtureID": "store-week-2026-08-v1",
+  "captureTest": "LinePayUITests/PaydayJourneyTests/testV4LocalizedStoreScreenshots",
+  "sourceCommit": "d4eb50e",
+  "appVersion": "1.2.0",
+  "buildNumber": "16",
+  "device": "iPhone 16 (Simulator, iOS 18.5)",
+  "osVersion": "iOS 18.5",
+  "appearance": "light",
+  "payrollTimeZone": "America/Chicago",
+  "note": "The other 49 store locales are composed by scripts/compose-all-store-screenshots.sh from per-language captures of the same test; those exports and captures are retained in the private release bundle and their checksums are in the 1.2.0 release receipt.",
+  "images": [
+    {
+      "id": "01-paycheck-result",
+      "export": "assets/store/exports/ios/1.2.0/en-US/01-paycheck-result.png",
+      "exportSHA256": "bc5b17a96655965a60d675963a6e23eea21536ad084f18cd436a45cb95a99ba6",
+      "exportPixels": [
+        1320,
+        2868
+      ],
+      "rawCapture": "assets/store/raw/ios/1.2.0/en/store-v3-01-paycheck-result.png",
+      "rawSHA256": "80ec27ffecdba5cac0097ff4eb5cea9d36808ba58718a7a5d42d93d861964e0e",
+      "sourceCropPixels": null,
+      "scaledCapturePixels": null,
+      "headline": "Is your paycheck right?",
+      "caption": "Compare your paystub with the hours you worked.",
+      "qualifier": "Illustrative data · First paycheck check free · Pro for ongoing checks",
+      "productState": "confirmed-line-comparison-possible-difference-paystub-lower",
+      "accessRequirement": "First check free; Pro for later periods"
+    },
+    {
+      "id": "02-expected-pay",
+      "export": "assets/store/exports/ios/1.2.0/en-US/02-expected-pay.png",
+      "exportSHA256": "81845c6fb854668eaaf0c4240dd3dae825117b469c9639a18b6a4b0e8a5be5b1",
+      "exportPixels": [
+        1320,
+        2868
+      ],
+      "rawCapture": "assets/store/raw/ios/1.2.0/en/store-v3-02-today.png",
+      "rawSHA256": "995c428d38362a292e4b0754a39bf597a3e7869629bf2f5196aa20397a95048c",
+      "sourceCropPixels": null,
+      "scaledCapturePixels": null,
+      "headline": "Know your pay before payday",
+      "caption": "Log shifts. See your expected gross pay.",
+      "qualifier": "Illustrative data",
+      "productState": "today-expected-wages-open-period",
+      "accessRequirement": "Free"
+    },
+    {
+      "id": "03-scan-paystub",
+      "export": "assets/store/exports/ios/1.2.0/en-US/03-scan-paystub.png",
+      "exportSHA256": "afe343201f4d07c0ac6286164376170a958fed532306dbc972f37a299b86851a",
+      "exportPixels": [
+        1320,
+        2868
+      ],
+      "rawCapture": "assets/store/raw/ios/1.2.0/en/store-v3-03-scan-review.png",
+      "rawSHA256": "cd9057ef917e40306f0ee561e636c086fc2935a0370c6f018550b6764743ef3a",
+      "sourceCropPixels": null,
+      "scaledCapturePixels": null,
+      "headline": "Scan. Review. Compare.",
+      "caption": "Paystub figures read on your iPhone. You confirm each one.",
+      "qualifier": "Illustrative data",
+      "productState": "paystub-review-confirm-dates-and-gross",
+      "accessRequirement": "Free"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "export": "assets/store/exports/ios/1.2.0/en-US/04-overtime-gaps.png",
+      "exportSHA256": "e3e4dafe9c1c75245e52d6487b8a64573ecea93866ff762327e2c90601654385",
+      "exportPixels": [
+        1320,
+        2868
+      ],
+      "rawCapture": "assets/store/raw/ios/1.2.0/en/store-v3-04-line-differences.png",
+      "rawSHA256": "dba8316c54cff83f18d001d504fd4e5a56008e2f0313dc313ddb12992adcce1c",
+      "sourceCropPixels": null,
+      "scaledCapturePixels": null,
+      "headline": "Spot possible overtime gaps",
+      "caption": "Configured double time, checked line by line.",
+      "qualifier": "Illustrative data",
+      "productState": "audit-line-double-time-difference",
+      "accessRequirement": "Free"
+    },
+    {
+      "id": "05-evidence",
+      "export": "assets/store/exports/ios/1.2.0/en-US/05-evidence.png",
+      "exportSHA256": "3703a8e37e91adaaea0c25fba91a48b5b031457eda28a7ba9492d46ec7d0faf8",
+      "exportPixels": [
+        1320,
+        2868
+      ],
+      "rawCapture": "assets/store/raw/ios/1.2.0/en/store-v3-05-line-evidence.png",
+      "rawSHA256": "874ee4f97907214cfd38b01d4a28f6a005716d6b54fd6e85542bf29388bbdebf",
+      "sourceCropPixels": null,
+      "scaledCapturePixels": null,
+      "headline": "Every number explained",
+      "caption": "Trace each line to your work and your paystub.",
+      "qualifier": "Illustrative data",
+      "productState": "audit-line-scope-and-source-evidence",
+      "accessRequirement": "Free"
+    },
+    {
+      "id": "06-complex-pay",
+      "export": "assets/store/exports/ios/1.2.0/en-US/06-complex-pay.png",
+      "exportSHA256": "e1dfb2ea6084d09ce3db5084bbc1a16ad2e8accffc67136303e4fef0f0cf5d7d",
+      "exportPixels": [
+        1320,
+        2868
+      ],
+      "rawCapture": "assets/store/raw/ios/1.2.0/en/store-v3-06-advanced-rules.png",
+      "rawSHA256": "d3e194cb625227a43f1052250e6929c3ebecc801b33e3bc0e0d9d8f599b35db6",
+      "sourceCropPixels": null,
+      "scaledCapturePixels": null,
+      "headline": "Built for complex pay",
+      "caption": "Callout minimums, per diem and dated rules.",
+      "qualifier": "Illustrative data",
+      "productState": "pay-profile-premiums-callout-per-diem",
+      "accessRequirement": "Free"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+search exit=0
+header exit=0
+icon exit=0

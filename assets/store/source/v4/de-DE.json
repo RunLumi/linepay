@@ -1,0 +1,47 @@
+{
+  "locale": "de-DE",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Stimmt dein Gehalt?",
+      "caption": "Vergleiche deine Abrechnung mit deinen Arbeitsstunden.",
+      "qualifier": "Beispieldaten · Erste Gehaltsprüfung gratis · Pro für weitere Prüfungen"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Dein Lohn vor dem Zahltag",
+      "caption": "Schichten erfassen, erwarteten Bruttolohn sehen.",
+      "qualifier": "Beispieldaten"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Scannen. Prüfen. Vergleichen.",
+      "caption": "Werte lesen wir auf dem iPhone. Du bestätigst jeden.",
+      "qualifier": "Beispieldaten"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Mögliche Überstunden-Lücken",
+      "caption": "Eingestellter Doppelsatz, Zeile für Zeile geprüft.",
+      "qualifier": "Beispieldaten"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Jede Zahl erklärt",
+      "caption": "Jede Zeile zu Arbeit und Abrechnung zurückverfolgen.",
+      "qualifier": "Beispieldaten"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Für komplexe Vergütung",
+      "caption": "Mindesteinsatz, Spesen und Regeln mit Datum.",
+      "qualifier": "Beispieldaten"
+    }
+  ]
+}

@@ -4,6 +4,8 @@ Operational workflow for `com.streamentry.linepay`. Prefer supported App Store C
 
 Checked September 5, 2026 against Apple's OpenAPI specification **4.4.1** and the actual 1.0 (2) upload. This is a procedure, not evidence that the app is published. The dated [build 2 handoff](evidence/release-build-2-2026-09-05.md) records that run and its blockers.
 
+October 23, 2026: Apple OpenAPI **4.5.1** was checked for the [1.0.6 name-only submission](evidence/release-1.0.6-2026-10-23.md). Version creation, draft-name update, build selection and REST review submission were executed and read back under the standing owner-approved per-release waiver. The result was `WAITING_FOR_REVIEW`; public manual release remains unexercised in that run.
+
 ## 1. Boundaries and evidence
 
 | Milestone | Required evidence | Does not prove |
@@ -30,6 +32,16 @@ read of app `6808889292` with bundle `com.streamentry.linepay` before using it. 
 filename alone is not a verified pairing. Retain the chosen reference and live readback in the
 private release directory; the owner need not choose among known working keys. This does not grant
 authority to create keys, expand roles, or bypass the source-bound release checks.
+
+After a successful authenticated read, retain `credential-reference.json` in the private release
+bundle with `key_id`, `issuer_id`, `private_key_path`, `app_id`, `bundle_id`, `verified_at` and
+`scope`. This is a reference to an existing key; do not copy the `.p8` into the release bundle.
+On the current host, retained bundles are under `/Volumes/SSD/LinePaycheck-releases/`; the bundle
+is private (mode 0700) and its credential-reference file is mode 0600. Verify the intended app
+again before reuse. Do not depend on an old temporary readback directory remaining available,
+and never commit the issuer reference, key contents or tokens. October 22 read-only discovery
+verified the documented App Manager key against app `6808889292`; that verification did not
+create a key, alter its role or authorize any write.
 
 Prerequisites: repository-pinned Xcode/XcodeGen, a Python environment with `cryptography`, and `jq` for inspecting JSON. The Python package is developer tooling only, not an app dependency. Verify the existing environment before installing anything:
 
@@ -106,7 +118,7 @@ a required operation, resolve the missing evidence or reviewed policy—not the 
    python3 scripts/asc-api.py "/v1/apps/$ASC_APP_ID/buildUploads?limit=20"
    ```
 
-3. Set `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION` deliberately in `apps/ios/project.yml`. Keep bundle ID and `LinePay` scheme unchanged. Set `CFBundleDisplayName` from the exact candidate in [app-store.md](app-store.md); the owner-selected 1.1.0 build 13 candidate is **Lineman Pay**, pending availability/confusability review and release gates. Never reuse a version/build pair after an uncertain upload without checking Apple first.
+3. Set `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION` deliberately in `apps/ios/project.yml`. Keep bundle ID and `LinePay` scheme unchanged. Set `CFBundleDisplayName` from the exact candidate in [app-store.md](app-store.md); the owner-selected full-update candidate is **Paycheck Audit** (October 24; supersedes Lineman Pay), pending availability/confusability review and release gates. Never reuse a version/build pair after an uncertain upload without checking Apple first.
 4. Run `bash scripts/agent-doctor.sh` and `bash scripts/agent-verify.sh ui` when Maestro is available; `ui` includes the native gate, so do not redundantly run `ios` first. Record unsupported manual checks honestly. Re-run only checks invalidated by later changes.
 5. Verify the icon is opaque, the privacy manifest is bundled, permissions match behavior, StoreKit IDs match the configured products, and supported migration/recovery paths are safe.
 
@@ -305,7 +317,7 @@ Apple says this release request cannot be canceled. Do not execute it as a readi
 
 Document the source revision/diff, version/build, IPA SHA-256, Apple build/upload/submission IDs, validation results, exact TestFlight groups and notification choices, StoreKit evidence, approved compliance answers, final state and observation time, public URL if verified, and remaining blockers/owner. Exclude secrets and raw contact/tester data.
 
-Mark each step **executed and verified**, **documented but not exercised**, or **blocked**. Build 2 verified local archive/export, API-key upload, processing, metadata updates and build selection. On September 5 the user explicitly requested Chrome for the final submission: Apple accepted review submission `b44b871f-7e40-4570-829b-50ce9a640fd0`, and subsequent REST reads confirmed `WAITING_FOR_REVIEW`. That is UI submission plus API readback, not proof that the REST submission-write examples ran. Beta distribution, REST submission writes, and public-release examples remain unexercised for LinePaycheck.
+Mark each step **executed and verified**, **documented but not exercised**, or **blocked**. Build 2 verified local archive/export, API-key upload, processing, metadata updates and build selection. On September 5 the user explicitly requested Chrome for the final submission: Apple accepted review submission `b44b871f-7e40-4570-829b-50ce9a640fd0`, and subsequent REST reads confirmed `WAITING_FOR_REVIEW`. That is UI submission plus API readback, not proof that the REST submission-write examples ran. At that September 5 handoff, beta distribution, REST submission writes and public-release examples remained unexercised. REST submission was subsequently verified in the October 23 receipt above.
 
 After a future successful release, update the dated run record with the actual TestFlight/review/public readbacks and amend this guide only for newly proven operational details. This documentation request does not itself authorize another upload, tester notification, compliance declaration, or publication.
 

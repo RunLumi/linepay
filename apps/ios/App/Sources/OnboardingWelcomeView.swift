@@ -25,8 +25,10 @@ struct OnboardingWelcomeView: View {
                         .foregroundStyle(LinePayColor.textPrimary)
 
                     Text(
-                        "Track what you worked. Compare expected pay with your paystub. "
-                            + "Understand possible differences."
+                        String(
+                            localized:
+                                "Track what you worked. Compare expected pay with your paystub. ")
+                            + String(localized: "Understand possible differences.")
                     )
                     .font(.title3)
                     .foregroundStyle(LinePayColor.textSecondary)
@@ -36,20 +38,26 @@ struct OnboardingWelcomeView: View {
                 VStack(alignment: .leading, spacing: LinePaySpacing.standard) {
                     trustRow(
                         icon: "person.crop.circle.badge.xmark",
-                        title: "No account",
-                        detail: "No email, password, or employer payroll login."
+                        title: String(localized: "No account"),
+                        detail: String(localized: "No email, password, or employer payroll login.")
                     )
                     trustRow(
                         icon: "iphone",
-                        title: "Private by default",
+                        title: String(localized: "Private by default"),
                         detail:
-                            "Your pay data stays on this iPhone unless you choose to export or back it up."
+                            String(
+                                localized:
+                                    "Your pay data stays on this iPhone unless you choose to export or back it up."
+                            )
                     )
                     trustRow(
                         icon: "equal.circle",
-                        title: "Explainable pay",
+                        title: String(localized: "Explainable pay"),
                         detail:
-                            "See how the hourly rate and rules you confirm turn worked hours into expected pay."
+                            String(
+                                localized:
+                                    "See how the hourly rate and rules you confirm turn worked hours into expected pay."
+                            )
                     )
                 }
                 if onImportAgreement != nil || onImportCrewRules != nil {
@@ -68,7 +76,7 @@ struct OnboardingWelcomeView: View {
                         .buttonStyle(LinePaySecondaryButtonStyle())
                         .accessibilityIdentifier("onboarding.import-crew-rules")
                 }
-                BackupRestoreEntryPoint(title: "Restore from iCloud Drive")
+                BackupRestoreEntryPoint(title: String(localized: "Restore from iCloud Drive"))
             }
             .padding(LinePaySpacing.section)
             .padding(.top, LinePaySpacing.section)

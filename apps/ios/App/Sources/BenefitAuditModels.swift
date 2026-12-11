@@ -150,7 +150,10 @@ struct BenefitAuditDraft: Codable, Hashable, Sendable, Identifiable {
             rulesConfirmed, [".", ","].contains(decimalSeparator),
             PayProfileDraft.supportedCurrencyCodes.contains(currencyCode),
             PayProfileDraft.supportedCurrencyCodes.contains(statementCurrencyCode)
-        else { throw AppModelError.invalidField("Review the fund, currency and source rules") }
+        else {
+            throw AppModelError.invalidField(
+                String(localized: "Review the fund, currency and source rules"))
+        }
         let period = try window(start, end)
         let lines = try segments.map { draft in
             let rate = try StrictDecimal.parse(

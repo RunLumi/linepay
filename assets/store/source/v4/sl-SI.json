@@ -1,0 +1,47 @@
+{
+  "locale": "sl-SI",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Je plača prava?",
+      "caption": "Primerjaj plačilno listo z opravljenimi urami.",
+      "qualifier": "Ilustrativni podatki · Prvi pregled brezplačno · Pro za nadaljnja preverjanja"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Plačo poznaš vnaprej",
+      "caption": "Beleži izmene. Poglej pričakovani bruto znesek.",
+      "qualifier": "Ilustrativni podatki"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Skeniraj. Preglej. Primerjaj.",
+      "caption": "Zneske prebere iPhone. Vsakega potrdiš ti.",
+      "qualifier": "Ilustrativni podatki"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Možne razlike pri nadurah",
+      "caption": "Nastavljena dvojna postavka, vrstico za vrstico.",
+      "qualifier": "Ilustrativni podatki"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Vsak znesek pojasnjen",
+      "caption": "Sledi vsaki vrstici do dela in plačilne liste.",
+      "qualifier": "Ilustrativni podatki"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Za zahtevne obračune plač",
+      "caption": "Minimumi za klic, dnevnice in pravila z datumom.",
+      "qualifier": "Ilustrativni podatki"
+    }
+  ]
+}

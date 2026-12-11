@@ -158,15 +158,30 @@ enum VoiceWorkError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unsupportedReading:
-            "Use the example format, including work type, both clock times and either each unpaid break or ‘no unpaid breaks’. Extra or conflicting instructions need manual entry."
+            String(
+                localized:
+                    "Use the example format, including work type, both clock times and either each unpaid break or ‘no unpaid breaks’. Extra or conflicting instructions need manual entry."
+            )
         case .ambiguousClock:
-            "A clock time is unclear. Use AM/PM, noon, midnight or a 24-hour time such as 19:30."
+            String(
+                localized:
+                    "A clock time is unclear. Use AM/PM, noon, midnight or a 24-hour time such as 19:30."
+            )
         case .endBeforeStart:
-            "End must be after start. For overnight work, say or type ‘next day’ after the end time."
+            String(
+                localized:
+                    "End must be after start. For overnight work, say or type ‘next day’ after the end time."
+            )
         case .invalidBreak:
-            "Each unpaid break must be inside the shift, end after it starts and not overlap another break."
+            String(
+                localized:
+                    "Each unpaid break must be inside the shift, end after it starts and not overlap another break."
+            )
         case .daylightSavingClock:
-            "A clock time is missing or repeated at a daylight-saving change. Enter and review these dates manually in the work editor."
+            String(
+                localized:
+                    "A clock time is missing or repeated at a daylight-saving change. Enter and review these dates manually in the work editor."
+            )
         }
     }
 }

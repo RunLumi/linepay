@@ -1,7 +1,7 @@
 {
   "reviewedOn": "2026-10-04",
   "appVersion": "1.0.5",
-  "note": "Targeted v2 paycycle review on 2026-10-16: updated setup/getting-started; pay-rules and changing-rules remain accurate. Other source reviews retain the recorded baseline; v2 release pending. Targeted follow-up and report review: updated audit-results and evidence-and-reports; v2 not yet released. Targeted local agreement import review on 2026-10-16; updated setup, source evidence, deletion and backup guidance; remaining ledger/history/pay/work/billing/support instructions unchanged. Not a full-site release review. Targeted v2 benefits review on 2026-10-16: new fund/period, source, revision and report guide; updated backup, privacy and history scope. Not a full-site release review. Region-change recovery re-reviewed: valid inputs reformat exactly; partial input remains unchanged and blocks preview until corrected. Scoped cleanup now accepts benefits reports. Targeted device-local activity review on October 16: documented opt-out, exact manual diagnostic preview/Files export, activity-only clear, retention and exclusion from financial backups. Usage days can be personal; no global conversion evidence. Other public steps unchanged. Targeted v2 voice review on October 16: explicit typed/voice reading, selected work date/timezone, required break facts, reviewed proposal and separate final save; temporary audio/permissions/local-only fallback documented. Physical microphone/recognition accuracy is not yet proven. Targeted October 17 protected-backup review: optional per-copy protection, separate password acknowledgement, unlock before replacement preview, no password recovery, legacy compatibility, existing provider-delivery limits. Cross-device and Android/PWA restoration remain distinct evidence. Targeted October 17 precision review: exact seconds through cent rounding; affected active checks require re-review, original closed estimates/revisions remain frozen, explicit closed review appends current-precision comparison. No legal coverage or recovered-money claim. Targeted duration presentation review: clock quantities use minute/second duration labels with hourly rate units; approximate display is marked and never feeds money calculations. Paystub-hour entry/comparison remains distinct. Targeted October17 native crew candidate review: existing mapped public steps unchanged; new candidate Files/adoption instructions remain internal pending native runtime, provider and visual acceptance. This is not a complete public-guide release review. Targeted October17 weekly correction: v2 candidate guidance for exact 168-hour boundary and remuneration classification; no automatic audit clearance or native runtime approval. Targeted October 17 assessment-v4/schema9 review: active weekly re-review, retained earlier comparisons, recorded historical PDF scope and no shortfall marketing from Needs review. Candidate native execution remains pending; no complete release/guide approval. Targeted October18 assessment5/schema10 review: exact base-time evidence for premium-only money lines, explicit active re-review and retained producer4 receipts; native execution and release approval remain pending. Targeted October18 native crew guide: documented the candidate Files workflow, status beside each action and fixed imported scope; ordinary manual changes remain available. Physical/cross-device and release acceptance remain pending. Targeted October 19 native follow-up review: audit-results, evidence-and-reports, and backup-and-restore now describe optional saved-line references, exact-revision report scope, explicit report opt-in, and schema-10 migration without inferred links. This is not a full-site or release-candidate freshness review. Targeted October 19 v3 copy review (iOS 1.1.0 candidate): welcome headline/CTA, Overtime and premiums vs Advanced rules sections, Possible difference / No difference within compared items / Unable to verify result titles, paystub-period-mismatch message and report title; getting-started, pay-rules, audit-results, troubleshooting and glossary updated. Screenshots in user-guide/data/screenshots.json predate this copy and must be recaptured before release; not a release approval. Targeted October 20 Dynamic Type layout re-review: Today work-row content now keeps intrinsic vertical size and audit status aligns to the top when its unchanged scope text wraps; getting-started, recording-work and audit-results instructions remain accurate. Release screenshot recapture is still pending.",
+  "note": "Targeted v2 paycycle review on 2026-10-16: updated setup/getting-started; pay-rules and changing-rules remain accurate. Other source reviews retain the recorded baseline; v2 release pending. Targeted follow-up and report review: updated audit-results and evidence-and-reports; v2 not yet released. Targeted local agreement import review on 2026-10-16; updated setup, source evidence, deletion and backup guidance; remaining ledger/history/pay/work/billing/support instructions unchanged. Not a full-site release review. Targeted v2 benefits review on 2026-10-16: new fund/period, source, revision and report guide; updated backup, privacy and history scope. Not a full-site release review. Region-change recovery re-reviewed: valid inputs reformat exactly; partial input remains unchanged and blocks preview until corrected. Scoped cleanup now accepts benefits reports. Targeted device-local activity review on October 16: documented opt-out, exact manual diagnostic preview/Files export, activity-only clear, retention and exclusion from financial backups. Usage days can be personal; no global conversion evidence. Other public steps unchanged. Targeted v2 voice review on October 16: explicit typed/voice reading, selected work date/timezone, required break facts, reviewed proposal and separate final save; temporary audio/permissions/local-only fallback documented. Physical microphone/recognition accuracy is not yet proven. Targeted October 17 protected-backup review: optional per-copy protection, separate password acknowledgement, unlock before replacement preview, no password recovery, legacy compatibility, existing provider-delivery limits. Cross-device and Android/PWA restoration remain distinct evidence. Targeted October 17 precision review: exact seconds through cent rounding; affected active checks require re-review, original closed estimates/revisions remain frozen, explicit closed review appends current-precision comparison. No legal coverage or recovered-money claim. Targeted duration presentation review: clock quantities use minute/second duration labels with hourly rate units; approximate display is marked and never feeds money calculations. Paystub-hour entry/comparison remains distinct. Targeted October17 native crew candidate review: existing mapped public steps unchanged; new candidate Files/adoption instructions remain internal pending native runtime, provider and visual acceptance. This is not a complete public-guide release review. Targeted October17 weekly correction: v2 candidate guidance for exact 168-hour boundary and remuneration classification; no automatic audit clearance or native runtime approval. Targeted October 17 assessment-v4/schema9 review: active weekly re-review, retained earlier comparisons, recorded historical PDF scope and no shortfall marketing from Needs review. Candidate native execution remains pending; no complete release/guide approval. Targeted October18 assessment5/schema10 review: exact base-time evidence for premium-only money lines, explicit active re-review and retained producer4 receipts; native execution and release approval remain pending. Targeted October18 native crew guide: documented the candidate Files workflow, status beside each action and fixed imported scope; ordinary manual changes remain available. Physical/cross-device and release acceptance remain pending. Targeted October 19 native follow-up review: audit-results, evidence-and-reports, and backup-and-restore now describe optional saved-line references, exact-revision report scope, explicit report opt-in, and schema-10 migration without inferred links. This is not a full-site or release-candidate freshness review. Targeted October 19 v3 copy review (iOS 1.1.0 candidate): welcome headline/CTA, Overtime and premiums vs Advanced rules sections, Possible difference / No difference within compared items / Unable to verify result titles, paystub-period-mismatch message and report title; getting-started, pay-rules, audit-results, troubleshooting and glossary updated. Screenshots in user-guide/data/screenshots.json predate this copy and must be recaptured before release; not a release approval. Targeted October 20 Dynamic Type layout re-review: Today work-row content now keeps intrinsic vertical size and audit status aligns to the top when its unchanged scope text wraps; getting-started, recording-work and audit-results instructions remain accurate. Release screenshot recapture is still pending. Targeted October 22 guide-freshness review: Today switches to an inline title at accessibility sizes; Settings purchase/backup rows and local diagnostic disclosures wrap without changing control names, data flows or user steps; the Crew Rules Files type now has one explicit .linepayrules extension and the reviewed guide still matches. No guide copy change was needed. This is not a full-site or release review. Targeted October 23 full-candidate review: typed work-description instructions, unavailable microphone capture, Lineman Pay About label and optional-backup protection copy reconciled. Accessibility colors/geometry retain existing actions. This is not physical-device acceptance or a public 1.1.0 release. Targeted October 24 owner naming correction: Paycheck Audit replaces Lineman Pay on the home screen, Settings and About; support instructions reconciled. Subscription display names and technical identifiers stay unchanged. No publication claim.",
   "sources": [
     {
       "path": "apps/ios/App/Sources/OnboardingFlowView.swift",
@@ -18,8 +18,8 @@
         "getting-started"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "de8217db1393a643d20ad886ece18e5044859e64",
-      "reason": "Targeted October17 review: an optional unreleased crew-draft inspection entry prepares the existing setup flow without activating rules. Existing manual/restore/agreement setup steps are unchanged. New crew instructions remain internal pending native runtime/Files/visual acceptance."
+      "blob": "67bc239071d0fc647998270882eed7d87dd0f510",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/FirstPayResultView.swift",
@@ -27,8 +27,9 @@
         "getting-started",
         "expected-pay"
       ],
-      "disposition": "reviewed",
-      "blob": "deb3648610529a034b03d87efba381873a572687"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "c119f13360013ae9d80166f863f7272c06b0a871",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/PayProfileSetupView.swift",
@@ -38,9 +39,9 @@
         "pay-rules",
         "changing-rules"
       ],
-      "disposition": "reviewed",
-      "blob": "9f6b7cbbf5ad6faf0b3be3fad3a99ae3c2901c44",
-      "reason": "Targeted native crew candidate review October18: future-only imported scope is read-only, manual edit choices remain unchanged. Updated profile/change guidance and linked the explicit candidate crew workflow; release and physical acceptance remain pending."
+      "disposition": "reviewed-no-guide-change",
+      "blob": "08e2e1f94321ded82049d86b5fb469b36e869c18",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/EntryDrafts.swift",
@@ -49,8 +50,8 @@
         "recording-work"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "64acecb1269b72f33f78512d7237b454f2a2c0ca",
-      "reason": "Targeted October17 review: optional retained crew-adoption metadata adds no change to ordinary pay-profile or work-entry instructions. Native crew runtime and release acceptance remains pending."
+      "blob": "1fba91e8ea2805e42221c448e252f74137e67fe7",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/LinePayFormat.swift",
@@ -58,8 +59,9 @@
         "pay-profile",
         "troubleshooting"
       ],
-      "disposition": "reviewed",
-      "blob": "ceafa64b830906284216850b817c81c4f4b319b7"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "a6e71444e172b971bd313bd22ff511001526031b",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/TodayView.swift",
@@ -68,16 +70,17 @@
         "recording-work"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "9fd23a2d3f10781bd5638c7eee148aacb338f68c",
-      "reason": "Targeted October 20 review: work rows now preserve intrinsic vertical size when the audit status above wraps; visible logging actions, work semantics and getting-started/recording-work instructions are unchanged."
+      "blob": "30b798f16846bb58af6463bde363905b430156c8",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/AddWorkView.swift",
       "guides": [
         "recording-work"
       ],
-      "disposition": "reviewed",
-      "blob": "4ed8af5c6b77042e4c5ae9984222e374eeb16e2a"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "5dbef1f20ae4c7d7200ad46be643af9834ce1ae8",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/CalloutEntryWorkflow.swift",
@@ -93,8 +96,9 @@
       "guides": [
         "recording-work"
       ],
-      "disposition": "reviewed",
-      "blob": "7e77d22227a333b0fd1ce83b4f01bea2712aaf92"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "10ead96e1ef01ec64b9a844e654c28c5f5ece608",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/PayLedgerView.swift",
@@ -103,9 +107,9 @@
         "pay-periods",
         "pay-rules"
       ],
-      "disposition": "reviewed",
-      "blob": "a4c8442147c9ae7e37d5afdf965a53bc1b77a496",
-      "reason": "Targeted October 17 assessment v4 review: Forward the separate legacy-assessment review flag without repricing the ledger. Targeted expected-pay/audit guidance covers unchanged amounts and explicit re-review; cadence and weekly-reference steps are unchanged."
+      "disposition": "reviewed-no-guide-change",
+      "blob": "45ac10f4da6efa2527d76a44cea3a911aaad6b8a",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/WeeklyOvertimeReviewView.swift",
@@ -113,9 +117,9 @@
         "pay-rules",
         "supported-rules"
       ],
-      "disposition": "reviewed",
-      "blob": "b0401aaf44555b43515eddaab942d941847a056d",
-      "reason": "Targeted October17 weekly v2 review: updated pay-rules/supported-rules with explicit candidate labels, exact 168-hour boundary, remuneration/credit input and no saved/automatic paycheck clearance. Source and compiler review is not native runtime/accessibility or legal-profile approval."
+      "disposition": "reviewed-no-guide-change",
+      "blob": "3de681ddf06fa6619ee3e196888e655c5e38c160",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/HistoryView.swift",
@@ -124,8 +128,8 @@
         "pay-periods"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "aeabfff0041862d7e17426eb94b78150d56b7c1d",
-      "reason": "Targeted October18 native journey review: added stable identifiers to existing comparison/revision links; mapped guide steps and candidate scope remain unchanged. Native premium light correction/archive/relaunch passed; remaining new journey acceptance is tracked separately, not release approval."
+      "blob": "2c659bd73e3ed1f215a2823c9b53ae497f5b7444",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/PaystubImportView.swift",
@@ -134,9 +138,9 @@
         "confirming-fields",
         "paystub-layouts"
       ],
-      "disposition": "reviewed",
-      "blob": "1fa9703f5ff69c33c09c4fd3581645201bc16d10",
-      "reason": "Targeted October18 exact-base review: checked mapped guides; documented candidate premium-only precision, explicit active re-review and preserved earlier recorded comparisons. Weekly safeguards and existing intake/period steps remain applicable. Native runtime, migration and PDF acceptance remain pending; not a release approval."
+      "disposition": "reviewed-no-guide-change",
+      "blob": "bede500bd62eca42758d504ab8f9875f4af6ac4d",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/AuditDetailView.swift",
@@ -145,8 +149,8 @@
         "evidence-and-reports"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "329a2202ee162483094214e16242526eecbf2865",
-      "reason": "Targeted October 19 audit-offer layout review: re-read audit-results and evidence-and-reports. The optional Pro offer moves after the scrolling result content at accessibility text sizes; standard-size placement, financial scope, report and correction actions, subscription access and visible wording remain unchanged. Existing public instructions stay accurate. New focused runtime acceptance is recorded separately; this is not a release-wide accessibility approval."
+      "blob": "3363e0d80b2ed58d282f94ddffe1d18ff1cd5751",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/AuditStatusView.swift",
@@ -163,17 +167,18 @@
         "evidence-and-reports",
         "benefits"
       ],
-      "disposition": "reviewed",
-      "blob": "7490949b7cf35bbd007214bcf292e7704041af73",
-      "reason": "Targeted October 19 review: report copies now bind follow-up notes and optional comparison-item labels to the selected paycheck revision. Updated evidence-and-reports; benefits exports use a separate flow."
+      "disposition": "reviewed-no-guide-change",
+      "blob": "140ad0b022c519774dc110e35b5b623e73410cb0",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/BackupRestoreView.swift",
       "guides": [
         "backup-and-restore"
       ],
-      "disposition": "reviewed",
-      "blob": "101cbc4406d85651f07b592e79c1d3d3fd2e9abf"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "ee7571959088790cec79aa43fcbb1d2237a68c13",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/SettingsView.swift",
@@ -184,16 +189,17 @@
         "benefits"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "7113f6e79713ee7aa1862891f87d81cef263cf15",
-      "reason": "Targeted October 19 guide review: rechecked privacy-and-deletion, pro-and-billing, support, and benefits against the Settings navigation and accessibility-title changes. Destination labels, actions, and public instructions remain accurate; no guide edit is needed."
+      "blob": "9b9f5653d6a17f2b5d4375e03ae4510947e56329",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/AboutLinePayView.swift",
       "guides": [
         "support"
       ],
-      "disposition": "reviewed",
-      "blob": "05dafa3d226cda237a8830d254cda5b94ca89ca7"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "d548f632392e65af11084586e0e6629497409b05",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/AppLinks.swift",
@@ -209,8 +215,9 @@
       "guides": [
         "pro-and-billing"
       ],
-      "disposition": "reviewed",
-      "blob": "12e9a5e9c8fc53b8aeec638816c8d17c4a3c503b"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "8228a4573fbfdb1ba9006939eda57790858a7859",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/SubscriptionStore.swift",
@@ -218,16 +225,17 @@
         "pro-and-billing"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "89abecfca7eed5e296c565ab63e6112243eebd30",
-      "reason": "Targeted October 16 v2 review: adds only device-local milestone observation at existing setup, value-display or verified-commerce boundaries; existing user steps, pay calculations and purchase behavior are unchanged."
+      "blob": "ff5914fa9548e1967074aa0cfddd785b69e64cad",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/TrialReminder.swift",
       "guides": [
         "pro-and-billing"
       ],
-      "disposition": "reviewed",
-      "blob": "185a7300eb9e7f09dce752b46403664c423255a9"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "4acc96cc7aaf5e4d6466d7d302ba1fb6346a2ce2",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/Packages/LinePayDomain/Sources/LinePayDomain/PaycheckAssessment.swift",
@@ -265,24 +273,27 @@
         "getting-started",
         "pay-profile"
       ],
-      "disposition": "reviewed",
-      "blob": "80a7a25c7bac1ebf3664f75b53afe065e9ba98df"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "fc68fb7d48401ef19f71f381b0efb0231466b1b2",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/AgreementDocumentReviewView.swift",
       "guides": [
         "pay-profile"
       ],
-      "disposition": "reviewed",
-      "blob": "8a0f78f4f5aad27577f331bc8d67984ead24955c"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "359ac8aa8d34fcd63dc419cb55d022010e48bba9",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/AgreementOriginalView.swift",
       "guides": [
         "evidence-and-reports"
       ],
-      "disposition": "reviewed",
-      "blob": "5491b38181c53447d035de73350dfd4cf26a4338"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "7de11dff2684599aa4959475ce928b4de0a8e1ef",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/AgreementImportDraftBuilder.swift",
@@ -290,8 +301,9 @@
         "pay-profile",
         "changing-rules"
       ],
-      "disposition": "reviewed",
-      "blob": "2b1934663ced6d00f402e5a8db625dd67e98335b"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "101355e27467fc416b3fbb7cec1e482ea01da3a3",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/BackupStateMapping.swift",
@@ -306,17 +318,18 @@
       "guides": [
         "evidence-and-reports"
       ],
-      "disposition": "reviewed",
-      "blob": "af5fd475e9fdceb71cf8e158ef7f506ec75864af"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "2658b69d84c9bd0a1e187e0a2095077e85ce0f21",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/ReconciliationReportExporter.swift",
       "guides": [
         "evidence-and-reports"
       ],
-      "disposition": "reviewed",
-      "blob": "24f595f7b67f1a3c885f235b463cff242089335e",
-      "reason": "Targeted October 19 review: opted-in PDF follow-up history names its linked comparison item; default report privacy remains unchanged. Updated evidence-and-reports."
+      "disposition": "reviewed-no-guide-change",
+      "blob": "85187d02b84b08cc0adf00f0a521343bd9e63460",
+      "reason": "1.2.0 localization (2026-12-11): visible English strings wrapped in String(localized:) for the 33-language catalog; English wording, navigation and behavior unchanged, so no guide instruction changes."
     },
     {
       "path": "apps/ios/App/Sources/BenefitAuditEditorView.swift",
@@ -324,8 +337,8 @@
         "benefits"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "8dcaae1fbb970626a29472962de17c7c1b4c3a2b",
-      "reason": "Targeted October 19 review: re-read benefits guidance on saved numeric context, exact reformatting and fresh review. The existing successful-conversion notice gains only a stable accessibility identifier; visible copy and public steps are unchanged. The UI acceptance guard now waits for that notice and verifies the rules step, without attributing the earlier CI failure to a proven cause."
+      "blob": "12150097974c6cb6895e02e9a3a160883578814b",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/BenefitAuditsView.swift",
@@ -333,8 +346,9 @@
         "benefits",
         "history"
       ],
-      "disposition": "reviewed",
-      "blob": "3e9f052f40d5813e1b0ac6e0be46e6468527bfea"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "4f1c77909e5399e59f0e67619e7283daa702528d",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/BenefitAuditModels.swift",
@@ -342,8 +356,9 @@
         "benefits",
         "backup-and-restore"
       ],
-      "disposition": "reviewed",
-      "blob": "b9eed29399ad5fa3a83da623c7562b4fd0353ce5"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "81065cbb3c2b8aa4c2d104ecba1b99dcc225c8a8",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/BenefitAuditOperations.swift",
@@ -351,16 +366,18 @@
         "benefits",
         "privacy-and-deletion"
       ],
-      "disposition": "reviewed",
-      "blob": "6074d9f9fc67d20829c4a74684ea6683ef27e2b4"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "2c32b299f10e553db14f69e5215645af0541c72d",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/BenefitSegmentEditor.swift",
       "guides": [
         "benefits"
       ],
-      "disposition": "reviewed",
-      "blob": "cefea57a7616829b82f353a1ce5a3c715233fbd2"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "b70f02e0a4ab7091d1ac574b0fd045d8975ccc3c",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/BenefitStatementOriginalView.swift",
@@ -368,8 +385,9 @@
         "benefits",
         "privacy-and-deletion"
       ],
-      "disposition": "reviewed",
-      "blob": "6a286440e1b39274a487805e400b9dd106198f98"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "87489e301b134b8f71c652745390c6b2303efee3",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/BenefitAuditPresentation.swift",
@@ -377,16 +395,17 @@
         "benefits"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "1006ba4f74e9a354454a55a48f8932a6f1ca363e",
-      "reason": "Targeted October17 review: capture the already configured calendar immutably in date bindings for current SDK concurrency checks. Benefit date semantics and visible instructions are unchanged."
+      "blob": "3d4915bf502b821d2ec7f8cece2cb11df211286f",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/BenefitReportSharingView.swift",
       "guides": [
         "benefits"
       ],
-      "disposition": "reviewed",
-      "blob": "cd9973d316ccf51fa54934a80b87724b4428c20a"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "8947d81a88d3e5c39135e12ccfa15545cd43b4a8",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/BenefitReportExporter.swift",
@@ -421,8 +440,9 @@
         "benefits",
         "evidence-and-reports"
       ],
-      "disposition": "reviewed",
-      "blob": "545595824297ab665a306abd6b8cfb88426f54f6"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "fe99048f471838db550ab3585a5b6c22a5b7a98c",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/LocalActivityLedger.swift",
@@ -430,8 +450,9 @@
         "privacy-and-deletion",
         "backup-and-restore"
       ],
-      "disposition": "reviewed",
-      "blob": "6e67b89065516717b1e58da30056b5f528a236c7"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "87a63087184c283a41c2861cf7fe358e8ed1f58b",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/LocalActivityObservation.swift",
@@ -449,8 +470,8 @@
         "backup-and-restore"
       ],
       "disposition": "reviewed-no-guide-change",
-      "blob": "373c47a7a400095df0b2916188384e584b6869f2",
-      "reason": "Targeted October 19 review: privacy disclosures use larger body text and sentence-case headings; local-only recording, export, retention, and backup boundaries are unchanged."
+      "blob": "360aa579cf096f14fcd51e09dadbb18e7dd55601",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/AppSession.swift",
@@ -458,8 +479,9 @@
         "privacy-and-deletion",
         "backup-and-restore"
       ],
-      "disposition": "reviewed",
-      "blob": "1fee57694ffd62fb1bb600df20c350ce835ed80d"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "4906854170cc9f5cf4252b9a67093ca7380ea5be",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/VoiceWorkProposal.swift",
@@ -467,8 +489,9 @@
         "recording-work",
         "privacy-and-deletion"
       ],
-      "disposition": "reviewed",
-      "blob": "8e978e38aeed26cac49681ee77085c6b6a85f6fa"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "c234408cd516edabec98ea18ce1a926995c72a2d",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/VoiceWorkView.swift",
@@ -476,8 +499,9 @@
         "recording-work",
         "privacy-and-deletion"
       ],
-      "disposition": "reviewed",
-      "blob": "53d757f30baf124b1fc7926c49ff895796b46be8"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "6bbfb00be615aa557760cdb6da626711bf033f1f",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/LocalVoiceCapture.swift",
@@ -485,8 +509,9 @@
         "recording-work",
         "privacy-and-deletion"
       ],
-      "disposition": "reviewed",
-      "blob": "bf72fc5ad2b65f6701a63af1e1990c144dd8a2e7"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "8d2d379d7b7b238bdbf3e4131d6517e57de17a83",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/BackupEncryption.swift",
@@ -532,9 +557,9 @@
         "expected-pay",
         "audit-results"
       ],
-      "disposition": "reviewed",
-      "blob": "96f675c8f90b8f5c90b3dcea5cc72aefc2eecdc1",
-      "reason": "Targeted October18 exact-base review: checked mapped guides; documented candidate premium-only precision, explicit active re-review and preserved earlier recorded comparisons. Weekly safeguards and existing intake/period steps remain applicable. Native runtime, migration and PDF acceptance remain pending; not a release approval."
+      "disposition": "reviewed-no-guide-change",
+      "blob": "f0952a7e281b60e2717eada8e7380ad6fa87806e",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/Packages/LinePayDomain/Sources/LinePayDomain/WeeklyRecordedWork.swift",
@@ -551,9 +576,9 @@
       "guides": [
         "crew-rule-drafts"
       ],
-      "disposition": "reviewed",
-      "blob": "613c6722ccbed8ec26fc130d9a5432b8b3393b2e",
-      "reason": "Targeted October18 native Files candidate review: selected-parameter preview, default amount omission, explicit own values/rights/applicability, adjacent combined feedback and final future-only save. Light Files journey passed; expanded current acceptance is tracked separately. Not source/legal/release approval."
+      "disposition": "reviewed-no-guide-change",
+      "blob": "e2541229a706afde992c8b6419903a0b7a06d160",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/PaycheckResolutionView.swift",
@@ -561,8 +586,9 @@
         "audit-results",
         "evidence-and-reports"
       ],
-      "disposition": "reviewed",
-      "blob": "314c938b1b7e179116a1ccaeeee657c7c843a068"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "70ea71b3e0cfb81e6dfe86185e8f31ce940cf5a4",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/PaycheckResolution.swift",
@@ -570,8 +596,9 @@
         "audit-results",
         "evidence-and-reports"
       ],
-      "disposition": "reviewed",
-      "blob": "f477560249d46f2df2b723b16ced725b1fc05430"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "e1615446c55c1589a291ded84d1ee2a384d9885b",
+      "reason": "1.2.0 localization (2026-12-11): visible English strings wrapped in String(localized:) for the 33-language catalog; English wording, navigation and behavior unchanged, so no guide instruction changes."
     },
     {
       "path": "apps/ios/App/Sources/AppState.swift",
@@ -580,8 +607,9 @@
         "audit-results",
         "evidence-and-reports"
       ],
-      "disposition": "reviewed",
-      "blob": "9644e3d7360c8c9c0920bb72c96d38a3a6d832e0"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "d8d80923fdbb3eb3955b817f7ed776b36a6d727f",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
       "path": "apps/ios/App/Sources/AppModel.swift",
@@ -589,8 +617,18 @@
         "audit-results",
         "evidence-and-reports"
       ],
-      "disposition": "reviewed",
-      "blob": "16dc67b6302ac709614e90588a5fe6f9312da0a1"
+      "disposition": "reviewed-no-guide-change",
+      "blob": "9332930875a1e8ecc818b668b549d0c671c97173",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+    },
+    {
+      "path": "apps/ios/App/Sources/CrewRuleSharingAvailability.swift",
+      "guides": [
+        "crew-rule-drafts"
+      ],
+      "disposition": "reviewed-no-guide-change",
+      "blob": "51d18061203a920f9290afc187648494fae8254a",
+      "reason": "October 24 owner release scope: crew-rule sharing hidden and view guarded until native Files QA; development guide clearly marked unavailable; ordinary manual rule editing and saved records unchanged."
     }
   ]
 }

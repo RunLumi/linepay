@@ -18,7 +18,10 @@ enum CrewRuleDraftBuilder {
                 previous != packet
             {
                 throw AppModelError.invalidField(
-                    "This draft identity already has different retained contents; request a new revision"
+                    String(
+                        localized:
+                            "This draft identity already has different retained contents; request a new revision"
+                    )
                 )
             }
         }
@@ -34,7 +37,10 @@ enum CrewRuleDraftBuilder {
             TimeZone(identifier: timeZoneIdentifier) != nil
         else {
             throw AppModelError.invalidField(
-                "Review the draft currency and payroll timezone; an existing profile keeps its currency"
+                String(
+                    localized:
+                        "Review the draft currency and payroll timezone; an existing profile keeps its currency"
+                )
             )
         }
         let rate = Money(
@@ -54,17 +60,21 @@ enum CrewRuleDraftBuilder {
         if let previous = profile?.agreement {
             guard previous.rounding == agreement.rounding else {
                 throw AppModelError.invalidField(
-                    "This draft uses different rounding. Keep the existing profile's rounding and review rules manually"
+                    String(
+                        localized:
+                            "This draft uses different rounding. Keep the existing profile's rounding and review rules manually"
+                    )
                 )
             }
         }
         let recipient = PayProfile(
-            id: profile?.id ?? UUID(), name: profile?.name ?? "My current pay",
+            id: profile?.id ?? UUID(), name: profile?.name ?? String(localized: "My current pay"),
             timeZoneIdentifier: timeZoneIdentifier, agreement: agreement,
             preferredCadence: profile?.preferredCadence ?? .weekly)
         var draft = PayProfileDraft(profile: recipient, activePeriod: activePeriod)
-        draft.sourceTitle = "Worker-provided rule draft: " + packet.title
-        draft.sourceSection = "Draft revision " + packet.revision + "; not a verified agreement"
+        draft.sourceTitle = String(localized: "Worker-provided rule draft: ") + packet.title
+        draft.sourceSection =
+            String(localized: "Draft revision ") + packet.revision + "; not a verified agreement"
         draft.crewRuleAdoption = adoption
         draft.editScope = .futurePeriods
         return draft

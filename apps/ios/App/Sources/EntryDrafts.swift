@@ -24,15 +24,15 @@ enum RuleChangeScope: String, CaseIterable, Identifiable, Codable, Sendable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .prospective: "New rules from a date"
-        case .correctCurrentPeriod: "Correct this period's setup"
-        case .futurePeriods: "Future work periods only"
+        case .prospective: String(localized: "New rules from a date")
+        case .correctCurrentPeriod: String(localized: "Correct this period's setup")
+        case .futurePeriods: String(localized: "Future work periods only")
         }
     }
 }
 
 struct PayProfileDraft: Codable, Hashable, Sendable {
-    var name = "My current pay"
+    var name = String(localized: "My current pay")
     var hourlyRate = ""
     /// Optional so drafts saved before currencies varied still decode; nil means the suggestion.
     var currencyCode: String?

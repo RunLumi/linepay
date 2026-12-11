@@ -24,7 +24,10 @@ struct AgreementOriginalView: View {
                     ContentUnavailableView(
                         "Original unavailable or changed", systemImage: "doc.badge.exclamationmark",
                         description: Text(
-                            "The retained bytes or page could not be checked against this source's recorded fingerprint. Keep your records and restore the exact original if needed."
+                            String(
+                                localized:
+                                    "The retained bytes or page could not be checked against this source's recorded fingerprint. Keep your records and restore the exact original if needed."
+                            )
                         ))
                 } else {
                     ProgressView("Checking retained original")
@@ -33,7 +36,10 @@ struct AgreementOriginalView: View {
                 ContentUnavailableView(
                     "Original not retained", systemImage: "doc",
                     description: Text(
-                        "The recorded citation and rules remain. Reattach the exact original from Agreement documents to open it here."
+                        String(
+                            localized:
+                                "The recorded citation and rules remain. Reattach the exact original from Agreement documents to open it here."
+                        )
                     ))
             }
         }

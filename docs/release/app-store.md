@@ -1,12 +1,16 @@
-# Lineman Pay — App Store candidate
+# Paycheck Audit — App Store listing
 
 [Release home](README.md) · [v3 plan](../plan/v3.md) · [Pricing](../product/pricing.md) · [Claims](../legal/claim-register.md)
 
-> **Canonical App Store copy and presentation. Updated October 20, 2026.** The owner selected the v3 positioning and, on October 20, selected Lineman Pay as the next-version listing and home-screen display name; implementation, submission and manual public release after Apple approval remain requested. The copy below is a **candidate for vNext**, not evidence of an App Store Connect write, name availability, trademark clearance, passing release gate or public release. The candidate source is set to version 1.1.0, build 13; its signed binary, Apple build record, and final release evidence are still pending. The current shared CI job fell back to Xcode 27.1; the repository's Xcode 26.6 / Swift 6.3 baseline remains unverified.
+> **Canonical App Store copy and presentation. Updated October 25, 2026.** **Paycheck Audit 1.1.0 (15)** was saved and submitted with the name, subtitle, description, keywords, update notes and six real screenshots below. Apple now reports **READY_FOR_SALE**, release type **MANUAL**; public U.S. lookup returns **Paycheck Audit / 1.1.0**, and all 175 current territories report **AVAILABLE**. [Worldwide readback](evidence/worldwide-availability-2026-10-25.md) and [source/build/CI/submission evidence](evidence/release-1.1.0-2026-10-25.md) are retained. The earlier Lineman Pay naming-only submission was withdrawn before this replacement.
+
+> **1.2.0 conversion candidate (December 11, 2026, submitted for App Review 2026-12-11 (waiting for review; manual release)):** new icon, Codex header/search art, v4 localized screenshots, metadata in all 50 App Store languages and an app UI in 34 languages are prepared in [store-1.2.0-conversion.md](store-1.2.0-conversion.md). Build 1.2.0 (16), the listing, screenshots and creative were uploaded on December 11 and are **not yet submitted**; see the [upload receipt](evidence/release-1.2.0-16-upload-2026-12-11.md).
+
+> **October 23 name-only submission:** The owner selected [1.0.6 (14)](evidence/release-1.0.6-2026-10-23.md) from released 1.0.5 source. Apple saved **Lineman Pay** and accepted the version as **WAITING_FOR_REVIEW**, release type **MANUAL**. Existing specialist copy, subtitle and eight screenshots were retained. The broader metadata and 1.1.0 experience below remain candidates; no public release is claimed.
 
 ## Decision and release boundary
 
-The target public listing is **Lineman Pay**, with the subtitle **Compare Pay & Track Hours**. Its promise is:
+The target public listing is **Paycheck Audit**, with the subtitle **Compare Pay & Track Hours**. Its promise is:
 
 > Track what you worked. Compare expected pay with your paystub. Understand possible differences.
 
@@ -14,11 +18,13 @@ Start with US hourly workers with variable schedules or supported overtime and p
 
 | State | Evidence and meaning |
 |---|---|
-| Existing 1.0.5 | The October 19 US listing readback retained **LinePaycheck: Lineman Pay**, version 1.0.5. The [submission receipt](evidence/release-1.0.5-2026-10-05.md) and [claim register](../legal/claim-register.md) retain the dated build 11, specialist-copy and screenshot evidence. |
-| vNext candidate | Generic hourly setup and direct paycheck comparison, with advanced rules retained. Copy and review routes below require acceptance against the final candidate. |
-| Submitted / public vNext | Record the actual selected build, metadata, screenshots, release mode and Apple state in a new source-bound release receipt. No vNext submission or public-state claim is made here. |
+| Existing 1.0.5 | The October 22 public listing and Apple GET readbacks retained **LinePaycheck: Lineman Pay**, version 1.0.5. The [submission receipt](evidence/release-1.0.5-2026-10-05.md) and [claim register](../legal/claim-register.md) retain the dated build 11, specialist-copy and screenshot evidence. |
+| vNext candidate | Signed local 1.1.0 (13) is retained privately. October 22 GET readback found processed TestFlight 1.1.0 (12), no observed build 13 reservation/upload, and no editable 1.1.0 App Store version. Copy, screenshots and review routes below still require acceptance against the final selected binary. |
+| Public 1.1.0 (15) | October 25: Apple **READY_FOR_SALE**, public U.S. **Paycheck Audit / 1.1.0**, all 175 current territories **AVAILABLE**; see the [dated readback](evidence/worldwide-availability-2026-10-25.md). Earlier candidate rows retain their dated evidence. |
 
-Keep `com.streamentry.linepay`, the `LinePay` project/scheme/target, `LinePayDomain`, StoreKit product IDs and stored data identifiers unchanged. For the 1.1.0 candidate, set the home-screen display name to **Lineman Pay**; keep the technical product name and existing subscription names unchanged. This does not rename the bundle, project, domain module, or stored data. Availability and trademark/confusability review remain open. The prior USPTO readback found a live registered **LINE PAY** mark (serial 97491295, LY Corporation); an exact Lineman Pay clearance has not been established.
+Built-in Browser is available, but App Store Connect requires secure user sign-in. Paid Applications Agreement acceptance remains unverified; the owner's “I’ll handle it” reply is not an acceptance receipt. Recheck the selected build, editable version, metadata and manual release setting before any authorized write. If source changes require another archive, first check Apple's build reservations to avoid reusing an uploaded build number.
+
+Keep `com.streamentry.linepay`, the `LinePay` project/scheme/target, `LinePayDomain`, StoreKit product IDs and stored data identifiers unchanged. For the 1.1.0 candidate, set the home-screen display name to **Paycheck Audit**; keep the technical product name and existing subscription names unchanged. This does not rename the bundle, project, domain module, or stored data. Paycheck Audit availability and trademark clearance have not been established. The historical LINE PAY mark check concerned the superseded name and does not clear this name.
 
 ## 1. Store-page job
 
@@ -36,10 +42,10 @@ The app does not retrieve paystubs from an employer portal, provide direct depos
 
 | Field | Exact candidate | Measured length / limit |
 |---|---|---:|
-| App Store name | **Lineman Pay** | 11 / 30 characters |
+| App Store name | **Paycheck Audit** | 14 / 30 characters |
 | Subtitle | **Compare Pay & Track Hours** | 25 / 30 characters |
 | Promotional text | **Track hours, review paystub figures, and understand possible pay differences—privately.** | 87 / 170 characters |
-| Keywords | `paystub,discrepancy,overtime,checker,timesheet,underpaid,shift,earnings,callout` | 79 / 100 UTF-8 bytes |
+| Keywords | `paystub,checker,discrepancy,verification,overtime,hourly,timesheet,shift,lineman,callout,lineworker` | 99 / 100 UTF-8 bytes |
 | Primary category | **Finance** | Retain only if it accurately describes the final product |
 | Secondary category | **Utilities** | Confirm final App Store Connect value |
 | Price | **Free with In-App Purchases** | Local prices come from StoreKit |
@@ -54,7 +60,7 @@ Do not copy the old `LinePaycheck: Lineman Pay` / `Overtime, Callout & Per Diem`
 Use the following plain text only after the final build supports every advertised route. Keep the working Standard EULA and Privacy links; 1.0.2 was rejected for omitting the EULA link. Do not print a USD price in a description reused across storefronts.
 
 ```text
-Want to compare your paycheck with the work you logged? Lineman Pay helps hourly workers estimate gross wages from the hours and pay rules they confirm, then compare that estimate with confirmed paystub figures.
+Want to compare your paycheck with the work you logged? Paycheck Audit helps hourly workers estimate gross wages from the hours and pay rules they confirm, then compare that estimate with confirmed paystub figures.
 
 START WITH YOUR WORK
 
@@ -70,7 +76,7 @@ Compare like-for-like gross wages under the rules you confirmed. Review possible
 
 BUILT FOR COMPLEX PAY, TOO
 
-Lineworkers can keep using advanced settings for supported callout minimums, per diem, overtime and dated pay rules. Your existing work records and historical checks remain part of your record.
+Lineman and lineworker pay settings remain available for supported callout minimums, per diem, overtime and dated pay rules. Your existing work records and historical checks remain part of your record.
 
 PRIVATE BY DEFAULT
 
@@ -131,10 +137,10 @@ Apple treats these as creative assets separate from the screenshot set. Current 
 
 | Placement | Local candidate | Size | Visual |
 |---|---|---:|---|
-| Product Page Header | [PNG](../../assets/store/creative/ios/1.1.0/en-US/product-page-header-21x9.png) | 3840 × 1646 | Two blank ledgers and a graphite pencil joined by a restrained teal rule |
-| Search Results | [PNG](../../assets/store/creative/ios/1.1.0/en-US/search-results-3x2.png) | 1920 × 1280 | Two blank ledgers with a modest offset on one comparison line |
+| Product Page Header | [PNG](../../assets/store/creative/ios/1.1.0/en-US/2026-10-22/product-page-header-21x9.png) | 3840 × 1646 | Two blank ledgers, restrained teal row bridges and one graphite pencil |
+| Search Results | [PNG](../../assets/store/creative/ios/1.1.0/en-US/2026-10-22/search-results-3x2.png) | 1920 × 1280 | Two blank ledgers with four aligned rows and a restrained shared teal baseline |
 
-Both are ImageGen-created conceptual artwork. They contain no interface, text, payroll values, logo or claim, and have no alpha channel. The [manifest](../../assets/store/creative/ios/1.1.0/en-US/manifest.json) records source, dimensions and checksums. These files are **local candidates only**: they have not been uploaded, submitted or approved. They complement the actual app screenshots and do not replace them. Apple recommends one clear header idea and a search-result creative that makes the app's purpose obvious; the art still needs the final App Store preview and owner review before submission. See Apple's [creative asset specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/) and [asset best practices](https://developer.apple.com/app-store/asset-best-practices/).
+The October 22 candidates were generated separately with OpenAI built-in ImageGen. Their [manifest](../../assets/store/creative/ios/1.1.0/en-US/2026-10-22/manifest.json) binds both exact prompts, untouched originals, returned generated filenames and exports by checksum. The tool did not report a model or seed. Original resolutions are 1914 × 822 (header) and 1536 × 1024 (search); macOS `sips` upsampled them to the required export dimensions. They contain no interface, text, payroll values, logo or outcome claim, and have no alpha channel. The earlier October 20 candidates and their [incomplete source record](../../assets/store/creative/ios/1.1.0/en-US/manifest.json) remain intact as historical artifacts. These files are **local candidates only**: they have not been uploaded, submitted, or approved. They complement the actual app screenshots and do not replace them; generated UI must not be used as a substitute for real app captures. Apple recommends one clear header idea and a search-result creative that makes the app's purpose obvious; the art still needs the final App Store preview and owner review before submission. See Apple's [creative asset specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/) and [asset best practices](https://developer.apple.com/app-store/asset-best-practices/).
 
 ## 6. App preview and icon
 
@@ -182,7 +188,7 @@ Retain existing subscription display names unless separately reviewed. Candidate
 The route below follows the v3 implementation labels. It is **pending final native/UI acceptance**, not a tested review receipt. Replace it with the exact shipped steps and supply a synthetic paystub attachment or the verified in-app review sample before submission. Do not leave a reviewer to invent real payroll evidence.
 
 ```text
-Lineman Pay is a private work-record and paycheck-comparison utility. No account or employer login is required. It estimates earnings only under confirmed, supported rules and does not certify legal entitlement.
+Paycheck Audit is a private work-record and paycheck-comparison utility. No account or employer login is required. It estimates earnings only under confirmed, supported rules and does not certify legal entitlement.
 
 Suggested review path:
 1. On a fresh launch, tap "Check my paycheck". For specialist settings, the alternative is "Set up lineworker or advanced pay".
@@ -201,13 +207,11 @@ Calculations and paystub processing happen on-device. Manual exports/backups are
 Use only if the final submitted build includes the accepted generic journey. Add other v2 improvements individually after their final release gates; this is not a declaration that the whole roadmap is complete.
 
 ```text
-A simpler way to check your paycheck.
+LinePaycheck is now Paycheck Audit.
 
-Start with hourly pay, record your work and compare your paystub from the expected-pay screen. Uncertain overtime rules and mismatched pay periods stay visible for review.
+A clearer paycheck-checking journey with typed work drafts, optional password-protected backups and benefits tracking. Review possible differences with their work and paystub evidence.
 
-Your lineworker and advanced pay settings remain available, along with your saved work and paycheck history.
-
-Calculations depend on the supported rules and information you confirm. A possible difference is a prompt to review, not a legal finding.
+Your saved history and advanced lineman pay settings remain available. Microphone recording and crew-rule sharing are unavailable in this version.
 ```
 
 ## 11. Submission and experiment gates

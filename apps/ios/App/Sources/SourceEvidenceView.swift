@@ -19,11 +19,17 @@ struct SourceEvidenceView: View {
                             Image(uiImage: image).resizable().scaledToFit()
                                 .accessibilityIdentifier("evidence.source-crop")
                                 .accessibilityLabel(
-                                    "Paystub field crop. \(sourceText ?? "Read the original to confirm the value.")"
+                                    String(
+                                        localized:
+                                            "Paystub field crop. \(sourceText ?? "Read the original to confirm the value.")"
+                                    )
                                 )
                         } else if cropError {
                             Text(
-                                "This source crop could not be loaded. Open the complete original below."
+                                String(
+                                    localized:
+                                        "This source crop could not be loaded. Open the complete original below."
+                                )
                             )
                         } else {
                             ProgressView("Loading source")

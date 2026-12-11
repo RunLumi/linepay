@@ -1,0 +1,47 @@
+{
+  "locale": "pt-BR",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Seu pagamento está certo?",
+      "caption": "Compare seu holerite com as horas que você trabalhou.",
+      "qualifier": "Dados ilustrativos · Primeira conferência grátis · Pro para as próximas verificações"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Saiba quanto vai receber",
+      "caption": "Registre turnos. Veja seu bruto esperado.",
+      "qualifier": "Dados ilustrativos"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Escaneie. Revise. Compare.",
+      "caption": "Valores lidos no seu iPhone. Você confirma cada um.",
+      "qualifier": "Dados ilustrativos"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Possíveis falhas em hora extra",
+      "caption": "Hora em dobro configurada, conferida linha a linha.",
+      "qualifier": "Dados ilustrativos"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Cada valor explicado",
+      "caption": "Siga cada linha até seu trabalho e seu holerite.",
+      "qualifier": "Dados ilustrativos"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Feito para pagamentos complexos",
+      "caption": "Mínimos de chamada, diárias e regras com data.",
+      "qualifier": "Dados ilustrativos"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "locale": "it",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "La tua busta paga è giusta?",
+      "caption": "Confronta la busta paga con le ore lavorate.",
+      "qualifier": "Dati illustrativi · Primo controllo gratis · Pro per i controlli successivi"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Sai quanto prenderai",
+      "caption": "Registra i turni. Vedi la paga lorda prevista.",
+      "qualifier": "Dati illustrativi"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Scansiona. Verifica. Confronta.",
+      "caption": "Cifre lette sul tuo iPhone. Confermi tu ogni voce.",
+      "qualifier": "Dati illustrativi"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Straordinari: possibili buchi",
+      "caption": "Tariffa doppia configurata, controllata riga per riga.",
+      "qualifier": "Dati illustrativi"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Ogni cifra, spiegata",
+      "caption": "Collega ogni riga al tuo lavoro e alla busta paga.",
+      "qualifier": "Dati illustrativi"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Pensata per paghe complesse",
+      "caption": "Minimi di chiamata, diarie e regole con data.",
+      "qualifier": "Dati illustrativi"
+    }
+  ]
+}
