@@ -2,7 +2,7 @@
 
 [Release home](README.md) · [Current listing (1.1.0)](app-store.md) · [Claims](../legal/claim-register.md)
 
-> **Status, December 11, 2026: uploaded, not submitted.** On the owner's explicit go-ahead ("go ahead
+> **Status, December 11, 2026: submitted for App Review 2026-12-11 (waiting for review; manual release).** On the owner's explicit go-ahead ("go ahead
 > and upload everything to App Store Connect"), under the standing per-release path in
 > [legal release control](../legal/README.md), build 1.2.0 (16), the 50-locale listing, screenshots and the
 > header/search creative were uploaded to an editable 1.2.0 version with **MANUAL** release. Nothing was

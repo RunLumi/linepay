@@ -64,3 +64,10 @@ No private key was copied.
   locale-independent by rule), PDF report text, and a few pluralized counts.
 - 16 store-only locales (Indic languages, Urdu, Slovenian, Bengali and others) show English app captures under localized captions.
 - Remaining owner step: submit 1.2.0 for review, then release manually after approval.
+
+## Submission for App Review
+
+- Authority: the owner's in-session go-ahead on 2026-12-11 ("Submit for review"), under the standing per-release path (docs/legal/README.md #13).
+- Pre-checks: build 16 `VALID`, `usesNonExemptEncryption = false`; review contact and notes present; `whatsNew` in all 50 locales; no other open review submission.
+- Review submission `3a7ec8b7-fed1-4716-ac4c-46871622d610` submitted 2026-12-11T16:30:16Z; readback: submission and version both `WAITING_FOR_REVIEW`.
+- Release type stays `MANUAL`: after approval the version waits for an explicit release.
