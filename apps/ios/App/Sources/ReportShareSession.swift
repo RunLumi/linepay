@@ -50,10 +50,16 @@ struct ReportShareSession {
             if let createdURL { pendingCleanup.insert(createdURL) }
             retryCleanup()
             errorMessage =
-                "The report could not be prepared. Your original records are unchanged. Check device storage and retry."
+                String(
+                    localized:
+                        "The report could not be prepared. Your original records are unchanged. Check device storage and retry."
+                )
             if !pendingCleanup.isEmpty {
                 errorMessage =
-                    "The report could not be prepared, and a temporary copy could not be removed. Your original records are unchanged. Retry temporary cleanup after freeing device storage."
+                    String(
+                        localized:
+                            "The report could not be prepared, and a temporary copy could not be removed. Your original records are unchanged. Retry temporary cleanup after freeing device storage."
+                    )
             }
         }
     }
@@ -67,7 +73,10 @@ struct ReportShareSession {
         guard report == preparedReport else { return }
         previewedReport = nil
         errorMessage =
-            "The report preview could not be opened. Sharing is unavailable; go back and prepare it again."
+            String(
+                localized:
+                    "The report preview could not be opened. Sharing is unavailable; go back and prepare it again."
+            )
     }
 
     /// Invalidate access before attempting deletion. Failed deletion remains retryable.
@@ -86,7 +95,10 @@ struct ReportShareSession {
                 pendingCleanup.remove(url)
             } catch {
                 errorMessage =
-                    "A temporary report could not be removed. It is no longer available to share here. Retry temporary cleanup after freeing device storage."
+                    String(
+                        localized:
+                            "A temporary report could not be removed. It is no longer available to share here. Retry temporary cleanup after freeing device storage."
+                    )
             }
         }
     }

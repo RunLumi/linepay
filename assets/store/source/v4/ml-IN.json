@@ -1,0 +1,47 @@
+{
+  "locale": "ml-IN",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "നിങ്ങളുടെ ശമ്പളം ശരിയാണോ?",
+      "caption": "പേസ്ലിപ്പ് ജോലി ചെയ്ത മണിക്കൂറുകളുമായി താരതമ്യം ചെയ്യൂ.",
+      "qualifier": "ഉദാഹരണ ഡാറ്റ · ആദ്യ പേസ്ലിപ്പ് പരിശോധന സൗജന്യം · തുടർ പരിശോധനകൾക്ക് Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "ശമ്പളത്തിന് മുൻപേ അറിയൂ",
+      "caption": "ഷിഫ്റ്റ് രേഖപ്പെടുത്തൂ, പ്രതീക്ഷിത ആകെ ശമ്പളം കാണൂ.",
+      "qualifier": "ഉദാഹരണ ഡാറ്റ"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "സ്കാൻ. പരിശോധന. താരതമ്യം.",
+      "caption": "അക്കങ്ങൾ iPhone-ൽ വായിക്കും. സ്ഥിരീകരണം നിങ്ങളുടേത്.",
+      "qualifier": "ഉദാഹരണ ഡാറ്റ"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "ഓവർടൈമിൽ സാധ്യമായ വ്യത്യാസം",
+      "caption": "ക്രമീകരിച്ച ഇരട്ടി നിരക്ക്, ഓരോ വരിയും പരിശോധിക്കും.",
+      "qualifier": "ഉദാഹരണ ഡാറ്റ"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "ഓരോ സംഖ്യയ്ക്കും വിശദീകരണം",
+      "caption": "ഓരോ വരിയും ജോലിയോടും പേസ്ലിപ്പിനോടും ബന്ധിപ്പിക്കൂ.",
+      "qualifier": "ഉദാഹരണ ഡാറ്റ"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "സങ്കീർണ ശമ്പളത്തിനായി",
+      "caption": "കോൾ-ഔട്ട് മിനിമം, ദിനബത്ത, തീയതി അടിസ്ഥാന നിയമങ്ങൾ.",
+      "qualifier": "ഉദാഹരണ ഡാറ്റ"
+    }
+  ]
+}

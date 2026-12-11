@@ -18,10 +18,16 @@ struct PaycheckResolutionView: View {
                 let findings = AuditFinding.from(paystub: paystub)
                 Section {
                     Text(
-                        "Keep a record of what you reviewed, shared or heard back. These are your notes; they do not change the paycheck comparison or establish that money is owed or recovered."
+                        String(
+                            localized:
+                                "Keep a record of what you reviewed, shared or heard back. These are your notes; they do not change the paycheck comparison or establish that money is owed or recovered."
+                        )
                     )
                     Text(
-                        "A useful question: Could you help me understand the difference between these confirmed work records and the paystub for this period?"
+                        String(
+                            localized:
+                                "A useful question: Could you help me understand the difference between these confirmed work records and the paystub for this period?"
+                        )
                     )
                     .font(.footnote)
                 }
@@ -38,9 +44,10 @@ struct PaycheckResolutionView: View {
                             LabeledContent(
                                 "Expected", value: LinePayFormat.money(finding.expected))
                             LabeledContent(
-                                "Confirmed paid", value: LinePayFormat.money(finding.paid))
+                                String(localized: "Confirmed paid"),
+                                value: LinePayFormat.money(finding.paid))
                             LabeledContent(
-                                "Expected minus confirmed",
+                                String(localized: "Expected minus confirmed"),
                                 value: LinePayFormat.money(finding.difference))
                             Text(finding.explanation).font(.footnote)
                         }
@@ -60,7 +67,10 @@ struct PaycheckResolutionView: View {
                         .accessibilityIdentifier("resolution.save")
                         .disabled(note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     Text(
-                        "Saved on this device. Nothing is sent to your employer or union. Avoid entering other people’s personal information."
+                        String(
+                            localized:
+                                "Saved on this device. Nothing is sent to your employer or union. Avoid entering other people’s personal information."
+                        )
                     )
                     .font(.footnote)
                 }
@@ -86,7 +96,7 @@ struct PaycheckResolutionView: View {
                             Text(event.note)
                             if event.paystubID != paystub.id {
                                 Label(
-                                    "Different paycheck revision",
+                                    String(localized: "Different paycheck revision"),
                                     systemImage: "clock.arrow.circlepath"
                                 )
                                 .font(.caption)
@@ -126,14 +136,16 @@ struct PaycheckResolutionView: View {
     private func resolutionScope(for event: ResolutionEvent, in context: PayPeriodContext)
         -> String
     {
-        guard let findingID = event.findingID else { return "Whole paycheck comparison" }
+        guard let findingID = event.findingID else {
+            return String(localized: "Whole paycheck comparison")
+        }
         let paystub =
             context.paystub?.id == event.paystubID
             ? context.paystub
             : context.revisions.first { $0.paystub.id == event.paystubID }?.paystub
         guard let paystub,
             let finding = AuditFinding.from(paystub: paystub).first(where: { $0.id == findingID })
-        else { return "Specific item from a saved paycheck revision" }
-        return "Comparison item: \(finding.title)"
+        else { return String(localized: "Specific item from a saved paycheck revision") }
+        return String(localized: "Comparison item: \(finding.title)")
     }
 }

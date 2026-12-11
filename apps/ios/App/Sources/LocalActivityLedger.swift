@@ -132,7 +132,10 @@ final class LocalActivityLedger {
             readable = false
             snapshot.recordingEnabled = false
             issue =
-                "Local activity could not be read. It has not been overwritten. Pay records are separate; clear only this activity when you want to restart it."
+                String(
+                    localized:
+                        "Local activity could not be read. It has not been overwritten. Pay records are separate; clear only this activity when you want to restart it."
+                )
         }
     }
 
@@ -188,7 +191,10 @@ final class LocalActivityLedger {
         } catch {
             pendingFailures = min(1_000_000_000, pendingFailures + 1)
             issue =
-                "A local activity observation could not be saved. Pay records are unchanged. Counts may be incomplete; retry after checking storage."
+                String(
+                    localized:
+                        "A local activity observation could not be saved. Pay records are unchanged. Counts may be incomplete; retry after checking storage."
+                )
         }
     }
 
@@ -224,7 +230,10 @@ final class LocalActivityLedger {
             },
             days: snapshot.days,
             scope:
-                "Device-local lifetime totals since this ledger reset, with up to 400 observed UTC days of breakdown and 20,000 deduplication digests. Old repeated identities may be counted again after deduplication retention. Not App Store installs, global cohorts or subscriber counts. Restores do not backfill history. Verified commerce observations can include existing subscriptions and renewals. Disabled recording, failures and retention make counts incomplete. No pay amounts, payroll dates, names, source text, identifiers or deduplication keys are exported. Usage days/counts can still be personal; this file is not anonymous or a pay-data backup."
+                String(
+                    localized:
+                        "Device-local lifetime totals since this ledger reset, with up to 400 observed UTC days of breakdown and 20,000 deduplication digests. Old repeated identities may be counted again after deduplication retention. Not App Store installs, global cohorts or subscriber counts. Restores do not backfill history. Verified commerce observations can include existing subscriptions and renewals. Disabled recording, failures and retention make counts incomplete. No pay amounts, payroll dates, names, source text, identifiers or deduplication keys are exported. Usage days/counts can still be personal; this file is not anonymous or a pay-data backup."
+                )
         )
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]

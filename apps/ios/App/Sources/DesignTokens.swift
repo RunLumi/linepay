@@ -173,7 +173,11 @@ struct ConfirmationCheckRow: View {
             .frame(minHeight: 48)
             .contentShape(Rectangle())
         }
-        .accessibilityValue(isOn ? "Confirmed" : "Not confirmed")
+        .accessibilityValue(
+            isOn
+                ? String(localized: "Confirmed")
+                : String(localized: "Not confirmed")
+        )
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }

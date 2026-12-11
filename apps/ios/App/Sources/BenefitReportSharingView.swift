@@ -18,7 +18,10 @@ struct BenefitReportSharingView: View {
             Form {
                 Section("Choose what to share") {
                     Text(
-                        "The default report includes covered dates, amounts, eligible units, rates and comparison limits. Fund/source names, original pages, quotations, fingerprints and your private note are excluded. It is not anonymous."
+                        String(
+                            localized:
+                                "The default report includes covered dates, amounts, eligible units, rates and comparison limits. Fund/source names, original pages, quotations, fingerprints and your private note are excluded. It is not anonymous."
+                        )
                     )
                     Toggle("Include optional source details", isOn: $privacy.includeSourceDetails)
                         .accessibilityIdentifier("benefits.report-sources")
@@ -26,7 +29,10 @@ struct BenefitReportSharingView: View {
                         .accessibilityIdentifier("benefits.report-note")
                     if privacy.includeSourceDetails || privacy.includeBenefitNotes {
                         Label(
-                            "This can reveal fund/source names, source quotations, file fingerprints or personal notes. Inspect the exact PDF before sharing.",
+                            String(
+                                localized:
+                                    "This can reveal fund/source names, source quotations, file fingerprints or personal notes. Inspect the exact PDF before sharing."
+                            ),
                             systemImage: "exclamationmark.triangle")
                     }
                 }
@@ -38,7 +44,10 @@ struct BenefitReportSharingView: View {
                     .buttonStyle(LinePayPrimaryButtonStyle()).accessibilityIdentifier(
                         "benefits.report-preview")
                     Text(
-                        "Nothing is sent automatically. Sharing becomes available only after the exact copy loads."
+                        String(
+                            localized:
+                                "Nothing is sent automatically. Sharing becomes available only after the exact copy loads."
+                        )
                     ).font(.footnote)
                 }
                 if let error = session.errorMessage {

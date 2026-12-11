@@ -1,0 +1,47 @@
+{
+  "locale": "mr-IN",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "तुमचा पगार बरोबर आहे का?",
+      "caption": "पे-स्लिप आणि कामाचे तास एकमेकांशी पडताळा.",
+      "qualifier": "उदाहरण डेटा · पहिली पे-स्लिप तपासणी मोफत · पुढील तपासण्यांसाठी Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "पगाराआधीच जाणून घ्या",
+      "caption": "शिफ्ट नोंदवा, अपेक्षित एकूण पगार पहा.",
+      "qualifier": "उदाहरण डेटा"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "स्कॅन. तपासा. तुलना करा.",
+      "caption": "आकडे iPhone वर वाचले जातात. खात्री तुम्ही करता.",
+      "qualifier": "उदाहरण डेटा"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "ओव्हरटाइममध्ये संभाव्य फरक",
+      "caption": "ठरवलेला दुप्पट दर, प्रत्येक ओळ तपासली जाते.",
+      "qualifier": "उदाहरण डेटा"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "प्रत्येक आकड्याचे स्पष्टीकरण",
+      "caption": "प्रत्येक ओळ कामाशी आणि पे-स्लिपशी जोडा.",
+      "qualifier": "उदाहरण डेटा"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "गुंतागुंतीच्या पगारासाठी",
+      "caption": "कॉल-आउट किमान, दैनिक भत्ता आणि तारखेचे नियम.",
+      "qualifier": "उदाहरण डेटा"
+    }
+  ]
+}

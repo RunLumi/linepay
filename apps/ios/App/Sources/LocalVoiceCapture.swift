@@ -28,7 +28,9 @@ final class LocalVoiceCapture: NSObject, AVAudioRecorderDelegate {
 
     func start() async {
         guard WorkReadingAvailability.recordingEnabled else {
-            message = "Recording is unavailable in this version. Type a work description instead."
+            message = String(
+                localized:
+                    "Recording is unavailable in this version. Type a work description instead.")
             phase = .failed
             return
         }
@@ -37,7 +39,10 @@ final class LocalVoiceCapture: NSObject, AVAudioRecorderDelegate {
         let token = generation
         guard !cleanupIssue else {
             message =
-                "Temporary audio cleanup is pending. Reopen the app or use Delete all local data after backing up pay records. No new recording was started."
+                String(
+                    localized:
+                        "Temporary audio cleanup is pending. Reopen the app or use Delete all local data after backing up pay records. No new recording was started."
+                )
             phase = .failed
             return
         }
@@ -47,7 +52,10 @@ final class LocalVoiceCapture: NSObject, AVAudioRecorderDelegate {
             recognizer.supportsOnDeviceRecognition, recognizer.isAvailable
         else {
             fail(
-                "On-device English recognition is unavailable. Type the reading or use the work editor; audio will not be sent to a server.",
+                String(
+                    localized:
+                        "On-device English recognition is unavailable. Type the reading or use the work editor; audio will not be sent to a server."
+                ),
                 token: token)
             return
         }
@@ -59,7 +67,10 @@ final class LocalVoiceCapture: NSObject, AVAudioRecorderDelegate {
         guard generation == token else { return }
         guard authorized else {
             fail(
-                "Speech permission is unavailable. You can change it in iOS Settings or enter work manually.",
+                String(
+                    localized:
+                        "Speech permission is unavailable. You can change it in iOS Settings or enter work manually."
+                ),
                 token: token)
             return
         }
@@ -67,7 +78,10 @@ final class LocalVoiceCapture: NSObject, AVAudioRecorderDelegate {
         guard generation == token else { return }
         guard microphone else {
             fail(
-                "Microphone permission is unavailable. You can change it in iOS Settings or enter work manually.",
+                String(
+                    localized:
+                        "Microphone permission is unavailable. You can change it in iOS Settings or enter work manually."
+                ),
                 token: token)
             return
         }
@@ -97,7 +111,10 @@ final class LocalVoiceCapture: NSObject, AVAudioRecorderDelegate {
             phase = .recording
         } catch {
             fail(
-                "Recording could not start. No work was saved. Check microphone availability or enter work manually.",
+                String(
+                    localized:
+                        "Recording could not start. No work was saved. Check microphone availability or enter work manually."
+                ),
                 token: token)
         }
     }
@@ -144,7 +161,10 @@ final class LocalVoiceCapture: NSObject, AVAudioRecorderDelegate {
                 self.stopAndTranscribe()
             } else {
                 self.fail(
-                    "Recording was interrupted. Review or enter work manually; nothing was saved.",
+                    String(
+                        localized:
+                            "Recording was interrupted. Review or enter work manually; nothing was saved."
+                    ),
                     token: self.generation)
             }
         }
@@ -155,7 +175,10 @@ final class LocalVoiceCapture: NSObject, AVAudioRecorderDelegate {
             recognizer.supportsOnDeviceRecognition, recognizer.isAvailable
         else {
             fail(
-                "On-device recognition became unavailable. No server fallback was used; enter work manually.",
+                String(
+                    localized:
+                        "On-device recognition became unavailable. No server fallback was used; enter work manually."
+                ),
                 token: token)
             return
         }
@@ -172,7 +195,10 @@ final class LocalVoiceCapture: NSObject, AVAudioRecorderDelegate {
                 if let reading, !reading.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     guard reading.count <= 2_000 else {
                         self.fail(
-                            "The reading is too long to review here. Enter the work manually; nothing was saved.",
+                            String(
+                                localized:
+                                    "The reading is too long to review here. Enter the work manually; nothing was saved."
+                            ),
                             token: token)
                         return
                     }
@@ -181,7 +207,10 @@ final class LocalVoiceCapture: NSObject, AVAudioRecorderDelegate {
                     self.phase = .finished
                 } else if failed {
                     self.fail(
-                        "On-device recognition could not read this recording. Try again or type the reading. No work was saved.",
+                        String(
+                            localized:
+                                "On-device recognition could not read this recording. Try again or type the reading. No work was saved."
+                        ),
                         token: token)
                 }
             }
@@ -189,7 +218,10 @@ final class LocalVoiceCapture: NSObject, AVAudioRecorderDelegate {
         timeout = Task { @MainActor [weak self] in
             do { try await Task.sleep(for: .seconds(30)) } catch { return }
             self?.fail(
-                "Recognition timed out. No server fallback was used and no work was saved. Try again or enter work manually.",
+                String(
+                    localized:
+                        "Recognition timed out. No server fallback was used and no work was saved. Try again or enter work manually."
+                ),
                 token: token)
         }
     }

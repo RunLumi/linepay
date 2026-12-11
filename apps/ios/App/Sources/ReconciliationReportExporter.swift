@@ -65,7 +65,9 @@ struct ReconciliationReportExporter {
                 if isCurrent, let assessment {
                     if let note = presentation.legacyScopeNote { writer.caption(note) }
                     writer.row(
-                        presentation.legacyScopeNote == nil ? "Verdict" : "Recorded verdict",
+                        presentation.legacyScopeNote == nil
+                            ? String(localized: "Verdict")
+                            : String(localized: "Recorded verdict"),
                         AuditDisplayStatus.assessment(assessment).title)
                     if let comparable = assessment.expectedGross {
                         writer.row("Expected on the same basis", LinePayFormat.money(comparable))

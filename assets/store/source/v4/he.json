@@ -1,0 +1,47 @@
+{
+  "locale": "he",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "המשכורת שלך נכונה?",
+      "caption": "השוו את התלוש לשעות שעבדתם.",
+      "qualifier": "נתוני המחשה · בדיקת תלוש ראשונה בחינם · Pro לבדיקות הבאות"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "יודעים את השכר מראש",
+      "caption": "תעדו משמרות וראו את הברוטו הצפוי.",
+      "qualifier": "נתוני המחשה"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "סורקים. בודקים. משווים.",
+      "caption": "מספרי התלוש נקראים באייפון. אתם מאשרים כל אחד.",
+      "qualifier": "נתוני המחשה"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "פערי שעות נוספות אפשריים",
+      "caption": "תעריף כפול שהוגדר, נבדק שורה אחר שורה.",
+      "qualifier": "נתוני המחשה"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "כל מספר מוסבר",
+      "caption": "עקבו אחרי כל שורה עד העבודה והתלוש.",
+      "qualifier": "נתוני המחשה"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "בנוי לשכר מורכב",
+      "caption": "מינימום לקריאה לעבודה, אש״ל וכללים לפי תאריך.",
+      "qualifier": "נתוני המחשה"
+    }
+  ]
+}

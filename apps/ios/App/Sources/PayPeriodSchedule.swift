@@ -9,7 +9,7 @@ enum PayPeriodSchedule {
         timeZoneIdentifier: String
     ) throws -> PayPeriodWindow {
         guard let zone = TimeZone(identifier: timeZoneIdentifier) else {
-            throw AppModelError.invalidField("Time zone")
+            throw AppModelError.invalidField(String(localized: "Time zone"))
         }
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = zone

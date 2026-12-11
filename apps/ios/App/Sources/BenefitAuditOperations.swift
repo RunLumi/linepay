@@ -4,7 +4,8 @@ import LinePayDomain
 extension AppModel {
     func keepBenefitDraft(_ draft: BenefitAuditDraft) throws {
         guard benefitAuditDraft == nil || benefitAuditDraft?.id == draft.id else {
-            throw AppModelError.invalidField("Resume or discard the existing benefits draft first")
+            throw AppModelError.invalidField(
+                String(localized: "Resume or discard the existing benefits draft first"))
         }
         let reviewed = benefitAuditDraft.map { draft.invalidatingReview(comparedTo: $0) } ?? draft
         try commitBenefits(records: benefitAuditRecords, draft: reviewed)
@@ -12,7 +13,7 @@ extension AppModel {
 
     func discardBenefitDraft(id: UUID) throws {
         guard benefitAuditDraft?.id == id else {
-            throw AppModelError.invalidField("The benefits draft changed")
+            throw AppModelError.invalidField(String(localized: "The benefits draft changed"))
         }
         try commitBenefits(records: benefitAuditRecords, draft: nil)
     }
@@ -20,7 +21,8 @@ extension AppModel {
     @discardableResult
     func saveBenefitCheck(_ draft: BenefitAuditDraft) throws -> UUID {
         guard benefitAuditDraft == nil || benefitAuditDraft == draft else {
-            throw AppModelError.invalidField("The benefits draft changed; review the latest values")
+            throw AppModelError.invalidField(
+                String(localized: "The benefits draft changed; review the latest values"))
         }
         let result = try draft.calculate()
         var records = benefitAuditRecords
@@ -35,12 +37,13 @@ extension AppModel {
                 !draft.note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             else {
                 throw AppModelError.invalidField(
-                    "Review the latest revision and explain this correction")
+                    String(localized: "Review the latest revision and explain this correction"))
             }
             records[index].revisions.append(revision)
         } else {
             guard draft.recordID == nil, draft.baseRevisionID == nil else {
-                throw AppModelError.invalidField("This benefits record is no longer available")
+                throw AppModelError.invalidField(
+                    String(localized: "This benefits record is no longer available"))
             }
             records.append(
                 BenefitAuditRecord(id: recordID, fundID: draft.fundID, revisions: [revision]))
@@ -53,7 +56,8 @@ extension AppModel {
         guard benefitAuditDraft == nil,
             let latest = benefitAuditRecords.first(where: { $0.id == recordID })?.revisions.last
         else {
-            throw AppModelError.invalidField("Resume the open draft before starting another check")
+            throw AppModelError.invalidField(
+                String(localized: "Resume the open draft before starting another check"))
         }
         var draft = makeBenefitDraft()
         draft.fundID = latest.input.fundID
@@ -70,10 +74,10 @@ extension AppModel {
     func deleteBenefitCheck(id: UUID) throws {
         guard benefitAuditDraft?.recordID != id else {
             throw AppModelError.invalidField(
-                "Discard the correction draft before deleting this record")
+                String(localized: "Discard the correction draft before deleting this record"))
         }
         guard benefitAuditRecords.contains(where: { $0.id == id }) else {
-            throw AppModelError.invalidField("Benefits record unavailable")
+            throw AppModelError.invalidField(String(localized: "Benefits record unavailable"))
         }
         try commitBenefits(
             records: benefitAuditRecords.filter { $0.id != id }, draft: benefitAuditDraft)
@@ -84,7 +88,7 @@ extension AppModel {
             let latest = benefitAuditRecords.first(where: { $0.id == id })?.revisions.last
         else {
             throw AppModelError.invalidField(
-                "Resume the draft or open an available benefits record")
+                String(localized: "Resume the draft or open an available benefits record"))
         }
         var draft = latest.input
         draft.id = UUID()

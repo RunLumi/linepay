@@ -79,7 +79,8 @@ struct BackupRestoreView: View {
             List {
                 Section("Optional password protection") {
                     ConfirmationCheckRow(
-                        "Protect this copy with a password", isOn: $passwordProtect
+                        String(localized: "Protect this copy with a password"),
+                        isOn: $passwordProtect
                     )
                     .accessibilityIdentifier("backup.protect")
                     if passwordProtect {
@@ -90,11 +91,15 @@ struct BackupRestoreView: View {
                             .textContentType(.newPassword).accessibilityIdentifier(
                                 "backup.password-confirm")
                         Text(
-                            "Use a long, unique passphrase of at least 12 characters. Spaces are kept. Store it separately; LinePaycheck cannot recover a forgotten password. Older app versions cannot open protected copies."
+                            String(
+                                localized:
+                                    "Use a long, unique passphrase of at least 12 characters. Spaces are kept. Store it separately; LinePaycheck cannot recover a forgotten password. Older app versions cannot open protected copies."
+                            )
                         )
                         .font(.footnote)
                         ConfirmationCheckRow(
-                            "I have kept the password separately", isOn: $passwordKept
+                            String(localized: "I have kept the password separately"),
+                            isOn: $passwordKept
                         )
                         .accessibilityIdentifier("backup.password-kept")
                     }
@@ -123,16 +128,26 @@ struct BackupRestoreView: View {
                     Text("Your saved records")
                 } footer: {
                     Text(
-                        "Save a manual copy using Files, then restore it on this or another iPhone. "
-                            + "Choose a private iCloud Drive folder or another Files location. "
-                            + "This does not turn on automatic backup or live sync."
+                        String(
+                            localized:
+                                "Save a manual copy using Files, then restore it on this or another iPhone. "
+                        )
+                            + String(
+                                localized:
+                                    "Choose a private iCloud Drive folder or another Files location. "
+                            )
+                            + String(
+                                localized: "This does not turn on automatic backup or live sync.")
                     )
                 }
 
                 if let url = encryptedSelection {
                     Section("Unlock selected backup") {
                         Text(
-                            "This copy is password-protected. Unlocking checks the file; it does not replace your records."
+                            String(
+                                localized:
+                                    "This copy is password-protected. Unlocking checks the file; it does not replace your records."
+                            )
                         )
                         SecureField("Backup password", text: $unlockPassword)
                             .textContentType(.password).accessibilityIdentifier(
@@ -150,8 +165,8 @@ struct BackupRestoreView: View {
                     Section("Review this backup") {
                         Text(
                             archive.wasPasswordProtected
-                                ? "Password-protected copy unlocked"
-                                : "This copy is not password-encrypted"
+                                ? String(localized: "Password-protected copy unlocked")
+                                : String(localized: "This copy is not password-encrypted")
                         )
                         .accessibilityIdentifier("backup.protection-status")
                         LabeledContent("Created") { Text(archive.createdAt, format: .dateTime) }
@@ -159,12 +174,18 @@ struct BackupRestoreView: View {
                         LabeledContent("Work entries", value: "\(archive.workCount)")
                         LabeledContent("Original paystubs", value: "\(archive.files.count)")
                         Text(
-                            "Restoring replaces this iPhone's saved LinePaycheck data. It does not merge records. Back up current data first if you need to keep it."
+                            String(
+                                localized:
+                                    "Restoring replaces this iPhone's saved LinePaycheck data. It does not merge records. Back up current data first if you need to keep it."
+                            )
                         )
                         .font(.footnote)
                         if session.model.persistenceIssue != nil {
                             Text(
-                                "Your current data is unreadable. Export its recovery file before replacing it. Older original files may remain until you delete all local data."
+                                String(
+                                    localized:
+                                        "Your current data is unreadable. Export its recovery file before replacing it. Older original files may remain until you delete all local data."
+                                )
                             )
                             .font(.footnote)
                         }
@@ -195,22 +216,37 @@ struct BackupRestoreView: View {
 
                 Section("What is included") {
                     Text(
-                        "Saved pay profiles, exact rule snapshots, work entries, notes, pay periods, confirmed paycheck facts, saved paycheck checks, and retained original paystubs."
+                        String(
+                            localized:
+                                "Saved pay profiles, exact rule snapshots, work entries, notes, pay periods, confirmed paycheck facts, saved paycheck checks, and retained original paystubs."
+                        )
                     )
                     Text(
-                        "Saved drafts and retained originals are included. Unsaved input, deleted originals, and App Store subscription entitlements are not included. Restore Purchases is separate."
+                        String(
+                            localized:
+                                "Saved drafts and retained originals are included. Unsaved input, deleted originals, and App Store subscription entitlements are not included. Restore Purchases is separate."
+                        )
                     )
                     .foregroundStyle(LinePayColor.textSecondary)
                 }
                 Section("Privacy & control") {
                     Text(
-                        "With password protection off, the file is not password-encrypted by LinePaycheck. Anyone who can open that copy can read it. Protected copies require their password; weak or shared passwords reduce protection. Keep all copies in a private location."
+                        String(
+                            localized:
+                                "With password protection off, the file is not password-encrypted by LinePaycheck. Anyone who can open that copy can read it. Protected copies require their password; weak or shared passwords reduce protection. Keep all copies in a private location."
+                        )
                     )
                     Text(
-                        "Data leaves this device only when you choose a destination. LinePaycheck does not upload it to its own server. Deleting local data does not delete copies saved in iCloud Drive or Files."
+                        String(
+                            localized:
+                                "Data leaves this device only when you choose a destination. LinePaycheck does not upload it to its own server. Deleting local data does not delete copies saved in iCloud Drive or Files."
+                        )
                     )
                     Text(
-                        "After saving to iCloud Drive, check in Files that upload has completed before relying on the copy on another device."
+                        String(
+                            localized:
+                                "After saving to iCloud Drive, check in Files that upload has completed before relying on the copy on another device."
+                        )
                     )
                 }
                 .font(.footnote)
@@ -244,26 +280,35 @@ struct BackupRestoreView: View {
             switch result {
             case .success:
                 showMessage(
-                    "Saved to your selected location. For iCloud Drive, confirm upload in Files.")
+                    String(
+                        localized:
+                            "Saved to your selected location. For iCloud Drive, confirm upload in Files."
+                    ))
             case .failure:
                 showMessage(
-                    "The backup was not saved. Check storage and your chosen Files location, then retry.",
+                    String(
+                        localized:
+                            "The backup was not saved. Check storage and your chosen Files location, then retry."
+                    ),
                     error: true)
             }
         } onCancellation: {
             export = nil
-            showMessage("Backup cancelled. No destination was saved by this operation.")
+            showMessage(
+                String(localized: "Backup cancelled. No destination was saved by this operation."))
         }
         .fileImporter(
             isPresented: $showImporter, allowedContentTypes: [.linePayBackup, .data]
         ) { result in
             switch result {
             case .success(let url): inspect(url)
-            case .failure: showMessage("No backup was opened. Retry from Files.", error: true)
+            case .failure:
+                showMessage(
+                    String(localized: "No backup was opened. Retry from Files."), error: true)
             }
         }
         .alert(
-            "Save a backup?", isPresented: $showExportConsent
+            String(localized: "Save a backup?"), isPresented: $showExportConsent
         ) {
             Button("Choose location") { prepare() }
                 .accessibilityIdentifier("backup.choose-location")
@@ -271,12 +316,18 @@ struct BackupRestoreView: View {
         } message: {
             Text(
                 passwordProtect
-                    ? "Includes sensitive pay details and originals. This copy will require the password you entered. Keep the password separately; LinePaycheck cannot recover it."
-                    : "Includes pay details and original paystubs. Not password-encrypted."
+                    ? String(
+                        localized:
+                            "Includes sensitive pay details and originals. This copy will require the password you entered. Keep the password separately; LinePaycheck cannot recover it."
+                    )
+                    : String(
+                        localized:
+                            "Includes pay details and original paystubs. Not password-encrypted.")
             )
         }
         .confirmationDialog(
-            "Replace local LinePaycheck data?", isPresented: $showRestoreConfirmation,
+            String(localized: "Replace local LinePaycheck data?"),
+            isPresented: $showRestoreConfirmation,
             titleVisibility: .visible
         ) {
             Button("Restore and replace", role: .destructive) { restore() }
@@ -284,7 +335,10 @@ struct BackupRestoreView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text(
-                "Current saved records will be replaced, not merged. Your selected backup and App Store purchases will not change. Export current data or its recovery file first if you need to preserve it."
+                String(
+                    localized:
+                        "Current saved records will be replaced, not merged. Your selected backup and App Store purchases will not change. Export current data or its recovery file first if you need to preserve it."
+                )
             )
         }
     }
@@ -311,12 +365,17 @@ struct BackupRestoreView: View {
                 == confirmPassword.precomposedStringWithCanonicalMapping
         else {
             showMessage(
-                "The password confirmation does not match. Nothing was exported.", error: true)
+                String(
+                    localized: "The password confirmation does not match. Nothing was exported."),
+                error: true)
             return false
         }
         guard passwordKept else {
             showMessage(
-                "Keep the password separately and confirm before exporting. LinePaycheck cannot recover it.",
+                String(
+                    localized:
+                        "Keep the password separately and confirm before exporting. LinePaycheck cannot recover it."
+                ),
                 error: true)
             return false
         }
@@ -326,7 +385,7 @@ struct BackupRestoreView: View {
     private func prepare() {
         guard validateExportPassword() else { return }
         let password = passwordProtect ? exportPassword : nil
-        operation = "Preparing complete backup..."
+        operation = String(localized: "Preparing complete backup...")
         message = nil
         Task {
             defer { clearExportPassword() }
@@ -343,7 +402,7 @@ struct BackupRestoreView: View {
     private func inspect(_ url: URL, password: String? = nil) {
         reviewedBackup = nil
         encryptedSelection = nil
-        operation = "Checking backup integrity..."
+        operation = String(localized: "Checking backup integrity...")
         message = nil
         Task {
             defer { unlockPassword = "" }
@@ -361,7 +420,7 @@ struct BackupRestoreView: View {
 
     private func restore() {
         guard let archive = reviewedBackup else { return }
-        operation = "Restoring saved data..."
+        operation = String(localized: "Restoring saved data...")
         do {
             try session.restore(
                 archive, replaceUnreadableData: session.model.persistenceIssue != nil)
@@ -374,6 +433,8 @@ struct BackupRestoreView: View {
 
     private func backupMessage(_ error: any Error) -> String {
         (error as? BackupError)?.errorDescription
-            ?? "The operation could not complete. Check device storage and Files, then retry."
+            ?? String(
+                localized:
+                    "The operation could not complete. Check device storage and Files, then retry.")
     }
 }

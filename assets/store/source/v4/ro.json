@@ -1,0 +1,47 @@
+{
+  "locale": "ro",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Salariul tău e corect?",
+      "caption": "Compară fluturașul cu orele lucrate.",
+      "qualifier": "Date ilustrative · Prima verificare gratuită · Pro pentru verificările ulterioare"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Află salariul dinainte",
+      "caption": "Notează turele. Vezi brutul estimat.",
+      "qualifier": "Date ilustrative"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Scanează. Verifică. Compară.",
+      "caption": "Cifrele sunt citite pe iPhone. Tu confirmi fiecare.",
+      "qualifier": "Date ilustrative"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Posibile goluri la suplimentare",
+      "caption": "Spor dublu configurat, verificat rând cu rând.",
+      "qualifier": "Date ilustrative"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Fiecare cifră, explicată",
+      "caption": "Urmărește fiecare rând până la muncă și fluturaș.",
+      "qualifier": "Date ilustrative"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Făcută pentru salarii complexe",
+      "caption": "Minime la apel, diurne și reguli cu dată.",
+      "qualifier": "Date ilustrative"
+    }
+  ]
+}

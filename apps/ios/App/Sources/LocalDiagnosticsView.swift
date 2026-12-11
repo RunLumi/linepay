@@ -4,20 +4,20 @@ import UniformTypeIdentifiers
 extension LocalMilestone {
     var title: String {
         switch self {
-        case .firstObservedOpen: "First open observed by this ledger"
-        case .appOpened: "App launches observed"
-        case .profileStarted: "Profile setup started"
-        case .profileReady: "Profile saved"
-        case .workLogged: "New work entries saved"
-        case .expectedPaySeen: "Periods with expected pay displayed"
-        case .paycheckIntakeStarted: "Paycheck intake started"
-        case .paycheckImported: "Periods with paycheck facts received"
-        case .auditCompleted: "Periods with a comparable confirmed check"
-        case .secondAudit: "Second comparable period observed"
-        case .purchaseVerified: "Verified purchase outcomes"
-        case .verifiedTrialObserved: "Verified trial transactions observed"
-        case .verifiedPaidObserved: "Verified paid transactions observed"
-        case .backupRestored: "Pay-data backups restored"
+        case .firstObservedOpen: String(localized: "First open observed by this ledger")
+        case .appOpened: String(localized: "App launches observed")
+        case .profileStarted: String(localized: "Profile setup started")
+        case .profileReady: String(localized: "Profile saved")
+        case .workLogged: String(localized: "New work entries saved")
+        case .expectedPaySeen: String(localized: "Periods with expected pay displayed")
+        case .paycheckIntakeStarted: String(localized: "Paycheck intake started")
+        case .paycheckImported: String(localized: "Periods with paycheck facts received")
+        case .auditCompleted: String(localized: "Periods with a comparable confirmed check")
+        case .secondAudit: String(localized: "Second comparable period observed")
+        case .purchaseVerified: String(localized: "Verified purchase outcomes")
+        case .verifiedTrialObserved: String(localized: "Verified trial transactions observed")
+        case .verifiedPaidObserved: String(localized: "Verified paid transactions observed")
+        case .backupRestored: String(localized: "Pay-data backups restored")
         }
     }
 }
@@ -32,7 +32,10 @@ struct LocalDiagnosticsView: View {
         List {
             Section {
                 Text(
-                    "These local usage counts help explain which steps were reached. No wages, payroll dates, employer or union names, documents or free-text attributes are recorded. Nothing is sent to a collector."
+                    String(
+                        localized:
+                            "These local usage counts help explain which steps were reached. No wages, payroll dates, employer or union names, documents or free-text attributes are recorded. Nothing is sent to a collector."
+                    )
                 ).fixedSize(horizontal: false, vertical: true)
                 Toggle(
                     isOn: Binding(
@@ -43,7 +46,10 @@ struct LocalDiagnosticsView: View {
                                 errorMessage = nil
                             } catch {
                                 errorMessage =
-                                    "The recording preference could not be saved. Its previous value is still active."
+                                    String(
+                                        localized:
+                                            "The recording preference could not be saved. Its previous value is still active."
+                                    )
                             }
                         })
                 ) {
@@ -54,14 +60,17 @@ struct LocalDiagnosticsView: View {
                 }
                 .accessibilityIdentifier("activity.recording")
                 Text(
-                    "This is not an install counter or a global conversion report. Existing subscriptions, renewals and restored pay data are different from new paid customers. Turning recording off keeps prior observations until you clear them."
+                    String(
+                        localized:
+                            "This is not an install counter or a global conversion report. Existing subscriptions, renewals and restored pay data are different from new paid customers. Turning recording off keeps prior observations until you clear them."
+                    )
                 ).font(.body).fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("activity.recording-explanation")
                 if let issue = ledger.issue {
                     Label(issue, systemImage: "exclamationmark.triangle")
                 }
             } header: {
-                localSectionHeader("Only on this device")
+                localSectionHeader(String(localized: "Only on this device"))
             }
             Section {
                 ForEach(LocalMilestone.allCases, id: \.self) { event in
@@ -69,14 +78,20 @@ struct LocalDiagnosticsView: View {
                         .accessibilityIdentifier("activity.count.\(event.rawValue)")
                 }
                 Text(
-                    "Daily breakdown is limited to 400 observed UTC days. Internal deduplication is bounded; counts can be incomplete after failures, disabled recording or retention. Pay backups do not contain this ledger and do not backfill it."
+                    String(
+                        localized:
+                            "Daily breakdown is limited to 400 observed UTC days. Internal deduplication is bounded; counts can be incomplete after failures, disabled recording or retention. Pay backups do not contain this ledger and do not backfill it."
+                    )
                 ).font(.body).fixedSize(horizontal: false, vertical: true)
             } header: {
-                localSectionHeader("Observed since the local ledger started")
+                localSectionHeader(String(localized: "Observed since the local ledger started"))
             }
             Section {
                 Text(
-                    "The export contains event labels, counts, usage days and recording status. Usage patterns can still be personal; it is not anonymous. It is not a pay-data backup."
+                    String(
+                        localized:
+                            "The export contains event labels, counts, usage days and recording status. Usage patterns can still be personal; it is not anonymous. It is not a pay-data backup."
+                    )
                 ).fixedSize(horizontal: false, vertical: true)
                 Button("Preview local diagnostic file") {
                     do {
@@ -84,13 +99,16 @@ struct LocalDiagnosticsView: View {
                         errorMessage = nil
                     } catch {
                         errorMessage =
-                            "The diagnostic preview could not be prepared. Existing records are unchanged."
+                            String(
+                                localized:
+                                    "The diagnostic preview could not be prepared. Existing records are unchanged."
+                            )
                     }
                 }.linePayRowAction().accessibilityIdentifier("activity.preview")
                 Button("Clear only local activity", role: .destructive) { clearing = true }
                     .accessibilityIdentifier("activity.clear")
             } header: {
-                localSectionHeader("Manual diagnostic export")
+                localSectionHeader(String(localized: "Manual diagnostic export"))
             }
             if let errorMessage {
                 Section { Label(errorMessage, systemImage: "exclamationmark.triangle") }
@@ -100,7 +118,7 @@ struct LocalDiagnosticsView: View {
         .navigationTitle("Device-local activity").navigationBarTitleDisplayMode(.inline)
         .sheet(item: $preview) { value in LocalDiagnosticPreviewView(data: value.data) }
         .confirmationDialog(
-            "Clear this device's activity observations?", isPresented: $clearing,
+            String(localized: "Clear this device's activity observations?"), isPresented: $clearing,
             titleVisibility: .visible
         ) {
             Button("Clear activity", role: .destructive) {
@@ -109,12 +127,18 @@ struct LocalDiagnosticsView: View {
                     errorMessage = nil
                 } catch {
                     errorMessage =
-                        "Activity could not be cleared. Retry after checking device storage."
+                        String(
+                            localized:
+                                "Activity could not be cleared. Retry after checking device storage."
+                        )
                 }
             }.accessibilityIdentifier("activity.confirm-clear")
         } message: {
             Text(
-                "Work, rules, fund checks, paystubs, originals, backups and App Store access are unchanged. The recording preference is kept. Files you already exported are not deleted."
+                String(
+                    localized:
+                        "Work, rules, fund checks, paystubs, originals, backups and App Store access are unchanged. The recording preference is kept. Files you already exported are not deleted."
+                )
             )
         }
     }
@@ -144,7 +168,10 @@ private struct LocalDiagnosticPreviewView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(
-                        "Review this exact diagnostic copy. It includes local usage days and counts; choose a private destination yourself."
+                        String(
+                            localized:
+                                "Review this exact diagnostic copy. It includes local usage days and counts; choose a private destination yourself."
+                        )
                     ).font(.callout)
                     Text(String(decoding: data, as: UTF8.self)).font(
                         .system(.footnote, design: .monospaced)
@@ -173,10 +200,16 @@ private struct LocalDiagnosticPreviewView: View {
                 switch result {
                 case .success:
                     message =
-                        "The selected provider accepted the file. Check the saved copy and any upload status; this screen does not verify delivery to another device."
+                        String(
+                            localized:
+                                "The selected provider accepted the file. Check the saved copy and any upload status; this screen does not verify delivery to another device."
+                        )
                 case .failure:
                     message =
-                        "The file was not exported successfully. Your local observations and pay records are unchanged."
+                        String(
+                            localized:
+                                "The file was not exported successfully. Your local observations and pay records are unchanged."
+                        )
                 }
             }
         }
