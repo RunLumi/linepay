@@ -47,12 +47,14 @@ enum NativePortableStateWriter {
         mutating func write() throws -> PortableState {
             guard (state.agreementDocuments ?? []).isEmpty else {
                 throw BackupError.portableUnsupported(
-                    "Imported agreement review records need a full iPhone backup.")
+                    String(
+                        localized: "Imported agreement review records need a full iPhone backup."))
             }
             guard let profile = state.profile ?? state.portableCurrentProfile?.profile(in: state)
             else {
                 throw BackupError.portableUnsupported(
-                    "Configure a pay profile before exporting financial records.")
+                    String(localized: "Configure a pay profile before exporting financial records.")
+                )
             }
             var profilesByID = [profile.id: profile]
             var ownerByPeriod: [UUID: UUID] = [:]
@@ -123,7 +125,10 @@ enum NativePortableStateWriter {
                         == (calendar(adoption.nativeWindow, adoption.nativeTimeZone) as NSDictionary)
                 else {
                     throw BackupError.portableUnsupported(
-                        "The adopted period context changed; use a full iPhone backup to preserve its original context."
+                        String(
+                            localized:
+                                "The adopted period context changed; use a full iPhone backup to preserve its original context."
+                        )
                     )
                 }
                 var refs = periods[index]["workSnapshotRefs"] as? [String] ?? []
@@ -579,7 +584,10 @@ enum NativePortableStateWriter {
         ) throws -> String {
             guard let assessment = paid.assessment else {
                 throw BackupError.portableUnsupported(
-                    "Legacy paycheck facts without a frozen assessment need a full iPhone backup.")
+                    String(
+                        localized:
+                            "Legacy paycheck facts without a frozen assessment need a full iPhone backup."
+                    ))
             }
             let id = identity("paycheckReceipt", paid.id.uuidString)
             let ruleID = try rule(agreement)

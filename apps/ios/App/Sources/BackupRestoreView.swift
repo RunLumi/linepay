@@ -152,11 +152,17 @@ struct BackupRestoreView: View {
                     .disabled(session.isBusy || !passwordProtect)
                     .accessibilityIdentifier("portable.export")
                     Text(
-                        "Enable password protection first. A financial transfer preserves supported saved facts and frozen receipts. Unsupported saved records block the whole export. App Store access, trial usage, local activity, and diagnostics remain owned by each device."
+                        String(
+                            localized:
+                                "Enable password protection first. A financial transfer preserves supported saved facts and frozen receipts. Unsupported saved records block the whole export. App Store access, trial usage, local activity, and diagnostics remain owned by each device."
+                        )
                     )
                     .font(.footnote)
                     Text(
-                        "Open a protected transfer with Restore above. Review all counts before explicitly replacing local records; transfers never merge records."
+                        String(
+                            localized:
+                                "Open a protected transfer with Restore above. Review all counts before explicitly replacing local records; transfers never merge records."
+                        )
                     )
                     .font(.footnote)
                 }
@@ -193,14 +199,18 @@ struct BackupRestoreView: View {
                         LabeledContent("Pay periods", value: "\(archive.periodCount)")
                         LabeledContent(
                             archive.state.portableFinancialState == nil
-                                ? "Work entries" : "Work snapshot entries",
+                                ? String(localized: "Work entries")
+                                : String(localized: "Work snapshot entries"),
                             value: "\(archive.workCount)")
                         if let imported = archive.state.portableFinancialState {
                             LabeledContent(
-                                "Frozen imported receipts",
+                                String(localized: "Frozen imported receipts"),
                                 value: "\(imported.paycheckReceipts.count)")
                             Text(
-                                "Original receipt outcomes stay read-only. They are not recalculated on this iPhone."
+                                String(
+                                    localized:
+                                        "Original receipt outcomes stay read-only. They are not recalculated on this iPhone."
+                                )
                             ).font(.footnote)
                         }
                         LabeledContent("Original paystubs", value: "\(archive.files.count)")

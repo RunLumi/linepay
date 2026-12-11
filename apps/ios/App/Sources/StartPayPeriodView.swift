@@ -29,7 +29,10 @@ struct StartPayPeriodView: View {
                         LabeledContent("Cadence", value: profile.preferredCadence.title)
                     } else if model.importedFinancialEvidence != nil {
                         Text(
-                            "The saved future default needs review. Review imported evidence and separately choose a confirmed future default before starting another period."
+                            String(
+                                localized:
+                                    "The saved future default needs review. Review imported evidence and separately choose a confirmed future default before starting another period."
+                            )
                         )
                     }
                     DatePicker("Starts", selection: $startDate, displayedComponents: .date)

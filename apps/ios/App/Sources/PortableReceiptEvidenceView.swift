@@ -9,13 +9,18 @@ struct PortableReceiptEvidenceView: View {
             Section {
                 Text("Imported financial evidence").font(.headline)
                 Text(
-                    "Read-only records from another saved financial state. The original producer's result is preserved; this iPhone has not recalculated or verified its legal coverage."
+                    String(
+                        localized:
+                            "Read-only records from another saved financial state. The original producer's result is preserved; this iPhone has not recalculated or verified its legal coverage."
+                    )
                 )
                 LabeledContent("Producing client", value: state.source.client)
                 LabeledContent("Profiles", value: "\(state.profiles.count)")
                 LabeledContent("Pay periods", value: "\(state.periods.count)")
                 LabeledContent(
-                    "Work entries", value: "\(state.workSnapshots.reduce(0) { $0 + $1.work.count })"
+                    String(localized: "Work entries"),
+                    value: String(
+                        localized: "\(state.workSnapshots.reduce(0) { $0 + $1.work.count })")
                 )
             }
             if let model, model.canAdoptImportedContext {
@@ -24,27 +29,32 @@ struct PortableReceiptEvidenceView: View {
             ForEach(state.paycheckReceipts, id: \.id) { receipt in
                 Section("Saved paycheck comparison") {
                     LabeledContent(
-                        "Original result", value: resultTitle(receipt.assessment.verdict))
+                        String(localized: "Original result"),
+                        value: resultTitle(receipt.assessment.verdict))
                     LabeledContent(
-                        "Compared scope",
+                        String(localized: "Compared scope"),
                         value: receipt.assessment.scope == "grossOnly"
-                            ? "Gross total only" : "Confirmed earnings lines")
+                            ? String(localized: "Gross total only")
+                            : String(localized: "Confirmed earnings lines"))
                     LabeledContent("Producer", value: receipt.producer.client)
                     LabeledContent(
-                        "Original engine",
-                        value: receipt.producer.assessmentEngineID ?? "Source engine not recorded")
+                        String(localized: "Original engine"),
+                        value: receipt.producer.assessmentEngineID
+                            ?? String(localized: "Source engine not recorded"))
                     if let expected = receipt.assessment.expectedGross {
                         LabeledContent(
-                            "Saved expected gross", value: expected.currency + " " + expected.amount
+                            String(localized: "Saved expected gross"),
+                            value: expected.currency + " " + expected.amount
                         ).monospacedDigit()
                     }
                     LabeledContent(
-                        "Paid gross",
+                        String(localized: "Paid gross"),
                         value: receipt.paystubFacts.currency + " " + receipt.paystubFacts.grossPay
                     ).monospacedDigit()
                     if let difference = receipt.assessment.difference {
                         LabeledContent(
-                            "Saved difference", value: difference.currency + " " + difference.amount
+                            String(localized: "Saved difference"),
+                            value: difference.currency + " " + difference.amount
                         ).monospacedDigit()
                     }
                     if receipt.reviewFacts.weeklyReviewPending == true {
@@ -53,7 +63,8 @@ struct PortableReceiptEvidenceView: View {
                         )
                     }
                     ForEach(receipt.assessment.reviewReasons, id: \.self) { reason in Text(reason) }
-                    DisclosureGroup("Original calculation and source references") {
+                    DisclosureGroup(String(localized: "Original calculation and source references"))
+                    {
                         Text("Receipt reference: " + receipt.id).textSelection(.enabled)
                         ForEach(receipt.ruleRefs, id: \.self) {
                             Text("Rule reference: " + $0).textSelection(.enabled)
@@ -71,13 +82,17 @@ struct PortableReceiptEvidenceView: View {
             ForEach(state.workSnapshots, id: \.id) { snapshot in
                 Section(
                     snapshot.role == "currentLedger"
-                        ? "Current ledger facts" : "Frozen earlier work facts"
+                        ? String(localized: "Current ledger facts")
+                        : String(localized: "Frozen earlier work facts")
                 ) {
                     ForEach(snapshot.work, id: \.id) { work in
                         VStack(alignment: .leading) {
                             Text(work.kind.capitalized).font(.headline)
                             Text(
-                                "\(work.startEpochSeconds)–\(work.endEpochSeconds) · \(work.timeZone)"
+                                String(
+                                    localized:
+                                        "\(work.startEpochSeconds)–\(work.endEpochSeconds) · \(work.timeZone)"
+                                )
                             ).monospacedDigit()
                             if let note = work.note, !note.isEmpty { Text(note) }
                         }
@@ -97,7 +112,7 @@ struct PortableReceiptEvidenceView: View {
         case "notComparable": "Unable to verify"
         case "possibleShortfall": "Possible difference: paystub is lower"
         case "possibleOverpayment": "Possible difference: paystub is higher"
-        default: "Unable to verify"
+        default: String(localized: "Unable to verify")
         }
     }
 
@@ -114,7 +129,10 @@ struct PortableImportedLandingView: View {
                 Section {
                     Text("Imported records are preserved").font(.title2.bold())
                     Text(
-                        "The source did not record every rule or exact period boundary needed for a new iPhone estimate. Your saved work and original results remain available as read-only evidence."
+                        String(
+                            localized:
+                                "The source did not record every rule or exact period boundary needed for a new iPhone estimate. Your saved work and original results remain available as read-only evidence."
+                        )
                     )
                     NavigationLink("View imported financial evidence") {
                         PortableReceiptEvidenceView(state: state)
@@ -125,7 +143,10 @@ struct PortableImportedLandingView: View {
                         .frame(minHeight: 48)
                         .accessibilityIdentifier("portable.configure-new-rules")
                     Text(
-                        "New setup does not change an imported receipt or fill in its missing facts. Keep a portable copy before creating new records."
+                        String(
+                            localized:
+                                "New setup does not change an imported receipt or fill in its missing facts. Keep a portable copy before creating new records."
+                        )
                     ).font(.footnote)
                     BackupRestoreEntryPoint()
                 }

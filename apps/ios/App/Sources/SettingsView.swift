@@ -18,24 +18,34 @@ struct SettingsView: View {
                         Text(current.name).font(.headline)
                         AgreementSummaryView(agreement: current.agreement)
                         Text(
-                            "These rules belong to the selected current period. Future periods use their separate saved default."
+                            String(
+                                localized:
+                                    "These rules belong to the selected current period. Future periods use their separate saved default."
+                            )
                         ).font(.footnote)
                     }
                 }
                 if model.importedFinancialEvidence != nil && model.profile == nil {
                     Section("Future pay periods") {
                         Text(
-                            "The saved future default needs review on this iPhone. Current confirmed work remains usable; closing it will not silently start another period with different rules."
+                            String(
+                                localized:
+                                    "The saved future default needs review on this iPhone. Current confirmed work remains usable; closing it will not silently start another period with different rules."
+                            )
                         )
                         Text(
-                            "To choose a new default, review imported evidence, create a new confirmed context, and separately select the future-default option."
+                            String(
+                                localized:
+                                    "To choose a new default, review imported evidence, create a new confirmed context, and separately select the future-default option."
+                            )
                         ).font(.footnote)
                     }
                 }
                 if let profile = model.profile {
                     Section(
                         header: settingsSectionHeader(
-                            model.importedFinancialEvidence == nil ? "Pay" : "Future default")
+                            model.importedFinancialEvidence == nil
+                                ? "Pay" : String(localized: "Future default"))
                     ) {
                         settingsNavigationRow(
                             String(localized: "Pay profile: \(profile.name)"),

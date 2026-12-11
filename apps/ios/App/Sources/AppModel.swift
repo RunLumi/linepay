@@ -159,14 +159,20 @@ final class AppModel {
             draft.roundingRule != nil, confirmedFields == PortableNativeAdoption.requiredFields
         else {
             throw AppModelError.invalidField(
-                "Review every material rule, rounding choice, period context, and work fact before creating new native records"
+                String(
+                    localized:
+                        "Review every material rule, rounding choice, period context, and work fact before creating new native records"
+                )
             )
         }
         guard importedWorkingProjection?.matches(state) == true, state.portableAdoptions.isEmpty,
             state.workDraft == nil, state.paystubDraft == nil, state.benefitAuditDraft == nil
         else {
             throw AppModelError.invalidField(
-                "Preserve your newer native records and finish saved drafts before adopting another imported context"
+                String(
+                    localized:
+                        "Preserve your newer native records and finish saved drafts before adopting another imported context"
+                )
             )
         }
         var reviewedDraft = draft
@@ -178,7 +184,10 @@ final class AppModel {
         }
         guard reviewedDraft.unsupportedRuleNotes.count <= 4_000 else {
             throw BackupError.portableUnsupported(
-                "The inherited review references exceed this configuration's note limit. Preserve a full iPhone backup."
+                String(
+                    localized:
+                        "The inherited review references exceed this configuration's note limit. Preserve a full iPhone backup."
+                )
             )
         }
         let agreement = try makeAgreement(from: reviewedDraft, newProfile: true)
@@ -248,7 +257,10 @@ final class AppModel {
     ) throws -> AppPersistentState {
         guard state.portableFinancialState == nil else {
             throw AppModelError.invalidField(
-                "Review imported evidence and create a new confirmed rule context. A general profile edit cannot replace imported current rules or the separate future default."
+                String(
+                    localized:
+                        "Review imported evidence and create a new confirmed rule context. A general profile edit cannot replace imported current rules or the separate future default."
+                )
             )
         }
         if draft.crewRuleAdoption != nil, state.profile != nil, scope != .futurePeriods {

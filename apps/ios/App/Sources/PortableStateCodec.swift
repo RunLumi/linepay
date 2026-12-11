@@ -180,7 +180,7 @@ enum PortableStateCodec {
     static func preflight(_ value: PortableState, validateOriginalBytes: Bool = true) throws {
         guard value.format == format, value.version == 1, value.profiles.count <= 100 else {
             throw BackupError.portableUnsupported(
-                "This transfer exceeds the retained-profile limit.")
+                String(localized: "This transfer exceeds the retained-profile limit."))
         }
         guard value.periods.filter({ $0.isCurrent == true }).count <= 1 else {
             throw BackupError.invalidArchive

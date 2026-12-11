@@ -19,7 +19,7 @@ extension BackupHandling {
         async throws -> Data
     {
         throw BackupError.portableUnsupported(
-            "Financial transfers are unavailable from this storage adapter.")
+            String(localized: "Financial transfers are unavailable from this storage adapter."))
     }
     func create(state: AppPersistentState, sources: [BackupSource]) async throws -> Data {
         try await create(state: state, sources: sources, password: nil)

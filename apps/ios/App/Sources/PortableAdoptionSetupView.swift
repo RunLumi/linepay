@@ -23,7 +23,10 @@ struct PortableAdoptionSetupView: View {
                 })
         } else {
             Text(
-                "This transfer has no current work snapshot to adopt. Its frozen evidence remains available."
+                String(
+                    localized:
+                        "This transfer has no current work snapshot to adopt. Its frozen evidence remains available."
+                )
             )
         }
     }
@@ -38,7 +41,7 @@ enum PortableAdoptionDraft {
             document.periods.first(where: { $0.id == snapshot.periodRef })
             ?? document.periods.first(where: { $0.id == profile.currentPeriodRef })
         var draft = PayProfileDraft()
-        draft.name = profile.name ?? "New confirmed pay rules"
+        draft.name = profile.name ?? String(localized: "New confirmed pay rules")
         draft.timeZoneIdentifier = period?.calendarWindow.timeZone ?? profile.timeZone ?? "UTC"
         if let cadence = (period?.cadence ?? profile.cadence).flatMap(
             PayPeriodCadence.init(rawValue:))

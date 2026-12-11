@@ -533,40 +533,61 @@ struct PayProfileSetupView: View {
             if let source = portableSource {
                 Section("Create a new native interpretation") {
                     Text(
-                        "These are newly confirmed rules and copied work facts. Missing source facts remain missing in the original evidence. Original saved results will not be changed or recalculated."
+                        String(
+                            localized:
+                                "These are newly confirmed rules and copied work facts. Missing source facts remain missing in the original evidence. Original saved results will not be changed or recalculated."
+                        )
                     )
                     if !portableInheritedScope.isEmpty {
                         Label(
-                            "Unresolved weekly review stays attached to the new configuration. An equal gross total will still need review.",
+                            String(
+                                localized:
+                                    "Unresolved weekly review stays attached to the new configuration. An equal gross total will still need review."
+                            ),
                             systemImage: "exclamationmark.triangle")
-                        DisclosureGroup("Source review references") {
+                        DisclosureGroup(String(localized: "Source review references")) {
                             Text(portableInheritedScope).textSelection(.enabled)
                         }
                     }
                     ForEach(source.work, id: \.id) { work in
                         VStack(alignment: .leading) {
                             Text(
-                                "\(work.startEpochSeconds)–\(work.endEpochSeconds) · \(work.timeZone)"
+                                String(
+                                    localized:
+                                        "\(work.startEpochSeconds)–\(work.endEpochSeconds) · \(work.timeZone)"
+                                )
                             ).monospacedDigit()
                             Text("Work kind: " + work.kind)
                             ForEach(work.unpaidBreaks, id: \.id) { rest in
                                 Text(
-                                    "Unpaid break: \(rest.startEpochSeconds)–\(rest.endEpochSeconds)"
+                                    String(
+                                        localized:
+                                            "Unpaid break: \(rest.startEpochSeconds)–\(rest.endEpochSeconds)"
+                                    )
                                 ).monospacedDigit()
                             }
                             Text(
                                 work.note
-                                    ?? "Source note was not recorded; the new copy will have a blank note."
+                                    ?? String(
+                                        localized:
+                                            "Source note was not recorded; the new copy will have a blank note."
+                                    )
                             )
                         }
                     }
                     portableCheck(
                         "payRules",
-                        "I independently confirmed the base rate, currency, and the selected pay rules below"
+                        String(
+                            localized:
+                                "I independently confirmed the base rate, currency, and the selected pay rules below"
+                        )
                     )
                     portableCheck(
                         "scheduleAndPremiums",
-                        "I confirmed the schedule, daily overtime, premiums, callout minimum, and per diem choices, including choices left off"
+                        String(
+                            localized:
+                                "I confirmed the schedule, daily overtime, premiums, callout minimum, and per diem choices, including choices left off"
+                        )
                     )
                     Picker("New rounding scale", selection: portableScale) {
                         ForEach(0...8, id: \.self) { Text("\($0) decimal places").tag($0) }
@@ -583,23 +604,37 @@ struct PayProfileSetupView: View {
                     }
                     portableCheck(
                         "rounding",
-                        "I independently confirmed this displayed rounding scale, mode, and scope for the new records"
+                        String(
+                            localized:
+                                "I independently confirmed this displayed rounding scale, mode, and scope for the new records"
+                        )
                     )
                     portableCheck(
                         "periodContext",
-                        "I confirmed the displayed new pay-period dates, cadence, and payroll timezone"
+                        String(
+                            localized:
+                                "I confirmed the displayed new pay-period dates, cadence, and payroll timezone"
+                        )
                     )
                     portableCheck(
                         "workFacts",
-                        "I confirmed every displayed work interval, break, kind, and note for the new copies"
+                        String(
+                            localized:
+                                "I confirmed every displayed work interval, break, kind, and note for the new copies"
+                        )
                     )
                     Toggle(
-                        "Also use these new rules as the default for future pay periods",
+                        String(
+                            localized:
+                                "Also use these new rules as the default for future pay periods"),
                         isOn: $portableMakeDefaultForFuture
                     )
                     .accessibilityIdentifier("portable.future-default")
                     Text(
-                        "This separate choice is off by default. Keeping it off preserves the transfer's saved future default, which may still need review before a new period can start."
+                        String(
+                            localized:
+                                "This separate choice is off by default. Keeping it off preserves the transfer's saved future default, which may still need review before a new period can start."
+                        )
                     )
                     .font(.footnote)
 
@@ -763,7 +798,10 @@ struct PayProfileSetupView: View {
             if let onPortableReviewed {
                 guard portableConfirmations == PortableNativeAdoption.requiredFields else {
                     throw AppModelError.invalidField(
-                        "Independently review each material choice before adopting copied work")
+                        String(
+                            localized:
+                                "Independently review each material choice before adopting copied work"
+                        ))
                 }
                 var confirmed = draft
                 confirmed.roundingRule = portableRounding

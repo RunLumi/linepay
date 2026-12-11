@@ -319,7 +319,10 @@ enum BackupError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .portableUnsupported(let reason):
-            "This financial transfer cannot be completed: \(reason) No records were changed or exported."
+            String(
+                localized:
+                    "This financial transfer cannot be completed: \(reason) No records were changed or exported."
+            )
         case .passwordRequired:
             String(
                 localized:

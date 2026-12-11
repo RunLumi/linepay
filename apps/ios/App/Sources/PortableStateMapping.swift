@@ -9,23 +9,27 @@ enum PortableStateMapping {
         let blockers: [(Bool, String)] = [
             (
                 state.setupDraft != nil || state.workDraft != nil || state.paystubDraft != nil
-                    || state.benefitAuditDraft != nil, "Finish or discard saved drafts first."
+                    || state.benefitAuditDraft != nil,
+                String(localized: "Finish or discard saved drafts first.")
             ),
             (
                 !state.pendingEvidenceDeletions.isEmpty,
-                "Complete pending original-file deletion first."
+                String(localized: "Complete pending original-file deletion first.")
             ),
             (
                 !(state.benefitAudits ?? []).isEmpty,
-                "Employer-contribution receipts are outside this transfer version."
+                String(
+                    localized: "Employer-contribution receipts are outside this transfer version.")
             ),
             (
                 !(state.resolutionEvents ?? []).isEmpty,
-                "Follow-up and resolution records are outside this transfer version."
+                String(
+                    localized: "Follow-up and resolution records are outside this transfer version."
+                )
             ),
             (
                 !(state.crewRuleOrigins ?? []).isEmpty,
-                "Crew-rule adoption records are outside this transfer version."
+                String(localized: "Crew-rule adoption records are outside this transfer version.")
             ),
         ]
         if let reason = blockers.first(where: { $0.0 })?.1 {
@@ -297,7 +301,10 @@ enum PortableStateMapping {
                 state.history == expected.history, (state.agreementDocuments ?? []).isEmpty
             else {
                 throw BackupError.portableUnsupported(
-                    "Create an explicit new-profile adoption before combining changed rules with imported records."
+                    String(
+                        localized:
+                            "Create an explicit new-profile adoption before combining changed rules with imported records."
+                    )
                 )
             }
             retained = reconstructed
@@ -320,7 +327,10 @@ enum PortableStateMapping {
     private static func decimal(_ text: String) throws -> Decimal {
         guard let exact = PortableExactDecimal(text), let result = exact.nativeValue else {
             throw BackupError.portableUnsupported(
-                "A configured value exceeds this iPhone's exact decimal capacity. Confirm a new native configuration before using it for calculations."
+                String(
+                    localized:
+                        "A configured value exceeds this iPhone's exact decimal capacity. Confirm a new native configuration before using it for calculations."
+                )
             )
         }
         return result
@@ -328,7 +338,7 @@ enum PortableStateMapping {
     private static func text(_ value: [String: Any], _ key: String) throws -> String {
         guard let result = value[key] as? String else {
             throw BackupError.portableUnsupported(
-                "The source did not record a required rule field: " + key)
+                String(localized: "The source did not record a required rule field: \(key)"))
         }
         return result
     }
@@ -368,13 +378,17 @@ enum PortableStateMapping {
             let sources = fields["sources"] as? [[String: Any]]
         else {
             throw BackupError.portableUnsupported(
-                "The complete configured rule was not recorded or is outside this version.")
+                String(
+                    localized:
+                        "The complete configured rule was not recorded or is outside this version.")
+            )
         }
         let currency = try text(fields, "currency")
         let modeText = try text(rounding, "mode")
         guard let mode = MoneyRoundingMode(rawValue: modeText == "halfEven" ? "bankers" : modeText)
         else {
-            throw BackupError.portableUnsupported("This rounding policy is unsupported on iPhone.")
+            throw BackupError.portableUnsupported(
+                String(localized: "This rounding policy is unsupported on iPhone."))
         }
         return try AgreementSnapshot(
             id: text(fields, "ruleID"), version: text(fields, "version"),
@@ -413,7 +427,10 @@ enum PortableStateMapping {
                         rawValue: try text(weekly, "applicability"))
                 else {
                     throw BackupError.portableUnsupported(
-                        "This weekly applicability declaration needs a new native profile.")
+                        String(
+                            localized:
+                                "This weekly applicability declaration needs a new native profile.")
+                    )
                 }
                 return try WeeklyOvertimeRule(
                     workweekStart: weekday(text(weekly, "workweekStart")),
@@ -423,7 +440,10 @@ enum PortableStateMapping {
             sources: sources.map { source in
                 if let key = source["ruleKey"] as? String, PayRuleKey(rawValue: key) == nil {
                     throw BackupError.portableUnsupported(
-                        "An unknown source rule reference cannot be represented on this iPhone.")
+                        String(
+                            localized:
+                                "An unknown source rule reference cannot be represented on this iPhone."
+                        ))
                 }
                 return AgreementSource(
                     title: try text(source, "title"), url: try text(source, "url"),

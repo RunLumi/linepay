@@ -110,14 +110,20 @@ enum PortableWorkspaceAdvance {
                             oldRows[index]["ruleRef"] as? String == row["ruleRef"] as? String
                         else {
                             throw BackupError.portableUnsupported(
-                                "A changed imported period or rule context needs a new confirmed profile context. Use a full iPhone backup to preserve this correction."
+                                String(
+                                    localized:
+                                        "A changed imported period or rule context needs a new confirmed profile context. Use a full iPhone backup to preserve this correction."
+                                )
                             )
                         }
                         let oldRef = oldRows[index]["currentWorkSnapshotRef"] as? String
                         let newRef = row["currentWorkSnapshotRef"] as? String
                         if oldRef != newRef, !(oldRows[index]["calculation"] is NSNull) {
                             throw BackupError.portableUnsupported(
-                                "A saved standalone period calculation needs its original work context. Use a full iPhone backup before advancing this imported period."
+                                String(
+                                    localized:
+                                        "A saved standalone period calculation needs its original work context. Use a full iPhone backup before advancing this imported period."
+                                )
                             )
                         }
                         let existing = oldRows[index]["workSnapshotRefs"] as? [String] ?? []
@@ -153,7 +159,10 @@ enum PortableWorkspaceAdvance {
                     {
                         guard (oldRows[index] as NSDictionary) == (row as NSDictionary) else {
                             throw BackupError.portableUnsupported(
-                                "A frozen imported record cannot be replaced during export.")
+                                String(
+                                    localized:
+                                        "A frozen imported record cannot be replaced during export."
+                                ))
                         }
                     }
                     // Reuse original rule/change/crosswalk values and their source provenance.
