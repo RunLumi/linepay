@@ -38,22 +38,24 @@ struct SettingsView: View {
                             model.importedFinancialEvidence == nil ? "Pay" : "Future default")
                     ) {
                         settingsNavigationRow(
-                            "Pay profile: \(profile.name)", destination: .payProfile)
+                            String(localized: "Pay profile: \(profile.name)"),
+                            destination: .payProfile)
                         Button("Edit pay rules") { editor = true }
                             .linePayRowAction()
                             .accessibilityIdentifier("settings.edit-rules")
                         settingsNavigationRow(
-                            "Pay period: \(profile.preferredCadence.title)",
+                            String(localized: "Pay period: \(profile.preferredCadence.title)"),
                             destination: .payPeriod)
-                        settingsNavigationRow("Rule sources", destination: .ruleSources)
+                        settingsNavigationRow(
+                            String(localized: "Rule sources"), destination: .ruleSources)
                     }
                 }
-                Section(header: settingsSectionHeader("Local diagnostics")) {
+                Section(header: settingsSectionHeader(String(localized: "Local diagnostics"))) {
                     settingsNavigationRow(
                         "Device-local activity", identifier: "settings.local-activity",
                         destination: .localActivity)
                 }
-                Section(header: settingsSectionHeader("Employer benefits")) {
+                Section(header: settingsSectionHeader(String(localized: "Employer benefits"))) {
                     settingsNavigationRow(
                         "Employer contribution checks", identifier: "settings.benefits",
                         destination: .benefits)
@@ -62,24 +64,33 @@ struct SettingsView: View {
                     settingsNavigationRow(
                         "Agreement documents", identifier: "settings.agreements",
                         destination: .agreements)
-                    settingsNavigationRow(
-                        "Crew rule drafts", identifier: "settings.crew-rules",
-                        destination: .crewRules)
+                    if CrewRuleSharingAvailability.enabled {
+                        settingsNavigationRow(
+                            "Crew rule drafts", identifier: "settings.crew-rules",
+                            destination: .crewRules)
+                    }
                 }
-                Section(header: settingsSectionHeader("LinePaycheck Pro")) {
+                Section(header: settingsSectionHeader(String(localized: "LinePaycheck Pro"))) {
                     LabeledContent {
                         Text(
                             subscriptionStore.isPro
-                                ? (subscriptionStore.isTrial ? "Pro trial active" : "Pro active")
-                                : model.hasUsedFreeAudit ? "Free check used" : "First check free"
+                                ? (subscriptionStore.isTrial
+                                    ? String(localized: "Pro trial active")
+                                    : String(localized: "Pro active"))
+                                : model.hasUsedFreeAudit
+                                    ? String(localized: "Free check used")
+                                    : String(localized: "First check free")
                         ).foregroundStyle(LinePayColor.textPrimary)
                     } label: {
                         Text("Status").foregroundStyle(LinePayColor.textPrimary)
                     }
                     if let notice = subscriptionStore.notice { Text(notice).font(.footnote) }
                     if let date = subscriptionStore.renewalDate {
-                        LabeledContent(subscriptionStore.willAutoRenew == true ? "Renews" : "Ends")
-                        {
+                        LabeledContent(
+                            subscriptionStore.willAutoRenew == true
+                                ? String(localized: "Renews")
+                                : String(localized: "Ends")
+                        ) {
                             Text(date.formatted(date: .abbreviated, time: .shortened))
                         }
                     }
@@ -88,10 +99,10 @@ struct SettingsView: View {
                     } label: {
                         Text(
                             subscriptionStore.isPro
-                                ? "View Pro options"
+                                ? String(localized: "View Pro options")
                                 : subscriptionStore.annualTrialDuration.map {
-                                    "Try Pro free for \($0)"
-                                } ?? "View Pro options"
+                                    String(localized: "Try Pro free for \($0)")
+                                } ?? String(localized: "View Pro options")
                         )
                     }
                     .linePayRowAction()
@@ -102,32 +113,38 @@ struct SettingsView: View {
                         .accessibilityIdentifier("settings.restore-purchases")
                     Link("Manage subscription", destination: AppLinks.subscriptions)
                         .linePayRowAction()
+                        .accessibilityIdentifier("settings.manage-subscription")
                     if let error = subscriptionStore.errorMessage {
                         Text(error).foregroundStyle(LinePayColor.review).font(.footnote)
                     }
                 }
-                Section(header: settingsSectionHeader("Your data")) {
+                Section(header: settingsSectionHeader(String(localized: "Your data"))) {
                     settingsNavigationRow(
                         "Privacy and local data", identifier: "settings.privacy-data",
                         destination: .privacyData)
-                    BackupRestoreEntryPoint(title: "Backup and restore")
-                    settingsNavigationRow("Export data", destination: .exportData)
+                    BackupRestoreEntryPoint(title: String(localized: "Backup and restore"))
+                    settingsNavigationRow(
+                        String(localized: "Export data"), destination: .exportData)
                     if model.pendingDeletionCount > 0 {
                         Text(
                             model.pendingDeletionCount == 1
                                 ? "1 original is waiting to be deleted. Retry from Privacy and local data."
-                                : "\(model.pendingDeletionCount) originals are waiting to be deleted. Retry from Privacy and local data."
+                                : String(
+                                    localized:
+                                        "\(model.pendingDeletionCount) originals are waiting to be deleted. Retry from Privacy and local data."
+                                )
                         ).foregroundStyle(LinePayColor.review)
                     }
                 }
                 Section(header: settingsSectionHeader("About")) {
                     settingsNavigationRow(
-                        "About LinePaycheck", identifier: "settings.about", destination: .about)
+                        "About Paycheck Audit", identifier: "settings.about", destination: .about)
                     Link("Support", destination: AppLinks.support).accessibilityIdentifier(
                         "settings.support")
                     Link("Privacy policy", destination: AppLinks.privacy).accessibilityIdentifier(
                         "settings.privacy-policy")
                     Link("Terms of use", destination: AppLinks.terms)
+                        .accessibilityIdentifier("settings.terms")
                 }
             }
             .navigationTitle("Settings")
@@ -149,6 +166,7 @@ struct SettingsView: View {
     private func settingsSectionHeader(_ title: String) -> some View {
         Text(title)
             .font(.headline)
+            .fixedSize(horizontal: false, vertical: true)
             .textCase(nil)
             .foregroundStyle(LinePayColor.textPrimary)
             .accessibilityAddTraits(.isHeader)
@@ -193,22 +211,34 @@ struct SettingsView: View {
                                 LabeledContent(
                                     LinePayFormat.localDate(change.effectiveDate),
                                     value:
-                                        "Version \(change.agreement.version) · \(LinePayFormat.rate(change.agreement.hourlyRate))/hr"
+                                        String(
+                                            localized:
+                                                "Version \(change.agreement.version) · \(LinePayFormat.rate(change.agreement.hourlyRate))/hr"
+                                        )
                                 )
                             }
                             Text(
-                                "The ledger shows the exact snapshot applied to each work date."
+                                String(
+                                    localized:
+                                        "The ledger shows the exact snapshot applied to each work date."
+                                )
                             ).font(.footnote)
                         }
                     }
                     Section {
                         Text(
-                            "Payroll timezone: \(LinePayFormat.timeZoneName(profile.timeZoneIdentifier))"
+                            String(
+                                localized:
+                                    "Payroll timezone: \(LinePayFormat.timeZoneName(profile.timeZoneIdentifier))"
+                            )
                         )
                         Button("Edit and review rules") { editor = true }
                             .linePayRowAction()
                         Text(
-                            "Editing defaults to future periods. Existing work changes only after an explicit current-period review."
+                            String(
+                                localized:
+                                    "Editing defaults to future periods. Existing work changes only after an explicit current-period review."
+                            )
                         ).font(.footnote)
                     }
                 }
@@ -269,17 +299,26 @@ struct PayPeriodSettingsView: View {
                         LinePayFormat.payPeriod(
                             period.window, timeZoneIdentifier: model.currentTimeZoneIdentifier))
                     Text(
-                        "Payroll timezone: \(LinePayFormat.timeZoneName(model.currentTimeZoneIdentifier))"
+                        String(
+                            localized:
+                                "Payroll timezone: \(LinePayFormat.timeZoneName(model.currentTimeZoneIdentifier))"
+                        )
                     )
                     Button("Correct current dates") { correcting = true }.linePayRowAction()
                         .accessibilityIdentifier("period.correct-dates")
                 }
                 Section("Next work period") {
                     Text(
-                        "Starts after the current period closes. Future cadence: \(model.profile?.preferredCadence.title ?? "Not set")."
+                        String(
+                            localized:
+                                "Starts after the current period closes. Future cadence: \(model.profile?.preferredCadence.title ?? "Not set")."
+                        )
                     )
                     Text(
-                        "Change future cadence in the pay-rule editor. Closed periods are not rewritten."
+                        String(
+                            localized:
+                                "Change future cadence in the pay-rule editor. Closed periods are not rewritten."
+                        )
                     ).font(.footnote)
                 }
             } else {
@@ -309,7 +348,10 @@ struct CorrectPeriodDatesView: View {
                 DatePicker("Starts", selection: $start, displayedComponents: .date)
                 DatePicker("Ends, inclusive", selection: $end, displayedComponents: .date)
                 Text(
-                    "All logged work must remain inside these dates, and closed periods cannot overlap. Previous audit revisions retain their original dates; a current audit must be reviewed again."
+                    String(
+                        localized:
+                            "All logged work must remain inside these dates, and closed periods cannot overlap. Previous audit revisions retain their original dates; a current audit must be reviewed again."
+                    )
                 ).font(.footnote)
                 Button("Save corrected dates") {
                     do {
@@ -337,16 +379,28 @@ struct PrivacyDataView: View {
         List {
             Section("Local by default") {
                 Text(
-                    "No LinePaycheck account, employer connection, analytics SDK or central pay-data backend. OCR and calculations run on this device."
+                    String(
+                        localized:
+                            "No LinePaycheck account, employer connection, analytics SDK or central pay-data backend. OCR and calculations run on this device."
+                    )
                 )
                 Text(
-                    "App Store purchases and Files providers may use the network. You choose exports and iCloud Drive backups. iOS may also back up app data according to your device settings."
+                    String(
+                        localized:
+                            "App Store purchases and Files providers may use the network. You choose exports and iCloud Drive backups. iOS may also back up app data according to your device settings."
+                    )
                 )
                 Text(
-                    "Optional device-local activity stores closed milestone counts and usage days. Review, disable, clear or manually export it from Settings → Device-local activity; nothing is sent to a collector."
+                    String(
+                        localized:
+                            "Optional device-local activity stores closed milestone counts and usage days. Review, disable, clear or manually export it from Settings → Device-local activity; nothing is sent to a collector."
+                    )
                 )
                 Text(
-                    "Voice work drafts request microphone and speech permission for temporary on-device recognition. If local recognition is unavailable, enter work manually; no server fallback is used."
+                    String(
+                        localized:
+                            "Voice work drafts request microphone and speech permission for temporary on-device recognition. If local recognition is unavailable, enter work manually; no server fallback is used."
+                    )
                 )
                 NavigationLink("Read privacy policy") { LegalTextView(kind: .privacy) }
             }
@@ -371,7 +425,7 @@ struct PrivacyDataView: View {
                         errorMessage = nil
                     } catch { errorMessage = error.localizedDescription }
                 }
-                BackupRestoreEntryPoint(title: "Backup and restore")
+                BackupRestoreEntryPoint(title: String(localized: "Backup and restore"))
                 Button("Delete all local data", role: .destructive) { deleteAll = true }
                     .accessibilityIdentifier("settings.delete-all")
             }
@@ -382,7 +436,7 @@ struct PrivacyDataView: View {
         .linePayCanvas()
         .navigationTitle("Privacy and data").navigationBarTitleDisplayMode(.inline)
         .alert(
-            "Delete all local pay data?", isPresented: $deleteAll
+            String(localized: "Delete all local pay data?"), isPresented: $deleteAll
         ) {
             Button("Delete all local data", role: .destructive) {
                 do { try model.resetAllData() } catch { errorMessage = error.localizedDescription }
@@ -390,11 +444,14 @@ struct PrivacyDataView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text(
-                "Deletes local work, rules, drafts, audits, originals and local activity. Your activity-recording preference is kept. Export a backup first. External backups and subscriptions stay; used free-audit access is not reset."
+                String(
+                    localized:
+                        "Deletes local work, rules, drafts, audits, originals and local activity. Your activity-recording preference is kept. Export a backup first. External backups and subscriptions stay; used free-audit access is not reset."
+                )
             )
         }
         .confirmationDialog(
-            "Remove this original?",
+            String(localized: "Remove this original?"),
             isPresented: Binding(
                 get: { selectedEvidence != nil }, set: { if !$0 { selectedEvidence = nil } }),
             titleVisibility: .visible
@@ -409,7 +466,10 @@ struct PrivacyDataView: View {
             }
         } message: {
             Text(
-                "All audit revisions using this original lose access to its document and OCR excerpts. Confirmed figures remain. Exported copies are not deleted."
+                String(
+                    localized:
+                        "All audit revisions using this original lose access to its document and OCR excerpts. Confirmed figures remain. Exported copies are not deleted."
+                )
             )
         }
     }
@@ -423,12 +483,18 @@ struct ExportDataView: View {
         List {
             Section("Choose the appropriate export") {
                 Text(
-                    "Paycheck report (PDF): open the period in Pay or History, view its paycheck result, then Prepare a report to share. Original pages are excluded."
+                    String(
+                        localized:
+                            "Paycheck report (PDF): open the period in Pay or History, view its paycheck result, then Prepare a report to share. Original pages are excluded."
+                    )
                 )
                 Text(
-                    "Complete backup: includes saved work, rules, saved drafts, audit revisions and retained original files. It can be restored on another installation."
+                    String(
+                        localized:
+                            "Complete backup: includes saved work, rules, saved drafts, audit revisions and retained original files. It can be restored on another installation."
+                    )
                 )
-                BackupRestoreEntryPoint(title: "Create complete backup")
+                BackupRestoreEntryPoint(title: String(localized: "Create complete backup"))
             }
             Section("Structured data only") {
                 Button("Prepare JSON data export") {
@@ -438,7 +504,10 @@ struct ExportDataView: View {
                 }
                 if let url { ShareLink("Share JSON data", item: url) }
                 Text(
-                    "Contains sensitive structured records and source metadata, but not original document bytes. This is a data export, not a complete restorable backup."
+                    String(
+                        localized:
+                            "Contains sensitive structured records and source metadata, but not original document bytes. This is a data export, not a complete restorable backup."
+                    )
                 ).font(.footnote)
             }
             if let errorMessage {

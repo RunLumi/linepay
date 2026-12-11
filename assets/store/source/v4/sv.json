@@ -1,0 +1,47 @@
+{
+  "locale": "sv",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Stämmer din lön?",
+      "caption": "Jämför lönespecen med dina arbetade timmar.",
+      "qualifier": "Illustrativa data · Första kontrollen gratis · Pro för fortsatta kontroller"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Känn din lön före lönedagen",
+      "caption": "Logga pass. Se din förväntade bruttolön.",
+      "qualifier": "Illustrativa data"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Skanna. Granska. Jämför.",
+      "caption": "Siffror läses på din iPhone. Du bekräftar varje.",
+      "qualifier": "Illustrativa data"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Möjliga luckor i övertiden",
+      "caption": "Inställd dubbel ersättning, kontrollerad rad för rad.",
+      "qualifier": "Illustrativa data"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Varje siffra förklarad",
+      "caption": "Följ varje rad till ditt arbete och din lönespec.",
+      "qualifier": "Illustrativa data"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Byggd för komplex lön",
+      "caption": "Minimum vid inkallning, traktamente och datumregler.",
+      "qualifier": "Illustrativa data"
+    }
+  ]
+}

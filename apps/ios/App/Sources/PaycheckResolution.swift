@@ -6,12 +6,12 @@ enum ResolutionStatus: String, Codable, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .reviewing: "Reviewing evidence"
-        case .shared: "Shared for review"
-        case .awaitingResponse: "Awaiting a response"
-        case .corrected: "Correction confirmed by me"
-        case .explained: "Explanation accepted by me"
-        case .unresolved: "Still unresolved"
+        case .reviewing: String(localized: "Reviewing evidence")
+        case .shared: String(localized: "Shared for review")
+        case .awaitingResponse: String(localized: "Awaiting a response")
+        case .corrected: String(localized: "Correction confirmed by me")
+        case .explained: String(localized: "Explanation accepted by me")
+        case .unresolved: String(localized: "Still unresolved")
         }
     }
 }

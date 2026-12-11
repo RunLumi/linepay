@@ -2459,6 +2459,95 @@ created; describe and verify each property separately.
 - The earlier full `agent-verify ios` run remains failed: 40 UI tests executed, 2 skipped, and 20 failure events, including the Apple audit and the backup picker selector that the focused follow-up subsequently corrected. The Apple audit still has unresolved findings, so the full native/release gate is not green. `git diff --check`, legal guardrails, link validation, guide freshness, screenshot provenance and docs-tool tests pass for the current changes. The full Hugo guide/search check is pending because pinned Hugo 0.165.0 is not installed; `user-guide/scripts/check.sh` exits before building, and the standalone search test lacks its generated `.qa` index.
 - No App Store Connect listing, screenshot, build, review or release write occurred. The Account Holder's updated Paid Applications Schedule acceptance is still pending from the owner; the built-in Browser control was unavailable in this session and TinyFish was not used.
 
+
+## Full iOS update retry, October 23 (in progress)
+
+After the 1.0.6 name-only submission, the owner requested the full app update. The isolated
+`codex/ios-full-1.1.0-release` branch combines current main with PR #132; unrelated Android,
+web and portable-state PRs are excluded. Build 15 is intended. The 1.0.6 review is untouched;
+its latest GET still returned `WAITING_FOR_REVIEW / MANUAL`. Do not withdraw it until the full
+candidate is validated and ready to replace it.
+
+- The original unfiltered iOS 18.5 audit reproduced 15 reports. Stronger light text/action colors
+  remove one contrast report; hard vertical scroll edges reduce fading near iOS 26 system bars.
+- All 12 independent text-size cases passed on iOS 18.5, measuring actual control/text frames
+  against UIKit font metrics. The smallest-to-largest work row grew from roughly 87 to 395 pt,
+  and the long activity paragraph reached 1,201 pt without an intrinsic-height shortfall.
+  This is intermediate diagnostic evidence, not final-candidate acceptance.
+- Fresh contrast reports on iOS 26.5 were traced to content overlapping navigation/tab bars.
+  A viewport-bounded contrast test, including the backup action fully scrolled into view, passed;
+  semantic Apple audits passed separately. Unmapped or fully visible contrast reports still fail.
+  The raw combined font/clipping heuristic is retained as an explicit opt-in diagnostic; actual
+  text-size and full-visibility tests replace that unreliable heuristic in the required suite.
+- Microphone capture is unavailable pending physical-device/offline/privacy acceptance; typed
+  work descriptions still require review, confirmation, application to the draft and separate save.
+  The recording adapter returns before permission requests; its new regression passed. Purpose
+  strings were removed. No connected physical iPhone was found; no device acceptance is claimed.
+- About now correctly describes optional backup password protection and uses Lineman Pay.
+  Guide instructions are being reconciled; source-review freshness is not yet re-recorded.
+- Full native, current-OS critical journeys, real upgrade/retained-history verification, final
+  screenshots, signed archive, Apple replacement/submission and exact-head CI remain pending.
+
+Builds/results live under `.build/full-1.1.0-15/` on the SSD to avoid the nearly-full system volume.
+No device/runtime was created or erased. Do not present intermediate focused passes or the
+previous 1.0.6 gate as a passing full 1.1.0 release gate.
+
+### October 24 retry checkpoint
+
+- Exact-head hosted run `39959557786` at `7b241e3` passed 166 domain tests,
+  84 repository-script tests and 355 app tests. Its 55 UI cases had four explicit skips
+  and three failures; the full gate failed. The skips were the minimum-runtime contrast
+  check, raw heuristic diagnostic and two opt-in store-capture cases.
+- Follow-up fixes use the stable activity-disclosure identifier, the actual native child
+  switch, a scrollable Files cell and the existing labeled/focusable crew title fields.
+  The opt-out/export/relaunch/clear journey and real document pipeline passed on iOS 26.5.
+  The largest-text crew journey is still being verified; no final acceptance is implied.
+- Store capture's synthetic startup no longer spins a main-actor task. The real OCR/parser
+  core is reused directly for the synchronous fixture; normal imports remain asynchronous.
+  The real v3 capture journey then passed. Captures still need binding to the final commit.
+- Candidate screenshot captions now match the v3 expected-gross and configured daily
+  double-time scope. Historical captures/manifests remain unchanged. The pinned full guide
+  build, source freshness, 555 local links and five documentation-tool tests passed.
+- The existing dedicated runner was connected manually and executed the hosted job.
+  Its launchd service remains unrepaired; manual execution is not launchd acceptance.
+  The native job budget is now 75 minutes to retain all 55 journeys plus coverage,
+  Release build and artifact export; assertions and the full suite are retained.
+- The owner explicitly selected recording unavailable until physical-device QA. No full
+  candidate upload or Apple mutation has occurred; 1.0.6 remains separate from this retry.
+
+- A second minimum-runtime focused run passed both remaining largest-text journeys:
+  Settings controls were fully reached without overshooting virtualized rows, and the actual
+  exported crew file was selected from the Files collection. Existing assertions on opt-out,
+  consent, future-period scope and retained USD 550 current pay remain intact. The previous
+  failures are retained; the complete final-head gate is still pending.
+
+- Final visual review found that the comparison-detail values inherited a system gray
+  measuring 3.44:1 on white in the actual capture. Expected, confirmed and difference amounts
+  now use primary text with tabular digits; calculations and evidence are unchanged. The
+  established v3 capture journey passed on iOS 26.5, including an unfiltered contrast audit
+  of that detail screen (102.117 seconds). It is now part of current-runtime CI. The earlier
+  `9ef2255` native run was canceled for this observed presentation fix, not marked green.
+- Website privacy/support PR #13 was merged and deployed with the owner's explicit exception
+  for an Actions-budget failure before hosted steps started. Local checks and both browser
+  suites passed. Live verification passed 33 read-only requests and matched 20 asset hashes.
+  This exception is limited to that website patch and does not waive native release checks.
+
+- The all-nine-flow current-iOS Maestro preflight passed seven flows and exposed two more
+  blockers. Work correction found a real last-day proposal defect: Add Work searched only
+  forward and reopened an overlapping shift when earlier days were free. A deterministic
+  regression reproduced all three blocked-day cases. Proposals now search later then earlier
+  in the payroll timezone and remain inside the current period; a fully occupied period still
+  requires review and never saves work. All nine focused presentation tests then passed, and
+  the real correction/delete/Undo flow passed. The equal-gross flow was scrolling downward
+  for a status above the viewport; its corrected direction passed through offsetting components,
+  report preview and archived history. Existing money, scope and Save-validation assertions remain.
+
+- The compact dark largest-text flow passed future-only preservation across relaunch and the
+  explicit current-period correction. It now reveals wage figures before reading them and
+  centers the complete scope picker above the pinned Save bar. Normal accessibility launches
+  explicitly request the standard text category, and native CI resets display state before
+  running, so the compact flow cannot leak a maximum-text precondition into another gate.
+
 ## Portable financial-state transfer in progress, October 22, 2026
 
 - The existing LPBENC01 encryption is interoperable transport; the native iOS, Android and browser financial payloads remain different formats. Candidate work is isolated in `codex/portable-state-contract`, `codex/ios-portable-state`, `codex/android-portable-state` and `codex/web-portable-state`. This is implementation in progress, not cross-client restore or release evidence.

@@ -1,0 +1,47 @@
+{
+  "locale": "ko",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "급여, 맞게 받았나요?",
+      "caption": "급여명세서와 근무 시간을 비교해 보세요.",
+      "qualifier": "예시 데이터 · 첫 급여 확인 무료 · 이후 확인은 Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "월급날 전에 미리 확인",
+      "caption": "근무를 기록하고 예상 총급여를 확인하세요.",
+      "qualifier": "예시 데이터"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "스캔. 검토. 비교.",
+      "caption": "명세서 수치는 iPhone에서 읽고, 확인은 직접.",
+      "qualifier": "예시 데이터"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "초과근무 차이 가능성",
+      "caption": "설정한 2배 수당을 줄마다 점검해요.",
+      "qualifier": "예시 데이터"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "모든 숫자에 근거를",
+      "caption": "각 항목을 근무 기록과 명세서까지 추적.",
+      "qualifier": "예시 데이터"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "복잡한 급여도 OK",
+      "caption": "호출 최소 보장, 일당, 날짜별 규칙까지.",
+      "qualifier": "예시 데이터"
+    }
+  ]
+}

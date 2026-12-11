@@ -20,7 +20,7 @@ struct LinePayApp: App {
                     if phase == .active { Task { await subscriptionStore.load() } }
                 }
                 .alert(
-                    "Backup restore",
+                    String(localized: "Backup restore"),
                     isPresented: Binding(
                         get: { session.restoreNotice != nil },
                         set: { if !$0 { session.restoreNotice = nil } }

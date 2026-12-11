@@ -1,0 +1,47 @@
+{
+  "locale": "fi",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Onko palkkasi oikein?",
+      "caption": "Vertaa palkkalaskelmaa tekemiisi työtunteihin.",
+      "qualifier": "Havainnollistavaa dataa · Ensimmäinen tarkistus ilmaiseksi · Pro jatkuviin tarkistuksiin"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Tiedä palkka ennen palkkapäivää",
+      "caption": "Kirjaa vuorot. Näe odotettu bruttopalkka.",
+      "qualifier": "Havainnollistavaa dataa"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Skannaa. Tarkista. Vertaa.",
+      "caption": "Luvut luetaan iPhonella. Sinä vahvistat jokaisen.",
+      "qualifier": "Havainnollistavaa dataa"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Mahdolliset ylityöerot",
+      "caption": "Asetettu kaksinkertainen korvaus, rivi riviltä.",
+      "qualifier": "Havainnollistavaa dataa"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Jokainen luku selitetty",
+      "caption": "Jäljitä jokainen rivi työhösi ja palkkalaskelmaan.",
+      "qualifier": "Havainnollistavaa dataa"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Monimutkaiseen palkkaan",
+      "caption": "Kutsun vähimmäiskorvaus, päiväraha ja päivätyt säännöt.",
+      "qualifier": "Havainnollistavaa dataa"
+    }
+  ]
+}

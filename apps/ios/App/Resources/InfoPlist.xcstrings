@@ -1,0 +1,245 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Paycheck Audit"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "LinePay"
+          }
+        }
+      }
+    },
+    "LinePaycheck Backup" : {
+
+    },
+    "LinePaycheck Crew Rule Draft" : {
+
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Privacy - Camera Usage Description",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسح قسيمة راتب على هذا الجهاز لمقارنتها بالأجر الذي تتوقعه."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneja una nòmina en aquest dispositiu per comparar-la amb la paga que esperes."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naskenujte výplatní pásku na tomto zařízení a porovnejte ji s očekávanou mzdou."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan en lønseddel på denne enhed for at sammenligne den med den løn, du forventer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scannen Sie eine Lohnabrechnung auf diesem Gerät, um sie mit Ihrem erwarteten Lohn zu vergleichen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σαρώστε ένα εκκαθαριστικό σε αυτήν τη συσκευή για να το συγκρίνετε με την αμοιβή που περιμένετε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan a paystub on this device to compare it with the pay you expect."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanea una nómina en este dispositivo para compararla con el pago que esperas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skannaa palkkalaskelma tällä laitteella ja vertaa sitä odottamaasi palkkaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scannez une fiche de paie sur cet appareil pour la comparer à la paie attendue."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סרקו תלוש שכר במכשיר הזה כדי להשוות אותו לשכר שאתם מצפים לו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपेक्षित वेतन से तुलना करने के लिए इस डिवाइस पर पे-स्लिप स्कैन करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skenirajte platnu listu na ovom uređaju kako biste je usporedili s očekivanom plaćom."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szkennelj be egy bérjegyzéket ezen az eszközön, hogy összevesd a várt fizetéssel."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pindai slip gaji di perangkat ini untuk membandingkannya dengan gaji yang Anda harapkan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansiona una busta paga su questo dispositivo per confrontarla con la paga prevista."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスで給与明細をスキャンし、見込みの給与と比較します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에서 급여명세서를 스캔하여 예상 급여와 비교합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imbas slip gaji pada peranti ini untuk membandingkannya dengan gaji yang anda jangkakan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skann en lønnsslipp på denne enheten for å sammenligne den med lønnen du forventer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan een loonstrook op dit apparaat om die te vergelijken met het loon dat je verwacht."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeskanuj odcinek wypłaty na tym urządzeniu, aby porównać go z oczekiwanym wynagrodzeniem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneie um holerite neste dispositivo para compará-lo com o pagamento esperado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitalize um recibo de vencimento neste dispositivo para o comparar com o pagamento esperado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanează un fluturaș de salariu pe acest dispozitiv pentru a-l compara cu plata așteptată."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отсканируйте расчётный листок на этом устройстве, чтобы сравнить его с ожидаемой оплатой."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naskenujte výplatnú pásku na tomto zariadení a porovnajte ju s očakávanou mzdou."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skanna ett lönebesked på den här enheten för att jämföra det med den lön du förväntar dig."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สแกนสลิปเงินเดือนบนอุปกรณ์นี้เพื่อเปรียบเทียบกับค่าจ้างที่คุณคาดไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beklediğiniz ücretle karşılaştırmak için bu cihazda bir maaş bordrosu tarayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відскануйте розрахунковий листок на цьому пристрої, щоб порівняти його з очікуваною оплатою."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quét phiếu lương trên thiết bị này để so sánh với khoản lương bạn dự kiến."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此设备上扫描工资单，与你的预期工资进行比较。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此裝置上掃描薪資單，與你預期的薪資進行比較。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

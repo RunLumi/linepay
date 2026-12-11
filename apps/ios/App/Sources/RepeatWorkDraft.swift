@@ -7,7 +7,9 @@ enum RepeatWorkReviewError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .incompleteManualReview:
-            "Review every unresolved copied clock time before confirming manual times."
+            String(
+                localized:
+                    "Review every unresolved copied clock time before confirming manual times.")
         }
     }
 }

@@ -1,0 +1,47 @@
+{
+  "locale": "th",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "เงินเดือนถูกต้องไหม?",
+      "caption": "เทียบสลิปเงินเดือนกับชั่วโมงที่ทำงาน",
+      "qualifier": "ข้อมูลตัวอย่าง · ตรวจสลิปแรกฟรี · ตรวจครั้งต่อไปด้วย Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "รู้รายได้ก่อนเงินเดือนออก",
+      "caption": "บันทึกกะ ดูรายได้รวมที่คาดไว้",
+      "qualifier": "ข้อมูลตัวอย่าง"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "สแกน ตรวจ เทียบ",
+      "caption": "อ่านตัวเลขบน iPhone คุณยืนยันทุกรายการ",
+      "qualifier": "ข้อมูลตัวอย่าง"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "ดูส่วนต่าง OT ที่อาจมี",
+      "caption": "ตั้งค่าอัตรา 2 เท่า ตรวจทีละบรรทัด",
+      "qualifier": "ข้อมูลตัวอย่าง"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "ทุกตัวเลขมีที่มา",
+      "caption": "ไล่ทุกบรรทัดถึงงานของคุณและสลิป",
+      "qualifier": "ข้อมูลตัวอย่าง"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "รองรับค่าจ้างซับซ้อน",
+      "caption": "ค่าเรียกตัวขั้นต่ำ เบี้ยเลี้ยง และกฎตามวันที่",
+      "qualifier": "ข้อมูลตัวอย่าง"
+    }
+  ]
+}

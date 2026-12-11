@@ -1,0 +1,47 @@
+{
+  "locale": "ms",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Gaji anda betul?",
+      "caption": "Bandingkan slip gaji dengan jam anda bekerja.",
+      "qualifier": "Data ilustrasi · Semakan slip gaji pertama percuma · Pro untuk semakan seterusnya"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Tahu gaji sebelum hari gaji",
+      "caption": "Rekod syif. Lihat anggaran gaji kasar.",
+      "qualifier": "Data ilustrasi"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Imbas. Semak. Banding.",
+      "caption": "Angka dibaca pada iPhone. Anda sahkan setiap satu.",
+      "qualifier": "Data ilustrasi"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Kesan kemungkinan beza OT",
+      "caption": "Kadar dua kali ganda ditetapkan, disemak baris demi baris.",
+      "qualifier": "Data ilustrasi"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Setiap angka dijelaskan",
+      "caption": "Jejak setiap baris ke kerja dan slip gaji anda.",
+      "qualifier": "Data ilustrasi"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Dibina untuk gaji rumit",
+      "caption": "Minimum panggilan, elaun harian, peraturan bertarikh.",
+      "qualifier": "Data ilustrasi"
+    }
+  ]
+}

@@ -94,6 +94,10 @@ Source and SDK checks do not prove native migration, rendering, PDF or VoiceOver
 native screenshot was substituted for those missing receipts.
 
 
+## October 24, 2026 screenshot refresh
+
+Reviewed the actual 1.1.0 (15) first-shift, manual paystub review, scoped paycheck-result and default report-preparation screens using synthetic native-journey captures. The result image now shows “Possible difference: paystub is lower” and its gross-only limitations. Screenshot provenance records the actual source, device and runtime; these images do not establish App Store publication or physical-device acceptance. Crew-rule sharing remains explicitly unavailable in the 1.1.0 guide.
+
 Targeted portable financial-state candidate review (October 22, 2026; release pending): reviewed
 all 19 changed mapped sources individually, retaining their exact reviewed blobs/reasons in
 `source-review.json`. Added canonical transfer inventory/writer, imported evidence/adoption and

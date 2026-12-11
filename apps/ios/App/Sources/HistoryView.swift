@@ -20,7 +20,10 @@ struct HistoryView: View {
                     Section {
                         Text("No finished work periods yet").font(.title2.bold())
                         Text(
-                            "When you finish a work period from Pay, it moves here. You can still check its paycheck when it arrives."
+                            String(
+                                localized:
+                                    "When you finish a work period from Pay, it moves here. You can still check its paycheck when it arrives."
+                            )
                         )
                         .foregroundStyle(LinePayColor.textSecondary)
                         Button("Go to current pay period") { onOpenCurrent() }.linePayRowAction()
@@ -48,11 +51,14 @@ struct HistoryView: View {
                                         Text(periodLabel).font(.headline)
                                         if let calculation = period.comparisonCalculation {
                                             Text(
-                                                "Saved expected \(LinePayFormat.money(calculation.expectedWages))"
+                                                String(
+                                                    localized:
+                                                        "Saved expected \(LinePayFormat.money(calculation.expectedWages))"
+                                                )
                                             ).monospacedDigit()
                                         } else {
                                             Label(
-                                                "Calculation needs review",
+                                                String(localized: "Calculation needs review"),
                                                 systemImage: "exclamationmark.triangle"
                                             ).foregroundStyle(LinePayColor.review)
                                         }
@@ -63,7 +69,10 @@ struct HistoryView: View {
                                                 difference.amount != 0
                                             {
                                                 Text(
-                                                    "\(difference.amount > 0 ? "Paystub lower by" : "Paystub higher by") \(LinePayFormat.money(Money(amount: difference.amount.magnitude, currencyCode: difference.currencyCode)))"
+                                                    String(
+                                                        localized:
+                                                            "\(difference.amount > 0 ? "Paystub lower by" : "Paystub higher by") \(LinePayFormat.money(Money(amount: difference.amount.magnitude, currencyCode: difference.currencyCode)))"
+                                                    )
                                                 ).monospacedDigit()
                                             }
                                             AuditStatusView(status: model.auditStatus(for: period))
@@ -72,7 +81,8 @@ struct HistoryView: View {
                                                 paystub: paid, agreement: period.agreement) != nil
                                             {
                                                 Label(
-                                                    "Earlier recorded comparison",
+                                                    String(
+                                                        localized: "Earlier recorded comparison"),
                                                     systemImage: "clock"
                                                 )
                                                 .font(.footnote)
@@ -134,15 +144,23 @@ struct HistoricalPeriodView: View {
                         LinePayFormat.payPeriod(
                             context.window, timeZoneIdentifier: context.timeZoneIdentifier)
                     ).font(.headline)
-                    PayAmount(label: "Expected wages", money: context.calculation?.expectedWages)
+                    PayAmount(
+                        label: String(localized: "Expected wages"),
+                        money: context.calculation?.expectedWages)
                     if context.calculation?.provenance?.engine != PayCalculator.currentEngine {
                         Text(
-                            "This is a saved calculation. A new paycheck review uses current precision; earlier records are kept."
+                            String(
+                                localized:
+                                    "This is a saved calculation. A new paycheck review uses current precision; earlier records are kept."
+                            )
                         )
                         .font(.footnote)
                     }
                     Text(
-                        "\(LinePayFormat.timeZoneName(context.timeZoneIdentifier)) · rules version \(context.agreement.version)"
+                        String(
+                            localized:
+                                "\(LinePayFormat.timeZoneName(context.timeZoneIdentifier)) · rules version \(context.agreement.version)"
+                        )
                     ).font(.footnote)
                     if context.paystub == nil {
                         Label("Awaiting paycheck", systemImage: "clock")
@@ -160,17 +178,26 @@ struct HistoricalPeriodView: View {
                                 periodID: periodID)
                         }
                     }
-                    Button(context.paystub == nil ? "Add this paycheck" : "Correct paycheck facts")
-                    { beginAudit() }
+                    Button(
+                        context.paystub == nil
+                            ? String(localized: "Add this paycheck")
+                            : String(localized: "Correct paycheck facts")
+                    ) { beginAudit() }
                     .buttonStyle(LinePayPrimaryButtonStyle()).accessibilityIdentifier(
                         "history.audit")
                     if context.paystub == nil {
                         Text(
-                            "This period's work and rules are frozen. Add its paycheck whenever it arrives."
+                            String(
+                                localized:
+                                    "This period's work and rules are frozen. Add its paycheck whenever it arrives."
+                            )
                         ).font(.footnote)
                     } else {
                         Text(
-                            "A correction is saved as a new check. The work, rules and earlier checks stay available."
+                            String(
+                                localized:
+                                    "A correction is saved as a new check. The work, rules and earlier checks stay available."
+                            )
                         ).font(.footnote)
                     }
                 }
@@ -183,7 +210,10 @@ struct HistoricalPeriodView: View {
                     if context.revisions.isEmpty { Text("No saved paycheck checks yet.") }
                     ForEach(context.revisions.reversed()) { revision in
                         NavigationLink(
-                            "Checked \(Date(timeIntervalSince1970: TimeInterval(revision.paystub.confirmedEpochSeconds)).formatted(date: .abbreviated, time: .shortened))"
+                            String(
+                                localized:
+                                    "Checked \(Date(timeIntervalSince1970: TimeInterval(revision.paystub.confirmedEpochSeconds)).formatted(date: .abbreviated, time: .shortened))"
+                            )
                         ) {
                             AuditDetailView(
                                 model: model,
@@ -230,7 +260,8 @@ struct HistoricalPeriodView: View {
             ProPaywallView(store: subscriptionStore) { showingPaywall = false }
         }
         .confirmationDialog(
-            "Delete this period and all its audit revisions?", isPresented: $showingDelete,
+            String(localized: "Delete this period and all its audit revisions?"),
+            isPresented: $showingDelete,
             titleVisibility: .visible
         ) {
             Button("Delete period", role: .destructive) {
@@ -241,7 +272,10 @@ struct HistoricalPeriodView: View {
             }
         } message: {
             Text(
-                "This removes this period's work and confirmed facts. Unshared originals are deleted, or queued for cleanup if the device cannot remove them. Export a backup first to preserve them."
+                String(
+                    localized:
+                        "This removes this period's work and confirmed facts. Unshared originals are deleted, or queued for cleanup if the device cannot remove them. Export a backup first to preserve them."
+                )
             )
         }
     }

@@ -11,7 +11,7 @@ enum LinePayFormat {
         formatter.minimumFractionDigits = digits
         formatter.maximumFractionDigits = digits
         return formatter.string(from: NSDecimalNumber(decimal: money.amount))
-            ?? "\(money.currencyCode) \(decimal(money.amount))"
+            ?? String(localized: "\(money.currencyCode) \(decimal(money.amount))")
     }
 
     /// Rates may carry precision below a currency's payable minor unit. Keep that precision
@@ -123,7 +123,7 @@ enum LinePayFormat {
             } ?? identifier
         guard let name = zone.localizedName(for: .generic, locale: .current), name != identifier
         else { return city }
-        return name.contains(city) ? name : "\(name) (\(city))"
+        return name.contains(city) ? name : String(localized: "\(name) (\(city))")
     }
 
     static func workDateRange(_ interval: WorkInterval) -> String {
@@ -134,7 +134,8 @@ enum LinePayFormat {
 
         let start = Date(timeIntervalSince1970: TimeInterval(interval.startEpochSeconds))
         let end = Date(timeIntervalSince1970: TimeInterval(interval.endEpochSeconds))
-        return "\(formatter.string(from: start)) – \(formatter.string(from: end))"
+        return String(
+            localized: "\(formatter.string(from: start)) – \(formatter.string(from: end))")
     }
 
     /// A compact shift label for lists: "Sat, Oct 3 · 7:00 AM – 3:00 PM". Overnight work keeps
@@ -155,10 +156,16 @@ enum LinePayFormat {
         let end = Date(timeIntervalSince1970: TimeInterval(interval.endEpochSeconds))
         if calendar.isDate(start, inSameDayAs: end) {
             return
-                "\(day.string(from: start)) · \(time.string(from: start)) – \(time.string(from: end))"
+                String(
+                    localized:
+                        "\(day.string(from: start)) · \(time.string(from: start)) – \(time.string(from: end))"
+                )
         }
         return
-            "\(day.string(from: start)) \(time.string(from: start)) – \(day.string(from: end)) \(time.string(from: end))"
+            String(
+                localized:
+                    "\(day.string(from: start)) \(time.string(from: start)) – \(day.string(from: end)) \(time.string(from: end))"
+            )
     }
 
     static func payPeriod(
@@ -175,7 +182,7 @@ enum LinePayFormat {
     static func breakDuration(_ interval: WorkInterval) -> String? {
         let total = interval.unpaidBreaks.reduce(Decimal.zero) { $0 + $1.durationHours }
         guard total > 0 else { return nil }
-        return "\(hours(total)) h unpaid break"
+        return String(localized: "\(hours(total)) h unpaid break")
     }
 
     static func signedMoney(_ money: Money) -> String {

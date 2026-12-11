@@ -1,0 +1,87 @@
+{
+ "generatedAt": "2026-12-11",
+ "tool": "OpenAI Codex CLI 0.172.0 built-in image generation (codex exec); model/seed not reported",
+ "prompts": {
+  "icon": "Use your built-in image generation tool (not an API script) to create THREE separate square 1024x1024 iOS app icon candidates for \"Paycheck Audit\", an iPhone app that lets hourly workers compare the pay they expected for the hours they worked with their actual paystub and spot possible differences. Save them as originals/icon-a.png, originals/icon-b.png, originals/icon-c.png in the current directory.\n\nRequirements for every icon:\n- Full-bleed square artwork, NO rounded corners, NO transparency, NO text, letters, numbers other than a single dollar sign glyph if used, NO device frames, NO drop-shadowed squircle mockup.\n- Bold, simple silhouette that is instantly readable at 60x60 pixels in App Store search results. One central symbol, generous padding, max 3 colors plus white.\n- Premium modern iOS-icon look with subtle depth (soft gradient, gentle highlight), not flat clip-art, not photorealistic.\n- Palette anchored on deep teal/oxide green (#0E746C to #0A4F49) with warm porcelain white (#F4F1E8) and a small accent of warm copper (#E48A59) or bright mint (#55C9BE).\nConcepts:\nA) A paystub/receipt shape with a large magnifying glass whose lens reveals a bold dollar sign \u2014 \"audit your paycheck\".\nB) A paycheck stub with a bold check mark integrated into a dollar sign, on a rich teal gradient.\nC) Two stacked horizontal bars of slightly different lengths (expected vs paid) with a small copper gap highlight, inside a clean paystub card on teal \u2014 \"spot the difference\".\nAfter generating, list the saved file paths and their pixel dimensions.\n",
+  "header": "Use your built-in image generation tool (not an API script) to create TWO wide cinematic images in 21:9 landscape (as wide as the tool allows, e.g. 1792x768 or similar ultra-wide; if 21:9 is not available generate the widest landscape size) for the App Store Product Page Header of \"Paycheck Audit\", an iPhone app that helps hourly and shift workers compare the pay they expected for the hours they worked with their real paystub. Save them as originals/header-a.png and originals/header-b.png in the current directory.\nRequirements: absolutely NO text, letters, numbers, logos, watermarks or app/phone user interface. Premium editorial look, high contrast, one clear idea, important subject in the centre 60% (edges may be cropped). Palette: deep teal/oxide green (#0E746C to #063330), warm porcelain (#F4F1E8), copper accents (#E48A59).\nA) Golden-hour scene: an electrical lineworker in hard hat and high-vis gear silhouetted on a utility pole against a teal-to-copper dusk sky, power lines sweeping across the frame; calm, proud, cinematic.\nB) Clean still life from above on a deep teal surface: a paper paystub (with blank, unreadable lines only), a pencil, a work glove and a hard hat, with one blank line on the paystub softly highlighted by a copper glow \u2014 \"check the details\". Soft studio lighting.\nAfter generating, list the saved files with pixel dimensions.\n",
+  "search": "Use your built-in image generation tool (not an API script) to create TWO landscape 3:2 images (1536x1024) for the App Store Search Results creative of \"Paycheck Audit\", an iPhone app that lets hourly workers compare the pay they expected for the hours they worked with their real paystub and spot possible differences. Save them as originals/search-a.png and originals/search-b.png in the current directory.\nThey are shown small in search results, so: one bold, instantly readable subject, large in frame, strong contrast, simple background. Absolutely NO text, letters, numbers, logos, watermarks or phone/app user interface.\nPalette: rich teal/oxide green gradient background (#0E746C to #063330), porcelain white (#F4F1E8), copper (#E48A59) and mint (#55C9BE) accents. Polished 3D-illustration style with soft depth.\nA) A large stylised paystub card with blank lines and a big magnifying glass over one line that glows copper \u2014 \"audit your paycheck\".\nB) A stylised paystub and a stylised weekly timesheet/calendar card side by side, connected by a glowing mint line linking matching rows, one row marked with a small copper highlight \u2014 \"compare hours and pay\".\nAfter generating, list the saved files with pixel dimensions.\n"
+ },
+ "selected": {
+  "appIcon": "originals/icon-a.png",
+  "productPageHeader": "originals/header-a.png",
+  "searchResults": "originals/search-b.png"
+ },
+ "exportNotes": "Exports made with Pillow LANCZOS: icon resized to 1024x1024 RGB (no alpha); header cropped to 21:9 from top offset 30 then upscaled to 3840x1646; search resized to 1920x1280. No text, UI, logos or outcome claims in any image.",
+ "files": {
+  "exports/app-icon-1024.png": {
+   "sha256": "376abb635e314e7fdb6f1d6447cac67c3cb9ff554cda9ddb49828b6336c80fbd",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  "exports/product-page-header-21x9.png": {
+   "sha256": "b76a45025f8b0c78f87de143085831bcbb3859c276acdac16a27c3fc0a3873ef",
+   "size": [
+    3840,
+    1646
+   ]
+  },
+  "exports/search-results-3x2.png": {
+   "sha256": "1b15a8d178795cf659c9dc57e4e4b25fac9f33e0a19afdf92731872c3c59e284",
+   "size": [
+    1920,
+    1280
+   ]
+  },
+  "originals/header-a.png": {
+   "sha256": "d047062108787adc72bee0131919fbe803e499d3f01ccd7a9ab4a18261d31a43",
+   "size": [
+    1817,
+    866
+   ]
+  },
+  "originals/header-b.png": {
+   "sha256": "723f4f9fb3878ed51e04a96e3a729e6a9441492e999c0e6a3c8397d97513ce66",
+   "size": [
+    1817,
+    866
+   ]
+  },
+  "originals/icon-a.png": {
+   "sha256": "3048fe67137c8a19f6f2614c551cc0dd3eabd8390693efd319f21180eb6a0278",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  "originals/icon-b.png": {
+   "sha256": "c776309b0a3c56c5130c2c2b903f44154a1c6b84f97a047b3bb596821e5df463",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  "originals/icon-c.png": {
+   "sha256": "eed881e236343ed8ae478efc3958b03b6ccab3774e9286d2d1e8e0ac7e4fcb6b",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  "originals/search-a.png": {
+   "sha256": "97aea16bfd9d206b27e5d12804525a4707185b00872eb152b7cf0bf0c3d794eb",
+   "size": [
+    1536,
+    1024
+   ]
+  },
+  "originals/search-b.png": {
+   "sha256": "fa021a3083f0b311e059e85befaf58c8535b207628ed3da3af4c6859d6fa23e4",
+   "size": [
+    1536,
+    1024
+   ]
+  }
+ }
+}

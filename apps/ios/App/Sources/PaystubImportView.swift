@@ -34,12 +34,18 @@ struct PaystubImportView: View {
                                 context.window, timeZoneIdentifier: context.timeZoneIdentifier)
                         ).font(.headline)
                         Text(
-                            "Add the paycheck for this work period. Paystubs are read on this iPhone, and you confirm every value before anything is compared."
+                            String(
+                                localized:
+                                    "Add the paycheck for this work period. Paystubs are read on this iPhone, and you confirm every value before anything is compared."
+                            )
                         )
                         .foregroundStyle(LinePayColor.textSecondary)
                         if context.requiresAssessmentReview {
                             Text(
-                                "Paycheck comparison safeguards changed. This review creates a new check while retaining the earlier comparison and amounts."
+                                String(
+                                    localized:
+                                        "Paycheck comparison safeguards changed. This review creates a new check while retaining the earlier comparison and amounts."
+                                )
                             )
                             .font(.footnote).accessibilityIdentifier("paystub.assessment-review")
                         }
@@ -48,7 +54,10 @@ struct PaystubImportView: View {
                                 != PayCalculator.currentEngine
                         {
                             Text(
-                                "This review uses updated calculation precision. Earlier saved estimates and audit revisions stay unchanged."
+                                String(
+                                    localized:
+                                        "This review uses updated calculation precision. Earlier saved estimates and audit revisions stay unchanged."
+                                )
                             )
                             .font(.footnote).accessibilityIdentifier("paystub.precision-review")
                         }
@@ -57,7 +66,10 @@ struct PaystubImportView: View {
                 if anotherDraft {
                     Section {
                         Text(
-                            "An unfinished paycheck review belongs to a different period. Resume it from History, or explicitly discard that draft before starting another."
+                            String(
+                                localized:
+                                    "An unfinished paycheck review belongs to a different period. Resume it from History, or explicitly discard that draft before starting another."
+                            )
                         )
                         Button("Discard the other unfinished review", role: .destructive) {
                             discardOther = true
@@ -94,7 +106,10 @@ struct PaystubImportView: View {
                 if cameraDenied {
                     Section {
                         Text(
-                            "Camera access is disabled. Choose a photo/file, enter manually, or enable the camera in Settings."
+                            String(
+                                localized:
+                                    "Camera access is disabled. Choose a photo/file, enter manually, or enable the camera in Settings."
+                            )
                         )
                         if let url = URL(string: UIApplication.openSettingsURLString) {
                             Link("Open iOS Settings", destination: url)
@@ -109,7 +124,10 @@ struct PaystubImportView: View {
                 }
                 Section {
                     Text(
-                        "No account, and your paystub is not uploaded. A file stored in iCloud may need a connection to download first."
+                        String(
+                            localized:
+                                "No account, and your paystub is not uploaded. A file stored in iCloud may need a connection to download first."
+                        )
                     ).font(.footnote).foregroundStyle(LinePayColor.textSecondary)
                 }
             }
@@ -144,7 +162,8 @@ struct PaystubImportView: View {
                 onScan: { data in
                     showingScanner = false
                     begin(
-                        data, filename: "Scanned Paystub.pdf", mediaType: "application/pdf",
+                        data, filename: String(localized: "Scanned Paystub.pdf"),
+                        mediaType: "application/pdf",
                         sourceKind: .scan)
                 }, onCancel: { showingScanner = false },
                 onError: {
@@ -195,7 +214,7 @@ struct PaystubImportView: View {
             }
         }
         .confirmationDialog(
-            "Discard the other unfinished review?", isPresented: $discardOther,
+            String(localized: "Discard the other unfinished review?"), isPresented: $discardOther,
             titleVisibility: .visible
         ) {
             Button("Discard review draft", role: .destructive) {
@@ -206,7 +225,10 @@ struct PaystubImportView: View {
             }
         } message: {
             Text(
-                "Confirmed audits remain. A new original used only by that unfinished review will be removed, or queued for deletion."
+                String(
+                    localized:
+                        "Confirmed audits remain. A new original used only by that unfinished review will be removed, or queued for deletion."
+                )
             )
         }
     }
@@ -295,7 +317,10 @@ struct PaystubImportView: View {
                 }
             } catch is CancellationError { return } catch {
                 draft.processingNotice =
-                    "Automatic reading was incomplete. The original is saved. Review and enter the values manually."
+                    String(
+                        localized:
+                            "Automatic reading was incomplete. The original is saved. Review and enter the values manually."
+                    )
             }
             guard operation.owns(token), !Task.isCancelled else { return }
             try model.savePaystubDraft(draft)
@@ -363,12 +388,22 @@ struct PaystubReviewView: View {
         Form {
             Section {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(draft.sourceEvidence == nil ? "Enter your paystub" : "Check what was read")
-                        .font(.title2.bold())
                     Text(
                         draft.sourceEvidence == nil
-                            ? "Three facts are enough to compare: the dates it covers and its gross pay."
-                            : "Compare each value with the original. Nothing counts until you confirm it."
+                            ? String(localized: "Enter your paystub")
+                            : String(localized: "Check what was read")
+                    )
+                    .font(.title2.bold())
+                    Text(
+                        draft.sourceEvidence == nil
+                            ? String(
+                                localized:
+                                    "Three facts are enough to compare: the dates it covers and its gross pay."
+                            )
+                            : String(
+                                localized:
+                                    "Compare each value with the original. Nothing counts until you confirm it."
+                            )
                     )
                     .font(.subheadline).foregroundStyle(LinePayColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -381,14 +416,17 @@ struct PaystubReviewView: View {
             minimumFacts
             Section {
                 ConfirmationCheckRow(
-                    "My work log covers this whole pay period",
+                    String(localized: "My work log covers this whole pay period"),
                     isOn: Binding(
                         get: { draft.workComplete == true }, set: { draft.workComplete = $0 })
                 )
                 .accessibilityIdentifier("paystub.complete-work")
             } footer: {
                 Text(
-                    "Include every shift and unpaid break. A partial work log cannot show whether the paycheck for the full work period is short."
+                    String(
+                        localized:
+                            "Include every shift and unpaid break. A partial work log cannot show whether the paycheck for the full work period is short."
+                    )
                 )
             }
             Section {
@@ -420,11 +458,14 @@ struct PaystubReviewView: View {
                     .accessibilityIdentifier("paystub.gross-basis")
             } footer: {
                 Text(
-                    "Compare gross wages, not take-home pay. If your paystub shows no per diem, choose wages only. LinePaycheck does not infer tax treatment."
+                    String(
+                        localized:
+                            "Compare gross wages, not take-home pay. If your paystub shows no per diem, choose wages only. LinePaycheck does not infer tax treatment."
+                    )
                 )
             }
             Section {
-                DisclosureGroup("Hours and earnings lines") {
+                DisclosureGroup(String(localized: "Hours and earnings lines")) {
                     ForEach(PaystubField.allCases.filter { !$0.isDate && $0 != .grossPay }) {
                         field in fieldRow(field)
                     }
@@ -433,11 +474,14 @@ struct PaystubReviewView: View {
                 Text("Optional confirmed lines")
             } footer: {
                 Text(
-                    "Unconfirmed optional lines are left out, and the check is marked as limited."
+                    String(
+                        localized:
+                            "Unconfirmed optional lines are left out, and the check is marked as limited."
+                    )
                 )
             }
             Section {
-                DisclosureGroup("How earnings lines are reported") {
+                DisclosureGroup(String(localized: "How earnings lines are reported")) {
                     Picker("Earnings layout", selection: $draft.lineLayout) {
                         ForEach(PaystubLineLayout.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
@@ -452,11 +496,14 @@ struct PaystubReviewView: View {
                         }
                     }.pickerStyle(.navigationLink)
                     Text(
-                        "Full-rate example: 8 h × $50 = $400 regular; 2 h × $75 = $150 OT. Premium-only example: all 10 h × $50 = $500 base; 2 h × $25 = $50 extra OT. Choose only the layout your paystub uses."
+                        String(
+                            localized:
+                                "Full-rate example: 8 h × $50 = $400 regular; 2 h × $75 = $150 OT. Premium-only example: all 10 h × $50 = $500 base; 2 h × $25 = $50 extra OT. Choose only the layout your paystub uses."
+                        )
                     ).font(.footnote)
                 }
                 Toggle(
-                    "Other pay lines or rules remain unmapped",
+                    String(localized: "Other pay lines or rules remain unmapped"),
                     isOn: $draft.hasAdditionalUnmappedPay)
             }
             Section("Note") {
@@ -517,42 +564,61 @@ struct PaystubReviewView: View {
             guard !isClosing else { return }
             do { try model.savePaystubDraft(value) } catch {
                 errorMessage =
-                    "This review could not be saved. Keep the screen open and retry after freeing storage."
+                    String(
+                        localized:
+                            "This review could not be saved. Keep the screen open and retry after freeing storage."
+                    )
             }
         }
     }
 
     private var actionHint: String {
         if !minimumConfirmed {
-            return "Confirm the paystub dates and gross pay to continue."
+            return String(localized: "Confirm the paystub dates and gross pay to continue.")
         }
         if !readyToCompare {
             // Name exactly what is left; the questions sit above this bar, in the form.
-            let remaining = [
-                draft.workComplete == true ? nil : "confirm your work log covers the period",
-                draft.grossBasis == .unconfirmed ? "choose what the gross pay includes" : nil,
-            ].compactMap { $0 }.joined(separator: " and ")
-            return
-                "To compare, \(remaining). Saving without comparing does not use your free check."
+            // Whole sentences per case so every language can order them naturally.
+            let workDone = draft.workComplete == true
+            let basisDone = draft.grossBasis != .unconfirmed
+            switch (workDone, basisDone) {
+            case (false, false):
+                return String(
+                    localized:
+                        "To compare, confirm your work log covers the period and choose what the gross pay includes. Saving without comparing does not use your free check."
+                )
+            case (false, true):
+                return String(
+                    localized:
+                        "To compare, confirm your work log covers the period. Saving without comparing does not use your free check."
+                )
+            default:
+                return String(
+                    localized:
+                        "To compare, choose what the gross pay includes. Saving without comparing does not use your free check."
+                )
+            }
         }
         return model.hasUsedFreeAudit
-            ? "Compares these confirmed facts with the expected pay for this period."
-            : "Your first comparable paycheck check is free."
+            ? String(
+                localized: "Compares these confirmed facts with the expected pay for this period.")
+            : String(localized: "Your first comparable paycheck check is free.")
     }
 
     @ViewBuilder private var minimumFacts: some View {
         Section {
             DatePicker(
-                "Pay period starts", selection: dateBinding(.periodStart),
+                String(localized: "Pay period starts"), selection: dateBinding(.periodStart),
                 displayedComponents: .date
             )
             .accessibilityIdentifier("paystub.inline.periodStart")
             DatePicker(
-                "Pay period ends", selection: dateBinding(.periodEnd), displayedComponents: .date
+                String(localized: "Pay period ends"), selection: dateBinding(.periodEnd),
+                displayedComponents: .date
             )
             .accessibilityIdentifier("paystub.inline.periodEnd")
             if draft.suggestions[.periodStart] != nil || draft.suggestions[.periodEnd] != nil {
-                DisclosureGroup("How the dates were read") {
+                DisclosureGroup(String(localized: "How the dates were read")) {
                     ForEach([PaystubField.periodStart, .periodEnd], id: \.self) { field in
                         if let suggestion = draft.suggestions[field] {
                             Text(field.title).font(.headline)
@@ -563,7 +629,7 @@ struct PaystubReviewView: View {
                 .accessibilityIdentifier("paystub.date-provenance")
             }
             ConfirmationCheckRow(
-                "These dates match the paystub",
+                String(localized: "These dates match the paystub"),
                 isOn: Binding(
                     get: { draft.reviewedFields.isSuperset(of: [.periodStart, .periodEnd]) },
                     set: { confirmed in
@@ -603,7 +669,10 @@ struct PaystubReviewView: View {
             Text("From your paystub")
         } footer: {
             Text(
-                "Use this period's gross pay, before taxes and deductions. Not year-to-date, and not take-home pay."
+                String(
+                    localized:
+                        "Use this period's gross pay, before taxes and deductions. Not year-to-date, and not take-home pay."
+                )
             )
         }
     }
@@ -613,7 +682,8 @@ struct PaystubReviewView: View {
         if draft.reviewedFields.contains(.grossPay) {
             Label(
                 draft.suggestions[.grossPay]?.value == value
-                    ? "Read from the paystub and confirmed by you" : "Entered by you",
+                    ? String(localized: "Read from the paystub and confirmed by you")
+                    : String(localized: "Entered by you"),
                 systemImage: "checkmark.circle"
             )
             .font(.footnote).foregroundStyle(LinePayColor.textSecondary)
@@ -690,7 +760,11 @@ struct PaystubReviewView: View {
                     let reviewed = draft.reviewedFields.contains(field)
                     let empty = !field.isDate && draft[field].isEmpty
                     Label(
-                        reviewed ? "Confirmed" : empty ? "Optional" : "Review",
+                        reviewed
+                            ? "Confirmed"
+                            : empty
+                                ? String(localized: "Optional")
+                                : String(localized: "Review"),
                         systemImage: reviewed
                             ? "checkmark.circle" : empty ? "plus.circle" : "questionmark.circle"
                     )
@@ -709,13 +783,13 @@ struct PaystubReviewView: View {
         if field.isDate {
             guard
                 let date = field == .periodStart ? draft.payPeriodStartDate : draft.payPeriodEndDate
-            else { return "Not entered" }
+            else { return String(localized: "Not entered") }
             let formatter = DateFormatter()
             formatter.dateStyle = .medium
             formatter.timeZone = zone
             return formatter.string(from: date)
         }
-        return draft[field].isEmpty ? "Not entered" : draft[field]
+        return draft[field].isEmpty ? String(localized: "Not entered") : draft[field]
     }
     private func confirm() {
         do {
@@ -782,7 +856,10 @@ struct PaystubFieldReviewView: View {
                         if persistDraft() { dismiss() }
                     } catch {
                         errorMessage =
-                            "Use a complete nonnegative number such as 1,250.00. No text or ambiguous separators."
+                            String(
+                                localized:
+                                    "Use a complete nonnegative number such as 1,250.00. No text or ambiguous separators."
+                            )
                     }
                 }.buttonStyle(LinePayPrimaryButtonStyle()).accessibilityIdentifier(
                     "paystub.confirm-field")
@@ -839,7 +916,10 @@ struct PaystubFieldReviewView: View {
             return true
         } catch {
             errorMessage =
-                "This field could not be saved. Keep it open and free storage before leaving."
+                String(
+                    localized:
+                        "This field could not be saved. Keep it open and free storage before leaving."
+                )
             return false
         }
     }

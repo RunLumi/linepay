@@ -44,7 +44,10 @@ struct RepeatWorkView: View {
                 _quick = State(initialValue: false)
                 _errorMessage = State(
                     initialValue:
-                        "The copied clock times could not be prepared safely. Review every date and time before saving."
+                        String(
+                            localized:
+                                "The copied clock times could not be prepared safely. Review every date and time before saving."
+                        )
                 )
             }
         } else {
@@ -52,7 +55,10 @@ struct RepeatWorkView: View {
             _quick = State(initialValue: false)
             _errorMessage = State(
                 initialValue:
-                    "The repeated-shift draft is unavailable. Return to Today and choose Repeat last shift again."
+                    String(
+                        localized:
+                            "The repeated-shift draft is unavailable. Return to Today and choose Repeat last shift again."
+                    )
             )
         }
     }
@@ -162,7 +168,10 @@ struct RepeatWorkView: View {
                 if resumesPendingWork {
                     Section {
                         Text(
-                            "Your repeated-shift draft is saved on this device. Finish it or discard it before starting another entry."
+                            String(
+                                localized:
+                                    "Your repeated-shift draft is saved on this device. Finish it or discard it before starting another entry."
+                            )
                         )
                         .font(.footnote)
                     }
@@ -173,10 +182,13 @@ struct RepeatWorkView: View {
                         Text(workKindTitle(draft.kind)).font(.headline)
                         Text("\(clock(draft.start)) to \(clock(draft.end))")
                         Text(
-                            "\(LinePayFormat.workDuration(worked)) worked, excluding the recorded breaks."
+                            String(
+                                localized:
+                                    "\(LinePayFormat.workDuration(worked)) worked, excluding the recorded breaks."
+                            )
                         )
                         DatePicker(
-                            "New date",
+                            String(localized: "New date"),
                             selection: Binding(
                                 get: { draft.templateDay ?? draft.start },
                                 set: { moveRepeat(to: $0) }
@@ -206,26 +218,29 @@ struct RepeatWorkView: View {
                         )
                         .accessibilityIdentifier("repeat.end")
                         Text(
-                            "An overnight shift uses the next date. Changing one field does not move another."
+                            String(
+                                localized:
+                                    "An overnight shift uses the next date. Changing one field does not move another."
+                            )
                         ).font(.footnote)
                     }
                     Section("Unpaid breaks") {
                         Toggle("Unpaid break", isOn: firstBreakToggle)
                         if draft.hasUnpaidBreak {
                             DatePicker(
-                                "Break starts",
+                                String(localized: "Break starts"),
                                 selection: manualBinding("break.0.start", \.breakStart))
                             DatePicker(
-                                "Break ends",
+                                String(localized: "Break ends"),
                                 selection: manualBinding("break.0.end", \.breakEnd))
                         }
                         ForEach(draft.additionalBreaks) { item in
                             DatePicker(
-                                "Additional break starts",
+                                String(localized: "Additional break starts"),
                                 selection: additionalBreakBinding(
                                     id: item.id, endpoint: .start))
                             DatePicker(
-                                "Additional break ends",
+                                String(localized: "Additional break ends"),
                                 selection: additionalBreakBinding(
                                     id: item.id, endpoint: .end))
                             Button("Remove break", role: .destructive) {
@@ -243,7 +258,8 @@ struct RepeatWorkView: View {
                     }
                     Section("Note") {
                         TextField(
-                            "Job site, ticket number, or reminder", text: $draft.note,
+                            String(localized: "Job site, ticket number, or reminder"),
+                            text: $draft.note,
                             axis: .vertical
                         )
                         .lineLimit(1...5)
@@ -255,7 +271,8 @@ struct RepeatWorkView: View {
 
                 Section("Preview") {
                     LabeledContent(
-                        "Actual worked time", value: LinePayFormat.workDuration(worked))
+                        String(localized: "Actual worked time"),
+                        value: LinePayFormat.workDuration(worked))
                     if conflict == nil, withinCurrentPeriod, draft.templateUnresolved != true,
                         draft.end > draft.start,
                         let change = model.expectedWagesChange(saving: draft)
@@ -266,14 +283,23 @@ struct RepeatWorkView: View {
                         .accessibilityIdentifier("repeat.wages-preview")
                     }
                     Text(
-                        "Payroll timezone: \(LinePayFormat.timeZoneName(model.currentTimeZoneIdentifier))"
+                        String(
+                            localized:
+                                "Payroll timezone: \(LinePayFormat.timeZoneName(model.currentTimeZoneIdentifier))"
+                        )
                     ).font(.footnote)
                     Text(
-                        "Guaranteed paid time is calculated separately, never added to your clock record."
+                        String(
+                            localized:
+                                "Guaranteed paid time is calculated separately, never added to your clock record."
+                        )
                     ).font(.footnote)
                     if !withinCurrentPeriod {
                         Label(
-                            "This repeated shift falls outside the current work period. Choose another date or review the times.",
+                            String(
+                                localized:
+                                    "This repeated shift falls outside the current work period. Choose another date or review the times."
+                            ),
                             systemImage: "exclamationmark.triangle"
                         )
                         .foregroundStyle(LinePayColor.review)
@@ -283,7 +309,10 @@ struct RepeatWorkView: View {
                 if let conflict {
                     Section {
                         Label(
-                            "Overlaps a logged shift: \(LinePayFormat.shiftTimes(conflict.interval)). Choose another date or time.",
+                            String(
+                                localized:
+                                    "Overlaps a logged shift: \(LinePayFormat.shiftTimes(conflict.interval)). Choose another date or time."
+                            ),
                             systemImage: "exclamationmark.triangle"
                         )
                         .foregroundStyle(LinePayColor.review)
@@ -311,16 +340,24 @@ struct RepeatWorkView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    Button(quick ? "Save same shift" : "Save work") { save() }
-                        .buttonStyle(LinePayPrimaryButtonStyle())
-                        .disabled(
-                            conflict != nil || draft.end <= draft.start || !withinCurrentPeriod
-                                || draft.templateUnresolved == true
-                        )
-                        .accessibilityIdentifier("repeat.save")
+                    Button(
+                        quick
+                            ? String(localized: "Save same shift")
+                            : String(localized: "Save work")
+                    ) { save() }
+                    .buttonStyle(LinePayPrimaryButtonStyle())
+                    .disabled(
+                        conflict != nil || draft.end <= draft.start || !withinCurrentPeriod
+                            || draft.templateUnresolved == true
+                    )
+                    .accessibilityIdentifier("repeat.save")
                 }
             }
-            .navigationTitle(quick ? "Repeat shift" : "Review repeated shift")
+            .navigationTitle(
+                quick
+                    ? String(localized: "Repeat shift")
+                    : String(localized: "Review repeated shift")
+            )
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -343,7 +380,8 @@ struct RepeatWorkView: View {
             persistDraft()
         }
         .confirmationDialog(
-            "Keep your changes?", isPresented: $cancelConfirmation, titleVisibility: .visible
+            String(localized: "Keep your changes?"), isPresented: $cancelConfirmation,
+            titleVisibility: .visible
         ) {
             Button("Keep as draft") { keepDraft() }
             Button("Discard changes", role: .destructive) {
@@ -362,7 +400,8 @@ struct RepeatWorkView: View {
         .onChange(of: draft) { _, value in
             guard !isClosing else { return }
             do { try model.saveWorkDraft(value) } catch {
-                errorMessage = "Draft could not be saved. Your earlier records are unchanged."
+                errorMessage = String(
+                    localized: "Draft could not be saved. Your earlier records are unchanged.")
             }
         }
         .sheet(item: $viewingConflict) { item in
@@ -381,7 +420,7 @@ struct RepeatWorkView: View {
             }
         }
         .confirmationDialog(
-            "Discard this repeated shift?", isPresented: $discardConfirmation,
+            String(localized: "Discard this repeated shift?"), isPresented: $discardConfirmation,
             titleVisibility: .visible
         ) {
             Button("Discard draft", role: .destructive) {
@@ -406,7 +445,10 @@ struct RepeatWorkView: View {
                 )
                 .foregroundStyle(LinePayColor.review)
                 Text(
-                    "Daylight-saving changes can make a local clock time occur twice or not exist. LinePaycheck will not silently turn that copied clock time into a work fact."
+                    String(
+                        localized:
+                            "Daylight-saving changes can make a local clock time occur twice or not exist. LinePaycheck will not silently turn that copied clock time into a work fact."
+                    )
                 )
                 .font(.footnote)
 
@@ -416,7 +458,10 @@ struct RepeatWorkView: View {
                         Text(point.wallTime).font(.callout.monospaced())
                         if point.candidates.isEmpty {
                             Text(
-                                "This local time does not exist on the selected date. Edit the actual time below, then confirm the manual time review."
+                                String(
+                                    localized:
+                                        "This local time does not exist on the selected date. Edit the actual time below, then confirm the manual time review."
+                                )
                             )
                             .font(.footnote)
                             .foregroundStyle(LinePayColor.review)
@@ -430,7 +475,10 @@ struct RepeatWorkView: View {
                             ForEach(Array(point.candidates.enumerated()), id: \.offset) {
                                 index, date in
                                 Text(
-                                    "\(index == 0 ? "First" : "Second"): \(candidateLabel(date))"
+                                    String(
+                                        localized:
+                                            "\(index == 0 ? "First" : "Second"): \(candidateLabel(date))"
+                                    )
                                 )
                                 .font(.footnote.monospacedDigit())
                             }
@@ -441,7 +489,10 @@ struct RepeatWorkView: View {
 
                 if proposal?.isResolved == true, !withinCurrentPeriod {
                     Text(
-                        "The copied clock times are valid, but the resulting shift is outside this work period. Choose another New date or edit the actual times."
+                        String(
+                            localized:
+                                "The copied clock times are valid, but the resulting shift is outside this work period. Choose another New date or edit the actual times."
+                        )
                     )
                     .font(.footnote)
                     .foregroundStyle(LinePayColor.review)
@@ -463,7 +514,10 @@ struct RepeatWorkView: View {
                     .disabled(!canConfirmManualTimes)
                     .accessibilityIdentifier("repeat.confirm-manual-times")
                     Text(
-                        "This confirmation means every unresolved copied clock time now shown is an actual fact you reviewed, not an automatic DST correction."
+                        String(
+                            localized:
+                                "This confirmation means every unresolved copied clock time now shown is an actual fact you reviewed, not an automatic DST correction."
+                        )
                     )
                     .font(.footnote)
                 }
@@ -580,7 +634,8 @@ struct RepeatWorkView: View {
     private func persistDraft() {
         guard !isClosing else { return }
         do { try model.saveWorkDraft(draft) } catch {
-            errorMessage = "Draft could not be saved. Your earlier records are unchanged."
+            errorMessage = String(
+                localized: "Draft could not be saved. Your earlier records are unchanged.")
         }
     }
 
@@ -609,15 +664,17 @@ struct RepeatWorkView: View {
 
     private func save() {
         guard draft.templateUnresolved != true else {
-            errorMessage = "Resolve or manually review the copied clock times before saving."
+            errorMessage = String(
+                localized: "Resolve or manually review the copied clock times before saving.")
             return
         }
         guard withinCurrentPeriod else {
-            errorMessage = "The repeated shift must stay inside the current work period."
+            errorMessage = String(
+                localized: "The repeated shift must stay inside the current work period.")
             return
         }
         guard conflict == nil else {
-            errorMessage = "Review the conflicting work entry before saving."
+            errorMessage = String(localized: "Review the conflicting work entry before saving.")
             return
         }
         do {

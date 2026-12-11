@@ -1,0 +1,47 @@
+{
+  "locale": "cs",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Sedí vám výplata?",
+      "caption": "Porovnejte výplatní pásku s odpracovanými hodinami.",
+      "qualifier": "Ukázková data · První kontrola zdarma · Další kontroly s Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Znáte výplatu předem",
+      "caption": "Zapisujte směny. Uvidíte očekávanou hrubou mzdu.",
+      "qualifier": "Ukázková data"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Skenujte. Ověřte. Porovnejte.",
+      "caption": "Čísla z pásky čte iPhone. Každé potvrdíte vy.",
+      "qualifier": "Ukázková data"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Možné rozdíly u přesčasů",
+      "caption": "Nastavená dvojnásobná sazba, řádek po řádku.",
+      "qualifier": "Ukázková data"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Každé číslo vysvětleno",
+      "caption": "Dohledejte každý řádek k práci i výplatní pásce.",
+      "qualifier": "Ukázková data"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Pro složité odměňování",
+      "caption": "Minima za výjezd, diety a pravidla podle data.",
+      "qualifier": "Ukázková data"
+    }
+  ]
+}

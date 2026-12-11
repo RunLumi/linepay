@@ -22,7 +22,7 @@ struct AgreementDocumentReviewView: View {
                 Section {
                     Text(document.filename).font(.headline)
                     Text(
-                        "Proposed rules need your review. Nothing is active yet."
+                        String(localized: "Proposed rules need your review. Nothing is active yet.")
                     )
                     .font(.subheadline)
                     NavigationLink("Read retained original") {
@@ -38,7 +38,10 @@ struct AgreementDocumentReviewView: View {
                     Section("Candidate clauses") {
                         if candidates.isEmpty {
                             Text(
-                                "No safe candidate mapping was found. You can prepare a manual setup with this document as a reference after reviewing applicability and dates."
+                                String(
+                                    localized:
+                                        "No safe candidate mapping was found. You can prepare a manual setup with this document as a reference after reviewing applicability and dates."
+                                )
                             )
                         }
                         ForEach(candidates) { candidate in
@@ -53,18 +56,24 @@ struct AgreementDocumentReviewView: View {
                                     VStack(alignment: .leading, spacing: 5) {
                                         Text(candidate.kind.title).font(.headline)
                                         Text(
-                                            "PDF page \(candidate.page + 1) · \(review.rules[index].decision.title)"
+                                            String(
+                                                localized:
+                                                    "PDF page \(candidate.page + 1) · \(review.rules[index].decision.title)"
+                                            )
                                         )
                                         .font(.subheadline)
                                         if let value = candidate.value {
                                             Text(
-                                                "Original reading: \(value)\(candidate.multiplier.map { " at \($0)×" } ?? "")"
+                                                String(
+                                                    localized:
+                                                        "Original reading: \(value)\(candidate.multiplier.map { " at \($0)×" } ?? "")"
+                                                )
                                             )
                                             .monospacedDigit()
                                         }
                                         if candidate.status == .conflicting {
                                             Label(
-                                                "Conflicting clauses",
+                                                String(localized: "Conflicting clauses"),
                                                 systemImage: "exclamationmark.triangle"
                                             )
                                             .font(.caption).foregroundStyle(LinePayColor.review)
@@ -81,12 +90,18 @@ struct AgreementDocumentReviewView: View {
                     dates
                     Section {
                         Text(
-                            "Preparing only creates an editable draft. Other existing rule categories are kept. Review every rule and its scope in the editor before saving; current work and history stay unchanged until that confirmation."
+                            String(
+                                localized:
+                                    "Preparing only creates an editable draft. Other existing rule categories are kept. Review every rule and its scope in the editor before saving; current work and history stay unchanged until that confirmation."
+                            )
                         )
                         .font(.footnote)
                         if selectsDailyTiers {
                             Toggle(
-                                "Replace the draft's daily overtime tiers with the selected clauses",
+                                String(
+                                    localized:
+                                        "Replace the draft's daily overtime tiers with the selected clauses"
+                                ),
                                 isOn: $review.dailyTierReplacementConfirmed
                             )
                             .accessibilityIdentifier("agreement.confirm-tier-replacement")
@@ -112,7 +127,10 @@ struct AgreementDocumentReviewView: View {
                             ProgressView("Finding candidate clauses on this device")
                         }
                         Text(
-                            "The original is already saved. Leaving cancels reading and keeps it available for a later retry."
+                            String(
+                                localized:
+                                    "The original is already saved. Leaving cancels reading and keeps it available for a later retry."
+                            )
                         )
                         .font(.footnote)
                     }
@@ -124,7 +142,10 @@ struct AgreementDocumentReviewView: View {
                     Text("Recorded PDF fingerprint").font(.caption)
                     Text(document.sha256).font(.caption.monospaced()).textSelection(.enabled)
                     Text(
-                        "A fingerprint binds retained bytes to a citation. It is not verification, endorsement or permission to republish the agreement."
+                        String(
+                            localized:
+                                "A fingerprint binds retained bytes to a citation. It is not verification, endorsement or permission to republish the agreement."
+                        )
                     )
                     .font(.footnote)
                     if document.evidence != nil {
@@ -157,16 +178,21 @@ struct AgreementDocumentReviewView: View {
         }
         .onDisappear { prepareTask?.cancel() }
         .confirmationDialog(
-            "Replace unfinished rule setup?", isPresented: $replaceDraft, titleVisibility: .visible
+            String(localized: "Replace unfinished rule setup?"), isPresented: $replaceDraft,
+            titleVisibility: .visible
         ) {
             Button("Replace draft and review", role: .destructive) { prepare(replace: true) }
         } message: {
             Text(
-                "Only the unfinished setup is replaced. Saved pay rules and work are not changed by preparing this import."
+                String(
+                    localized:
+                        "Only the unfinished setup is replaced. Saved pay rules and work are not changed by preparing this import."
+                )
             )
         }
         .confirmationDialog(
-            "Remove this original PDF?", isPresented: $removeOriginal, titleVisibility: .visible
+            String(localized: "Remove this original PDF?"), isPresented: $removeOriginal,
+            titleVisibility: .visible
         ) {
             Button("Remove original", role: .destructive) {
                 guard let evidence = model.agreementDocument(id: documentID)?.evidence else {
@@ -178,11 +204,15 @@ struct AgreementDocumentReviewView: View {
             }
         } message: {
             Text(
-                "Saved citations and rule snapshots remain, but their original will be unavailable. Exported copies are not deleted. Reattachment requires the exact PDF."
+                String(
+                    localized:
+                        "Saved citations and rule snapshots remain, but their original will be unavailable. Exported copies are not deleted. Reattachment requires the exact PDF."
+                )
             )
         }
         .confirmationDialog(
-            "Delete this unused import?", isPresented: $deleteImport, titleVisibility: .visible
+            String(localized: "Delete this unused import?"), isPresented: $deleteImport,
+            titleVisibility: .visible
         ) {
             Button("Delete import", role: .destructive) {
                 do {
@@ -192,7 +222,10 @@ struct AgreementDocumentReviewView: View {
             }
         } message: {
             Text(
-                "This removes its local review and original. Imports cited by saved rules or a rule draft cannot be deleted this way."
+                String(
+                    localized:
+                        "This removes its local review and original. Imports cited by saved rules or a rule draft cannot be deleted this way."
+                )
             )
         }
         .fileImporter(isPresented: $reattaching, allowedContentTypes: [.pdf]) { result in
@@ -214,16 +247,19 @@ struct AgreementDocumentReviewView: View {
     private var applicability: some View {
         Section("Applicability") {
             Text(
-                "Check employer, classification, workplace, amendments and dates against the complete original. LinePaycheck does not certify this agreement or your legal entitlements."
+                String(
+                    localized:
+                        "Check employer, classification, workplace, amendments and dates against the complete original. LinePaycheck does not certify this agreement or your legal entitlements."
+                )
             )
             .font(.footnote)
             Toggle(
-                "I checked that this agreement applies to my work",
+                String(localized: "I checked that this agreement applies to my work"),
                 isOn: $review.applicabilityConfirmed
             )
             .accessibilityIdentifier("agreement.confirm-applicability")
             Picker(
-                "Pay currency",
+                String(localized: "Pay currency"),
                 selection: Binding(
                     get: { review.currencyCode },
                     set: {
@@ -235,7 +271,7 @@ struct AgreementDocumentReviewView: View {
             }
             .disabled(model.profile != nil)
             Picker(
-                "Payroll timezone",
+                String(localized: "Payroll timezone"),
                 selection: Binding(
                     get: { review.timeZoneIdentifier },
                     set: { new in
@@ -251,7 +287,8 @@ struct AgreementDocumentReviewView: View {
                 }
             }
             Toggle(
-                "I checked the currency of the selected amounts", isOn: $review.currencyConfirmed
+                String(localized: "I checked the currency of the selected amounts"),
+                isOn: $review.currencyConfirmed
             )
             .accessibilityIdentifier("agreement.confirm-currency")
         }
@@ -260,7 +297,7 @@ struct AgreementDocumentReviewView: View {
     private var dates: some View {
         Section("Effective dates for my work") {
             Toggle(
-                "Set applicable start date",
+                String(localized: "Set applicable start date"),
                 isOn: Binding(
                     get: { review.startDate != nil },
                     set: {
@@ -269,7 +306,7 @@ struct AgreementDocumentReviewView: View {
                     }))
             if review.startDate != nil {
                 DatePicker(
-                    "Starts applying",
+                    String(localized: "Starts applying"),
                     selection: Binding(
                         get: { review.startDate ?? Date() },
                         set: {
@@ -278,7 +315,7 @@ struct AgreementDocumentReviewView: View {
                         }), displayedComponents: .date)
             }
             Toggle(
-                "An end date is specified",
+                String(localized: "An end date is specified"),
                 isOn: Binding(
                     get: { review.endDate != nil },
                     set: {
@@ -288,7 +325,7 @@ struct AgreementDocumentReviewView: View {
                     }))
             if review.endDate != nil {
                 DatePicker(
-                    "Ends applying",
+                    String(localized: "Ends applying"),
                     selection: Binding(
                         get: { review.endDate ?? Date() },
                         set: {
@@ -297,7 +334,7 @@ struct AgreementDocumentReviewView: View {
                         }), displayedComponents: .date)
             } else {
                 Toggle(
-                    "I checked that no end date is specified",
+                    String(localized: "I checked that no end date is specified"),
                     isOn: Binding(
                         get: { review.noEndDateSpecified },
                         set: {
@@ -308,11 +345,15 @@ struct AgreementDocumentReviewView: View {
                 .accessibilityIdentifier("agreement.confirm-no-end")
             }
             Toggle(
-                "I checked these effective dates against the original", isOn: $review.datesConfirmed
+                String(localized: "I checked these effective dates against the original"),
+                isOn: $review.datesConfirmed
             )
             .accessibilityIdentifier("agreement.confirm-dates")
             Text(
-                "A missing date is unresolved. A proposed date is not confirmed just because it was extracted."
+                String(
+                    localized:
+                        "A missing date is unresolved. A proposed date is not confirmed just because it was extracted."
+                )
             )
             .font(.footnote)
         }
@@ -340,11 +381,13 @@ struct AgreementDocumentReviewView: View {
             if document.candidates == nil {
                 guard let evidence = document.evidence, let url = model.evidenceURL(for: evidence)
                 else {
-                    throw AppModelError.invalidField("Reattach the original to finish reading")
+                    throw AppModelError.invalidField(
+                        String(localized: "Reattach the original to finish reading"))
                 }
                 let data = try await AgreementDocumentService.read(url)
                 guard AgreementDocumentService.digest(data) == document.sha256 else {
-                    throw AppModelError.invalidField("The retained original has changed")
+                    throw AppModelError.invalidField(
+                        String(localized: "The retained original has changed"))
                 }
                 let result = try await AgreementDocumentService().extract(data)
                 try Task.checkCancellation()
@@ -505,11 +548,18 @@ private struct AgreementCandidateReviewView: View {
                                 ? "checkmark.circle.fill" : "circle")
                     }
                     .linePayRowAction()
-                    .accessibilityValue(review.decision == decision ? "Selected" : "Not selected")
+                    .accessibilityValue(
+                        review.decision == decision
+                            ? String(localized: "Selected")
+                            : String(localized: "Not selected")
+                    )
                     .accessibilityIdentifier("agreement.decision.\(decision.rawValue)")
                 }
                 Text(
-                    "Not applicable is your recorded judgement about this clause, not a waiver or legal finding. Keep uncertainty unresolved rather than forcing a rule."
+                    String(
+                        localized:
+                            "Not applicable is your recorded judgement about this clause, not a waiver or legal finding. Keep uncertainty unresolved rather than forcing a rule."
+                    )
                 )
                 .font(.footnote)
             }

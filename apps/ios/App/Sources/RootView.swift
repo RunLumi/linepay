@@ -44,7 +44,10 @@ struct PendingRemovalView: View {
             List {
                 Text("Local deletion needs attention").font(.title2.bold())
                 Text(
-                    "Some original files could not be removed. Their deletion remains queued; no success is being reported prematurely."
+                    String(
+                        localized:
+                            "Some original files could not be removed. Their deletion remains queued; no success is being reported prematurely."
+                    )
                 )
                 Button("Retry deletion") {
                     do { try model.resetAllData() } catch {

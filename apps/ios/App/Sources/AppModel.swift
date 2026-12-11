@@ -45,7 +45,10 @@ final class AppModel {
         if persistenceIssue == nil {
             do { try discoverUnreferencedEvidence() } catch {
                 lastPersistenceError =
-                    "Interrupted original-file cleanup could not be recorded. Free storage and retry from Privacy and local data."
+                    String(
+                        localized:
+                            "Interrupted original-file cleanup could not be recorded. Free storage and retry from Privacy and local data."
+                    )
             }
         }
     }
@@ -249,7 +252,8 @@ final class AppModel {
             )
         }
         if draft.crewRuleAdoption != nil, state.profile != nil, scope != .futurePeriods {
-            throw AppModelError.invalidField("Worker-provided drafts apply only to future periods")
+            throw AppModelError.invalidField(
+                String(localized: "Worker-provided drafts apply only to future periods"))
         }
         let agreement = try makeAgreement(from: draft)
         let existing = state.profile
@@ -269,7 +273,7 @@ final class AppModel {
                         == active.agreementTimeZone(fallback: existing?.timeZoneIdentifier)
                 else {
                     throw AppModelError.invalidField(
-                        "The open period keeps its original payroll timezone")
+                        String(localized: "The open period keeps its original payroll timezone"))
                 }
                 let isUnusedSetup =
                     scope != .futurePeriods && active.workEntries.isEmpty && active.paystub == nil
@@ -278,7 +282,10 @@ final class AppModel {
                 if existing != nil && scope != .correctCurrentPeriod && !isUnusedSetup {
                     guard draft.timeZoneIdentifier == currentTimeZoneIdentifier else {
                         throw AppModelError.invalidField(
-                            "Keep the current payroll timezone while scheduling a rule change")
+                            String(
+                                localized:
+                                    "Keep the current payroll timezone while scheduling a rule change"
+                            ))
                     }
                     let date = localDate(
                         from: scope == .futurePeriods
@@ -337,7 +344,9 @@ final class AppModel {
                 // Keep the old baseline and other dates; new periods select from this timeline.
                 guard draft.timeZoneIdentifier == existing.timeZoneIdentifier else {
                     throw AppModelError.invalidField(
-                        "Keep the current payroll timezone while scheduling a rule change")
+                        String(
+                            localized:
+                                "Keep the current payroll timezone while scheduling a rule change"))
                 }
                 let date = localDate(
                     from: draft.changeEffectiveDate
@@ -619,7 +628,8 @@ final class AppModel {
         }
         let currency = context.agreement.hourlyRate.currencyCode
         let grossAmount = try positiveDecimal(
-            draft.grossPay, field: "Gross pay", allowZero: true, currencyCode: currency)
+            draft.grossPay, field: String(localized: "Gross pay"), allowZero: true,
+            currencyCode: currency)
         let gross = Money(amount: grossAmount, currencyCode: currency)
         var amounts: [PaystubField: Money] = [:]
         var hours: [PaystubField: Decimal] = [:]
@@ -664,7 +674,9 @@ final class AppModel {
             assessment = try PaycheckAssessor().assessWithoutCalculation(
                 agreement: context.agreement, facts: facts,
                 reason: context.calculationIssue
-                    ?? "Expected pay could not be calculated with the saved work and rules.")
+                    ?? String(
+                        localized:
+                            "Expected pay could not be calculated with the saved work and rules."))
         }
         var createdEvidence: PaystubEvidence?
         var evidence = draft.sourceEvidence ?? context.paystub?.evidence
@@ -774,7 +786,9 @@ final class AppModel {
             }
         let calculationIssue: String? =
             if calculation == nil {
-                calculationError ?? "Calculation needs review before a pay amount can be shown."
+                calculationError
+                    ?? String(
+                        localized: "Calculation needs review before a pay amount can be shown.")
             } else {
                 nil
             }
@@ -874,7 +888,7 @@ final class AppModel {
             data.starts(with: Data("%PDF".utf8)), !filename.isEmpty, filename.count <= 512
         else {
             throw AppModelError.invalidField(
-                "Open the intended benefits draft and choose a PDF up to 25 MB")
+                String(localized: "Open the intended benefits draft and choose a PDF up to 25 MB"))
         }
         let evidence = try evidenceStore.save(
             data: data, originalFilename: filename,
@@ -912,7 +926,7 @@ final class AppModel {
         guard !data.isEmpty, data.count <= AgreementDocumentService.maximumBytes,
             data.starts(with: Data("%PDF".utf8)), !filename.isEmpty, filename.count <= 512,
             agreementDocuments.count < 64
-        else { throw AppModelError.invalidField("Agreement PDF (up to 25 MB)") }
+        else { throw AppModelError.invalidField(String(localized: "Agreement PDF (up to 25 MB)")) }
         let evidence = try evidenceStore.save(
             data: data, originalFilename: filename, mediaType: "application/pdf",
             sourceKind: .file, recognizedText: nil)
@@ -936,7 +950,7 @@ final class AppModel {
     func deleteUnusedAgreementImport(id: UUID) throws {
         guard let document = agreementDocument(id: id), canDeleteAgreementImport(id: id) else {
             throw AppModelError.invalidField(
-                "This agreement is cited by saved rules or an unfinished setup")
+                String(localized: "This agreement is cited by saved rules or an unfinished setup"))
         }
         var candidate = state
         candidate.agreementDocuments?.removeAll { $0.id == id }
@@ -947,7 +961,7 @@ final class AppModel {
 
     func finishAgreementExtraction(id: UUID, result: AgreementExtraction) throws {
         guard let index = state.agreementDocuments?.firstIndex(where: { $0.id == id }) else {
-            throw AppModelError.invalidField("Agreement document unavailable")
+            throw AppModelError.invalidField(String(localized: "Agreement document unavailable"))
         }
         guard state.agreementDocuments?[index].candidates == nil else { return }
         var candidate = state
@@ -960,7 +974,9 @@ final class AppModel {
     func saveAgreementReview(id: UUID, review: AgreementImportReview) throws {
         guard let index = state.agreementDocuments?.firstIndex(where: { $0.id == id }),
             state.agreementDocuments?[index].candidates != nil
-        else { throw AppModelError.invalidField("Agreement document unavailable") }
+        else {
+            throw AppModelError.invalidField(String(localized: "Agreement document unavailable"))
+        }
         var candidate = state
         candidate.agreementDocuments?[index].review = review
         try commit(candidate)
@@ -970,15 +986,20 @@ final class AppModel {
         guard let original = agreementDocument(id: id), let evidence = original.evidence,
             let url = evidenceStore.url(for: evidence)
         else {
-            throw AppModelError.invalidField("Retain the original agreement before preparing rules")
+            throw AppModelError.invalidField(
+                String(localized: "Retain the original agreement before preparing rules"))
         }
         _ = try await AgreementDocumentService.verifiedURL(url, sha256: original.sha256, page: 0)
         try Task.checkCancellation()
         guard let document = agreementDocument(id: id), document.evidence == evidence,
             let review = document.review
-        else { throw AppModelError.invalidField("The agreement changed during review") }
+        else {
+            throw AppModelError.invalidField(
+                String(localized: "The agreement changed during review"))
+        }
         guard state.setupDraft == nil || replaceExistingDraft else {
-            throw AppModelError.invalidField("An unfinished rule setup already exists")
+            throw AppModelError.invalidField(
+                String(localized: "An unfinished rule setup already exists"))
         }
         let draft = try AgreementImportDraftBuilder.build(
             document: document, review: review, profile: profile, activePeriod: activePeriod)
@@ -993,7 +1014,10 @@ final class AppModel {
             let document = agreementDocument(id: id), document.evidence == nil,
             data.count <= AgreementDocumentService.maximumBytes,
             AgreementDocumentService.digest(data) == document.sha256
-        else { throw AppModelError.invalidField("Choose the exact original PDF for this source") }
+        else {
+            throw AppModelError.invalidField(
+                String(localized: "Choose the exact original PDF for this source"))
+        }
         let evidence = try evidenceStore.save(
             data: data, originalFilename: document.filename, mediaType: "application/pdf",
             sourceKind: .file, recognizedText: nil)
@@ -1019,16 +1043,18 @@ final class AppModel {
         if let findingID,
             !AuditFinding.contains(findingID, in: targetPaystub)
         {
-            throw AppModelError.invalidField("Comparison item for the selected paycheck")
+            throw AppModelError.invalidField(
+                String(localized: "Comparison item for the selected paycheck"))
         }
         let note = note.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !note.isEmpty, note.count <= 4_000 else {
-            throw AppModelError.invalidField("Resolution note (1–4,000 characters)")
+            throw AppModelError.invalidField(
+                String(localized: "Resolution note (1–4,000 characters)"))
         }
         var candidate = state
         var events = candidate.resolutionEvents ?? []
         guard events.count < 10_000 else {
-            throw AppModelError.invalidField("Resolution history limit reached")
+            throw AppModelError.invalidField(String(localized: "Resolution history limit reached"))
         }
         events.append(
             ResolutionEvent(
@@ -1129,10 +1155,12 @@ final class AppModel {
 
     func prepareCrewRuleDraft(_ draft: PayProfileDraft, replaceExistingDraft: Bool = false) throws {
         guard draft.crewRuleAdoption != nil else {
-            throw AppModelError.invalidField("Review a worker-provided rule draft first")
+            throw AppModelError.invalidField(
+                String(localized: "Review a worker-provided rule draft first"))
         }
         guard state.setupDraft == nil || replaceExistingDraft else {
-            throw AppModelError.invalidField("An unfinished rule setup already exists")
+            throw AppModelError.invalidField(
+                String(localized: "An unfinished rule setup already exists"))
         }
         let agreement = try previewAgreement(draft)
         try draft.crewRuleAdoption?.validate(agreement: agreement)
@@ -1416,7 +1444,10 @@ final class AppModel {
             enqueue([evidence], in: &candidate)
             do { try commit(candidate) } catch {
                 lastPersistenceError =
-                    "An unreferenced original could not be removed. Free storage and retry cleanup."
+                    String(
+                        localized:
+                            "An unreferenced original could not be removed. Free storage and retry cleanup."
+                    )
             }
         }
     }
@@ -1460,7 +1491,10 @@ final class AppModel {
         } catch AgreementTimelineError.calloutGuaranteeNeedsReview {
             calculation = nil
             calculationError =
-                "This callout crosses a rule change and may need a minimum-hours top-up. Your work is saved. Confirm how the agreement prices the guarantee before auditing."
+                String(
+                    localized:
+                        "This callout crosses a rule change and may need a minimum-hours top-up. Your work is saved. Confirm how the agreement prices the guarantee before auditing."
+                )
         } catch {
             calculation = nil
             calculationError = error.localizedDescription
@@ -1630,7 +1664,7 @@ final class AppModel {
                 )
             ]
         default:
-            throw AppModelError.invalidField("Unpaid break")
+            throw AppModelError.invalidField(String(localized: "Unpaid break"))
         }
 
         return try WorkInterval(
@@ -1653,10 +1687,10 @@ final class AppModel {
     {
         let profileName = normalizedProfileName(draft.name)
         guard !profileName.isEmpty else {
-            throw AppModelError.invalidField("Profile name")
+            throw AppModelError.invalidField(String(localized: "Profile name"))
         }
         guard TimeZone(identifier: draft.timeZoneIdentifier) != nil else {
-            throw AppModelError.invalidField("Time zone")
+            throw AppModelError.invalidField(String(localized: "Time zone"))
         }
 
         let existingAgreement = newProfile ? nil : state.profile?.agreement
@@ -1664,7 +1698,7 @@ final class AppModel {
         // comparison is denominated in it.
         let currency = existingAgreement?.hourlyRate.currencyCode ?? draft.resolvedCurrencyCode
         let rate = try positiveDecimal(
-            draft.hourlyRate, field: "Hourly rate", currencyCode: currency)
+            draft.hourlyRate, field: String(localized: "Hourly rate"), currencyCode: currency)
         let agreementID = existingAgreement?.id ?? UUID().uuidString
         let priorVersions =
             [existingAgreement?.version].compactMap { $0 }
@@ -1675,7 +1709,7 @@ final class AppModel {
         var outsideMultiplier: Decimal = 1
         if draft.useRegularSchedule {
             guard !draft.regularWeekdays.isEmpty else {
-                throw AppModelError.invalidField("Regular workdays")
+                throw AppModelError.invalidField(String(localized: "Regular workdays"))
             }
             let start = try localTime(
                 from: draft.regularStartTime,
@@ -1690,7 +1724,7 @@ final class AppModel {
                 .map { try RegularScheduleWindow(weekday: $0, start: start, end: end) }
             outsideMultiplier = try multiplierDecimal(
                 draft.outsideScheduleMultiplier,
-                field: "Outside-schedule multiplier"
+                field: String(localized: "Outside-schedule multiplier")
             )
         }
 
@@ -1700,12 +1734,12 @@ final class AppModel {
                 try DailyOvertimeTier(
                     afterHours: positiveDecimal(
                         draft.overtimeAfterHours,
-                        field: "Overtime threshold",
+                        field: String(localized: "Overtime threshold"),
                         allowZero: true
                     ),
                     multiplier: try multiplierDecimal(
                         draft.overtimeMultiplier,
-                        field: "Overtime multiplier"
+                        field: String(localized: "Overtime multiplier")
                     )
                 )
             ]
@@ -1715,8 +1749,9 @@ final class AppModel {
             overtimeTiers += try draft.additionalOvertimeTiers.map {
                 try DailyOvertimeTier(
                     afterHours: positiveDecimal(
-                        $0.afterHours, field: "OT threshold", allowZero: true),
-                    multiplier: multiplierDecimal($0.multiplier, field: "OT multiplier"))
+                        $0.afterHours, field: String(localized: "OT threshold"), allowZero: true),
+                    multiplier: multiplierDecimal(
+                        $0.multiplier, field: String(localized: "OT multiplier")))
             }
         }
         var weekdayPremiums: [WeekdayPremium] = []
@@ -1726,7 +1761,7 @@ final class AppModel {
                     weekday: .sunday,
                     multiplier: try multiplierDecimal(
                         draft.sundayMultiplier,
-                        field: "Sunday multiplier"
+                        field: String(localized: "Sunday multiplier")
                     )
                 )
             ]
@@ -1735,10 +1770,12 @@ final class AppModel {
         weekdayPremiums += try draft.additionalWeekdayPremiums.map {
             try WeekdayPremium(
                 weekday: $0.weekday,
-                multiplier: multiplierDecimal($0.multiplier, field: "Weekday multiplier"))
+                multiplier: multiplierDecimal(
+                    $0.multiplier, field: String(localized: "Weekday multiplier")))
         }
         guard Set(weekdayPremiums.map(\.weekday)).count == weekdayPremiums.count else {
-            throw AppModelError.invalidField("Each weekday may have only one premium")
+            throw AppModelError.invalidField(
+                String(localized: "Each weekday may have only one premium"))
         }
         let datePremiums = try draft.datePremiums.map {
             try DatePremium(
@@ -1748,7 +1785,7 @@ final class AppModel {
                 ),
                 multiplier: multiplierDecimal(
                     $0.multiplier,
-                    field: "Date premium multiplier"
+                    field: String(localized: "Date premium multiplier")
                 )
             )
         }
@@ -1758,7 +1795,7 @@ final class AppModel {
                 try CalloutMinimumRule(
                     minimumHours: positiveDecimal(
                         draft.calloutMinimumHours,
-                        field: "Callout minimum"
+                        field: String(localized: "Callout minimum")
                     )
                 )
             } else {
@@ -1770,7 +1807,8 @@ final class AppModel {
                 FlatPerDiemRule(
                     amountPerWorkDate: Money(
                         amount: try positiveDecimal(
-                            draft.perDiemAmount, field: "Per diem", allowZero: true,
+                            draft.perDiemAmount, field: String(localized: "Per diem"),
+                            allowZero: true,
                             currencyCode: currency),
                         currencyCode: currency
                     )
@@ -1782,7 +1820,7 @@ final class AppModel {
         let weeklyOvertime: WeeklyOvertimeRule?
         if draft.useWeeklyOvertime {
             guard draft.weeklyApplicabilityConfirmed else {
-                throw AppModelError.invalidField("Weekly overtime applicability")
+                throw AppModelError.invalidField(String(localized: "Weekly overtime applicability"))
             }
             weeklyOvertime = try WeeklyOvertimeRule(
                 workweekStart: draft.weeklyWorkweekStart,
@@ -1801,12 +1839,12 @@ final class AppModel {
             ? localDate(from: draft.effectiveEndDate, timeZoneIdentifier: draft.timeZoneIdentifier)
             : nil
         if let effectiveStart, let effectiveEnd, effectiveEnd < effectiveStart {
-            throw AppModelError.invalidField("Agreement effective dates")
+            throw AppModelError.invalidField(String(localized: "Agreement effective dates"))
         }
 
         let trimmedURL = draft.sourceURL.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmedURL.isEmpty, Self.safeSourceURL(trimmedURL) == nil {
-            throw AppModelError.invalidField("Source URL")
+            throw AppModelError.invalidField(String(localized: "Source URL"))
         }
         let trimmedTitle = draft.sourceTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedSection = draft.sourceSection.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -1816,7 +1854,8 @@ final class AppModel {
         } else {
             sources = [
                 AgreementSource(
-                    title: trimmedTitle.isEmpty ? "Worker-provided source" : trimmedTitle,
+                    title: trimmedTitle.isEmpty
+                        ? String(localized: "Worker-provided source") : trimmedTitle,
                     url: trimmedURL,
                     section: trimmedSection.isEmpty ? nil : trimmedSection,
                     ruleKey: draft.sourceRuleKey,
@@ -1829,10 +1868,11 @@ final class AppModel {
         sources += try draft.additionalSources.map { source in
             let url = source.url.trimmingCharacters(in: .whitespacesAndNewlines)
             guard url.isEmpty || Self.safeSourceURL(url) != nil else {
-                throw AppModelError.invalidField("Source URL")
+                throw AppModelError.invalidField(String(localized: "Source URL"))
             }
             return AgreementSource(
-                title: source.title.isEmpty ? "Worker-provided source" : source.title,
+                title: source.title.isEmpty
+                    ? String(localized: "Worker-provided source") : source.title,
                 url: url, section: source.section.isEmpty ? nil : source.section,
                 ruleKey: source.ruleKey, documentID: source.documentID,
                 documentSHA256: source.documentSHA256, documentPage: source.documentPage,
@@ -1933,7 +1973,7 @@ final class AppModel {
         timeZoneIdentifier: String
     ) throws -> LocalTime {
         guard let timeZone = TimeZone(identifier: timeZoneIdentifier) else {
-            throw AppModelError.invalidField("Time zone")
+            throw AppModelError.invalidField(String(localized: "Time zone"))
         }
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
@@ -1981,55 +2021,86 @@ enum AppModelError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .unfinishedWorkDraft:
-            "Finish or discard your saved work draft from Today before closing this period."
+            String(
+                localized:
+                    "Finish or discard your saved work draft from Today before closing this period."
+            )
         case .otherPaystubDraft:
-            "Finish or discard the other paycheck review before starting a new one."
-        case .staleUndo: "This action belongs to an earlier pay-period state. No work was moved."
-        case .proRequired: "Your first audit is complete. Pro is required for another paycheck."
+            String(
+                localized: "Finish or discard the other paycheck review before starting a new one.")
+        case .staleUndo:
+            String(
+                localized: "This action belongs to an earlier pay-period state. No work was moved.")
+        case .proRequired:
+            String(localized: "Your first audit is complete. Pro is required for another paycheck.")
         case .unconfirmedPaystub:
-            "Confirm the gross amount and both period dates against the paystub."
+            String(localized: "Confirm the gross amount and both period dates against the paystub.")
         case .overlappingPayPeriods:
-            "These dates overlap a closed work period. Choose non-overlapping dates."
+            String(
+                localized: "These dates overlap a closed work period. Choose non-overlapping dates."
+            )
         case .documentTooLarge:
-            "Choose a nonempty document up to 25 MB. Your existing source is unchanged."
+            String(
+                localized:
+                    "Choose a nonempty document up to 25 MB. Your existing source is unchanged.")
         case .evidenceDeletionPending:
-            "Some originals could not be deleted. Their cleanup is queued; retry from Settings."
+            String(
+                localized:
+                    "Some originals could not be deleted. Their cleanup is queued; retry from Settings."
+            )
         case .invalidField(let field):
             switch field {
-            case "Profile name": "Enter a name for these confirmed pay rules."
-            case "Time zone": "Choose a valid payroll timezone."
-            case "Regular workdays": "Select at least one day for the regular schedule."
-            case "Source URL": "Use a complete http or https source URL, or leave it blank."
+            case "Profile name": String(localized: "Enter a name for these confirmed pay rules.")
+            case "Time zone": String(localized: "Choose a valid payroll timezone.")
+            case "Regular workdays":
+                String(localized: "Select at least one day for the regular schedule.")
+            case "Source URL":
+                String(localized: "Use a complete http or https source URL, or leave it blank.")
             case "Agreement effective dates":
-                "The agreement's end date must be on or after its start date."
-            case "Unpaid break": "Enter both the start and end of the unpaid break."
+                String(localized: "The agreement's end date must be on or after its start date.")
+            case "Unpaid break":
+                String(localized: "Enter both the start and end of the unpaid break.")
             case "Each weekday may have only one premium":
-                "Remove the duplicate weekday premium before saving."
+                String(localized: "Remove the duplicate weekday premium before saving.")
             default:
                 field.lowercased().contains("timezone")
-                    ? "\(field). Choose future work periods for a timezone change."
+                    ? String(
+                        localized: "\(field). Choose future work periods for a timezone change.")
                     : "Check \(field). Use a complete number such as \(NumberEntry.decimalSeparator == "," ? "1.250,50" : "1,250.50") or 1250, with no other text."
             }
         case .prospectiveChangeTouchesRecordedWork:
-            "New rules must start after the last recorded work date. Use an explicit correction to reprice earlier open-period work."
+            String(
+                localized:
+                    "New rules must start after the last recorded work date. Use an explicit correction to reprice earlier open-period work."
+            )
         case .missingPayProfile:
-            "Set up your pay rules before adding work."
+            String(localized: "Set up your pay rules before adding work.")
         case .missingActivePayPeriod:
-            "Start a pay period before adding work."
+            String(localized: "Start a pay period before adding work.")
         case .activePayPeriodAlreadyExists:
-            "Finish the current pay period before starting another one."
+            String(localized: "Finish the current pay period before starting another one.")
         case .missingWorkInterval:
-            "That work interval no longer exists."
+            String(localized: "That work interval no longer exists.")
         case .workOutsideCurrentPayPeriod:
-            "This shift is outside the current pay period. Choose a date inside it, or correct the period dates in Settings."
+            String(
+                localized:
+                    "This shift is outside the current pay period. Choose a date inside it, or correct the period dates in Settings."
+            )
         case .invalidPayPeriod:
-            "Check the pay-period dates."
+            String(localized: "Check the pay-period dates.")
         case .paystubPeriodMismatch:
-            "The paystub's pay period does not match this work period, so nothing was compared. Check the dates printed on the paystub."
+            String(
+                localized:
+                    "The paystub's pay period does not match this work period, so nothing was compared. Check the dates printed on the paystub."
+            )
         case .calculationUnavailable:
-            "Expected pay could not be calculated with the current facts and rules."
+            String(
+                localized: "Expected pay could not be calculated with the current facts and rules.")
         case .persistenceFailed:
-            "LinePaycheck could not safely save this change. Your previous saved data is unchanged."
+            String(
+                localized:
+                    "LinePaycheck could not safely save this change. Your previous saved data is unchanged."
+            )
         }
     }
 }

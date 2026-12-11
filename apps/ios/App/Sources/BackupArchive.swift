@@ -321,33 +321,72 @@ enum BackupError: LocalizedError, Equatable {
         case .portableUnsupported(let reason):
             "This financial transfer cannot be completed: \(reason) No records were changed or exported."
         case .passwordRequired:
-            "This backup is password-protected. Enter its password to unlock it before reviewing or replacing data."
+            String(
+                localized:
+                    "This backup is password-protected. Enter its password to unlock it before reviewing or replacing data."
+            )
         case .passwordRejected:
-            "The password did not unlock this backup, or the file is damaged. No local data changed."
+            String(
+                localized:
+                    "The password did not unlock this backup, or the file is damaged. No local data changed."
+            )
         case .passwordPolicy:
-            "Use at least 12 characters and at most 1,024 UTF-8 bytes. Spaces are kept; passwords are not recoverable by LinePaycheck."
+            String(
+                localized:
+                    "Use at least 12 characters and at most 1,024 UTF-8 bytes. Spaces are kept; passwords are not recoverable by LinePaycheck."
+            )
         case .encryptionFailed:
-            "The password-protected backup could not be prepared. No file was exported; try again."
+            String(
+                localized:
+                    "The password-protected backup could not be prepared. No file was exported; try again."
+            )
         case .operationInProgress:
-            "A backup operation is already running."
+            String(localized: "A backup operation is already running.")
         case .tooLarge:
-            "This backup exceeds the supported size (64 MB total, 25 MB per original). No local data changed."
+            String(
+                localized:
+                    "This backup exceeds the supported size (64 MB total, 25 MB per original). No local data changed."
+            )
         case .invalidArchive:
-            "This is not a valid complete LinePaycheck backup. Older JSON-only exports cannot be restored here."
+            String(
+                localized:
+                    "This is not a valid complete LinePaycheck backup. Older JSON-only exports cannot be restored here."
+            )
         case .damagedArchive:
-            "This backup failed its integrity check. Choose another copy. No local data changed."
+            String(
+                localized:
+                    "This backup failed its integrity check. Choose another copy. No local data changed."
+            )
         case .newerVersion:
-            "This backup uses an unsupported version. Update LinePaycheck before restoring."
+            String(
+                localized:
+                    "This backup uses an unsupported version. Update LinePaycheck before restoring."
+            )
         case .missingEvidence:
-            "A referenced paystub original is missing or duplicated. A complete backup must include every retained original."
+            String(
+                localized:
+                    "A referenced paystub original is missing or duplicated. A complete backup must include every retained original."
+            )
         case .unavailableFile:
-            "The file could not be read. Download it in Files, check iCloud Drive and your connection, then retry."
+            String(
+                localized:
+                    "The file could not be read. Download it in Files, check iCloud Drive and your connection, then retry."
+            )
         case .currentDataUnreadable:
-            "The current data could not be read. Export the recovery file before replacing it with a backup."
+            String(
+                localized:
+                    "The current data could not be read. Export the recovery file before replacing it with a backup."
+            )
         case .restoreFailed:
-            "Restore did not complete. Your existing records are unchanged. Free device storage and retry."
+            String(
+                localized:
+                    "Restore did not complete. Your existing records are unchanged. Free device storage and retry."
+            )
         case .cleanupFailed:
-            "Restore did not complete. Existing records are unchanged, but temporary imported originals could not all be removed."
+            String(
+                localized:
+                    "Restore did not complete. Existing records are unchanged, but temporary imported originals could not all be removed."
+            )
         }
     }
 }

@@ -1,0 +1,47 @@
+{
+  "locale": "hr",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Je li plaća točna?",
+      "caption": "Usporedi platnu listu s odrađenim satima.",
+      "qualifier": "Ilustrativni podaci · Prva provjera besplatno · Pro za daljnje provjere"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Znaj plaću prije isplate",
+      "caption": "Bilježi smjene. Vidi očekivani bruto iznos.",
+      "qualifier": "Ilustrativni podaci"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Skeniraj. Pregledaj. Usporedi.",
+      "caption": "Iznose čita iPhone. Svaki potvrđuješ ti.",
+      "qualifier": "Ilustrativni podaci"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Moguće razlike u prekovremenom",
+      "caption": "Postavljena dvostruka satnica, redak po redak.",
+      "qualifier": "Ilustrativni podaci"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Svaki iznos objašnjen",
+      "caption": "Prati svaki redak do rada i platne liste.",
+      "qualifier": "Ilustrativni podaci"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Za složene obračune plaće",
+      "caption": "Minimum za poziv, dnevnice i pravila po datumu.",
+      "qualifier": "Ilustrativni podaci"
+    }
+  ]
+}

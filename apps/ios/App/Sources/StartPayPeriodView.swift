@@ -36,7 +36,10 @@ struct StartPayPeriodView: View {
                         .accessibilityIdentifier("pay-period.start")
                     if model.profile?.preferredCadence == .semimonthly {
                         Text(
-                            "Twice-monthly periods run from the 1st through the 15th, or the 16th through the last day. For other cutoffs, choose dates manually in your pay profile."
+                            String(
+                                localized:
+                                    "Twice-monthly periods run from the 1st through the 15th, or the 16th through the last day. For other cutoffs, choose dates manually in your pay profile."
+                            )
                         )
                         .font(.footnote)
                     }
@@ -45,7 +48,10 @@ struct StartPayPeriodView: View {
                     }
                 } footer: {
                     Text(
-                        "Choose the first day of your next pay period. Closed periods keep their dates and results."
+                        String(
+                            localized:
+                                "Choose the first day of your next pay period. Closed periods keep their dates and results."
+                        )
                     )
                 }
 

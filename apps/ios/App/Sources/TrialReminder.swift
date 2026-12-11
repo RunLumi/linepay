@@ -22,9 +22,12 @@ enum TrialReminder {
             let fire = reminderDate(trialEnds: trialEnds), fire > now.addingTimeInterval(60)
         else { return nil }
         let content = UNMutableNotificationContent()
-        content.title = "Your LinePaycheck Pro trial ends in \(leadDays) days"
+        content.title = String(localized: "Your LinePaycheck Pro trial ends in \(leadDays) days")
         content.body =
-            "Your annual plan (\(renewalPrice)) starts \(trialEnds.formatted(date: .abbreviated, time: .omitted)). To avoid being charged, cancel at least 24 hours before in Settings > your name > Subscriptions."
+            String(
+                localized:
+                    "Your annual plan (\(renewalPrice)) starts \(trialEnds.formatted(date: .abbreviated, time: .omitted)). To avoid being charged, cancel at least 24 hours before in Settings > your name > Subscriptions."
+            )
         let components = Calendar.current.dateComponents(
             [.year, .month, .day, .hour, .minute], from: fire)
         let request = UNNotificationRequest(

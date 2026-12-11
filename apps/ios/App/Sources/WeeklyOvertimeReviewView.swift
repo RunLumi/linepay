@@ -31,37 +31,52 @@ struct WeeklyOvertimeReviewView: View {
     }
 
     static func errorMessage(for error: any Error) -> String {
-        "Needs review: \(error.localizedDescription)"
+        String(localized: "Needs review: \(error.localizedDescription)")
     }
 
     var body: some View {
         List {
             Section {
                 Text(
-                    "Checks hours over 40 in one complete workweek, using the weekly regular rate. This is separate from the daily estimate on Pay and is not a state, CBA or nationwide legal determination."
+                    String(
+                        localized:
+                            "Checks hours over 40 in one complete workweek, using the weekly regular rate. This is separate from the daily estimate on Pay and is not a state, CBA or nationwide legal determination."
+                    )
                 ).font(.footnote)
                 DatePicker(
-                    "Workweek starts", selection: $weekStart,
+                    String(localized: "Workweek starts"), selection: $weekStart,
                     displayedComponents: [.date, .hourAndMinute])
                 LabeledContent("Payroll timezone", value: LinePayFormat.timeZoneName(zone))
                 LabeledContent("168-hour end (excluded)", value: boundaryEnd)
                 Text(
-                    "The initial date is a suggestion from your configured weekday. Review the actual start time against your employer's fixed recurring workweek. Its elapsed duration is 168 hours; local end time can shift across daylight saving. Do not use paycheck dates or change the week merely to move overtime hours."
+                    String(
+                        localized:
+                            "The initial date is a suggestion from your configured weekday. Review the actual start time against your employer's fixed recurring workweek. Its elapsed duration is 168 hours; local end time can shift across daylight saving. Do not use paycheck dates or change the week merely to move overtime hours."
+                    )
                 )
                 .font(.footnote)
                 ConfirmationCheckRow(
-                    "I confirmed this exact workweek boundary from my employer's schedule",
+                    String(
+                        localized:
+                            "I confirmed this exact workweek boundary from my employer's schedule"),
                     isOn: $workweekBoundaryConfirmed)
                 ConfirmationCheckRow(
-                    "Every shift in this workweek is logged", isOn: $completeWorkweek)
+                    String(localized: "Every shift in this workweek is logged"),
+                    isOn: $completeWorkweek)
                 Text(
-                    "Changing the week clears this unsaved review and payment rows. This review is not stored, added to Pay, or used to clear a paycheck's weekly-review warning."
+                    String(
+                        localized:
+                            "Changing the week clears this unsaved review and payment rows. This review is not stored, added to Pay, or used to clear a paycheck's weekly-review warning."
+                    )
                 )
                 .font(.footnote)
             }
             Section("Remuneration for this complete workweek") {
                 Text(
-                    "Enter the full straight-time wage amount earned under your reviewed rules for this week, including all its hours. Add every other cash payment separately. Do not enter net pay, YTD totals, employer fund contributions, or duplicate the base wages in another row. Clock records do not classify these payments automatically."
+                    String(
+                        localized:
+                            "Enter the full straight-time wage amount earned under your reviewed rules for this week, including all its hours. Add every other cash payment separately. Do not enter net pay, YTD totals, employer fund contributions, or duplicate the base wages in another row. Clock records do not classify these payments automatically."
+                    )
                 )
                 .font(.footnote)
                 VStack(alignment: .leading) {
@@ -89,7 +104,10 @@ struct WeeklyOvertimeReviewView: View {
                         .onChange(of: payment.kind) { _, _ in payment.credit = "" }
                         if payment.kind == WeeklyRemunerationKind.extraPremium.rawValue {
                             Text(
-                                "Enter only the extra premium above base wages already included in straight time. A full-rate overtime line is not the credit amount."
+                                String(
+                                    localized:
+                                        "Enter only the extra premium above base wages already included in straight time. A full-rate overtime line is not the credit amount."
+                                )
                             )
                             .font(.footnote)
                             Picker("Premium treatment", selection: $payment.credit) {
@@ -111,10 +129,16 @@ struct WeeklyOvertimeReviewView: View {
                 Button("Add other payment") { payments.append(WeeklyPaymentDraft()) }
                     .linePayRowAction()
                 ConfirmationCheckRow(
-                    "I reviewed every payment, inclusion/exclusion and credit classification for this week",
+                    String(
+                        localized:
+                            "I reviewed every payment, inclusion/exclusion and credit classification for this week"
+                    ),
                     isOn: $remunerationComplete)
                 Text(
-                    "An overtime label alone does not qualify a credit. Unknown treatment requires review. This restricted calculation does not determine state/CBA, alternative-method or other legal coverage."
+                    String(
+                        localized:
+                            "An overtime label alone does not qualify a credit. Unknown treatment requires review. This restricted calculation does not determine state/CBA, alternative-method or other legal coverage."
+                    )
                 )
                 .font(.footnote)
                 Button("Check this workweek") { calculate() }
@@ -127,23 +151,25 @@ struct WeeklyOvertimeReviewView: View {
             if let result {
                 Section("Result") {
                     LabeledContent(
-                        "Qualifying hours", value: LinePayFormat.hours(result.qualifyingHours))
+                        String(localized: "Qualifying hours"),
+                        value: LinePayFormat.hours(result.qualifyingHours))
                     LabeledContent(
-                        "Regular rate",
+                        String(localized: "Regular rate"),
                         value: result.regularRate.map(LinePayFormat.money) ?? "Unavailable")
                     LabeledContent(
-                        "Weekly overtime hours", value: LinePayFormat.hours(result.overtimeHours))
+                        String(localized: "Weekly overtime hours"),
+                        value: LinePayFormat.hours(result.overtimeHours))
                     LabeledContent(
-                        "Additional premium",
+                        String(localized: "Additional premium"),
                         value: LinePayFormat.money(result.remainingAdditionalPremium))
                     LabeledContent(
-                        "Reviewed includable remuneration",
+                        String(localized: "Reviewed includable remuneration"),
                         value: LinePayFormat.money(result.includableRemuneration))
                     LabeledContent(
-                        "Eligible extra-premium credit",
+                        String(localized: "Eligible extra-premium credit"),
                         value: LinePayFormat.money(result.eligibleExtraPremiumCredit))
                     LabeledContent(
-                        "Cash in this reviewed scope",
+                        String(localized: "Cash in this reviewed scope"),
                         value: LinePayFormat.money(result.expectedCash))
                     Text(result.explanation).font(.footnote)
                 }

@@ -92,13 +92,15 @@ struct AddWorkView: View {
     }
 
     /// The usual start time today, inside the period. When that would overlap a shift already
-    /// logged that day, suggest the next day instead, so a new entry never opens in conflict.
+    /// logged that day, prefer a later free day, then the latest earlier free day in the period.
+    /// If no eight-hour slot is available, keep the proposal for explicit review and validation.
     static func suggestedInterval(model: AppModel, now: Date) -> (start: Date, end: Date) {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: model.currentTimeZoneIdentifier) ?? .current
         let today = calendar.startOfDay(for: now)
-        let periodStart = model.activePeriod?.window.startDate ?? today
-        let periodEnd = model.activePeriod?.window.displayEndDate ?? today
+        let window = model.activePeriod?.window
+        let periodStart = window?.startDate ?? today
+        let periodEnd = window?.displayEndDate ?? today
         let hour = model.activePeriod?.agreement.regularSchedule.first?.start.hour ?? 7
         let minute = model.activePeriod?.agreement.regularSchedule.first?.start.minute ?? 0
         func interval(on day: Date) -> (start: Date, end: Date) {
@@ -106,20 +108,37 @@ struct AddWorkView: View {
                 calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day) ?? day
             return (start, start.addingTimeInterval(8 * 3_600))
         }
-        var day = calendar.startOfDay(for: min(max(today, periodStart), periodEnd))
+        let anchor = calendar.startOfDay(for: min(max(today, periodStart), periodEnd))
+        var day = anchor
         for _ in 0..<31 {
             let candidate = interval(on: day)
-            guard
-                model.conflictingWork(start: candidate.start, end: candidate.end, excluding: nil)
-                    != nil
-            else { return candidate }
+            if model.conflictingWork(start: candidate.start, end: candidate.end, excluding: nil)
+                == nil,
+                window?.contains(start: candidate.start, end: candidate.end) ?? true
+            {
+                return candidate
+            }
             guard let next = calendar.date(byAdding: .day, value: 1, to: day),
                 next <= periodEnd
             else { break }
             day = next
         }
-        // Every day is taken: keep today's suggestion and let the overlap warning explain it.
-        return interval(on: calendar.startOfDay(for: min(max(today, periodStart), periodEnd)))
+        var earlier = anchor
+        for _ in 0..<31 {
+            guard let previous = calendar.date(byAdding: .day, value: -1, to: earlier),
+                previous >= calendar.startOfDay(for: periodStart)
+            else { break }
+            earlier = previous
+            let candidate = interval(on: earlier)
+            if model.conflictingWork(start: candidate.start, end: candidate.end, excluding: nil)
+                == nil,
+                window?.contains(start: candidate.start, end: candidate.end) ?? true
+            {
+                return candidate
+            }
+        }
+        // No suitable slot: validation keeps this proposal from becoming overlapping work.
+        return interval(on: anchor)
     }
 
     private var conflict: WorkEntry? {
@@ -183,14 +202,17 @@ struct AddWorkView: View {
                 if resumesPendingWork {
                     Section {
                         Text(
-                            "Your work draft is saved on this device. Finish or discard it before starting a different entry."
+                            String(
+                                localized:
+                                    "Your work draft is saved on this device. Finish or discard it before starting a different entry."
+                            )
                         )
                         .font(.footnote)
                     }
                 }
 
                 Section {
-                    Button("Use a voice work draft") { voiceDraft = true }
+                    Button("Draft work from notes") { voiceDraft = true }
                         .linePayRowAction().accessibilityIdentifier("work.voice")
                 }
 
@@ -218,11 +240,17 @@ struct AddWorkView: View {
                     )
                     .accessibilityIdentifier("work.end")
                     Text(
-                        "An overnight shift ends on the next date. Changing one field does not move another."
+                        String(
+                            localized:
+                                "An overnight shift ends on the next date. Changing one field does not move another."
+                        )
                     ).font(.footnote)
                     if let window = model.activePeriod?.window {
                         Text(
-                            "This pay period: \(LinePayFormat.payPeriod(window, timeZoneIdentifier: model.currentTimeZoneIdentifier))"
+                            String(
+                                localized:
+                                    "This pay period: \(LinePayFormat.payPeriod(window, timeZoneIdentifier: model.currentTimeZoneIdentifier))"
+                            )
                         )
                         .font(.footnote).foregroundStyle(LinePayColor.textSecondary)
                     }
@@ -255,7 +283,8 @@ struct AddWorkView: View {
 
                 Section("Note") {
                     TextField(
-                        "Job site, ticket number, or reminder", text: $draft.note, axis: .vertical
+                        String(localized: "Job site, ticket number, or reminder"),
+                        text: $draft.note, axis: .vertical
                     )
                     .lineLimit(1...5)
                     .accessibilityIdentifier("work.note")
@@ -263,11 +292,13 @@ struct AddWorkView: View {
 
                 Section("Preview") {
                     LabeledContent(
-                        "Actual worked time", value: LinePayFormat.workDuration(worked))
+                        String(localized: "Actual worked time"),
+                        value: LinePayFormat.workDuration(worked))
                     if let change = wagesChange {
                         LabeledContent(
                             draft.editingEntryID == nil
-                                ? "Adds to expected wages" : "Changes expected wages by"
+                                ? String(localized: "Adds to expected wages")
+                                : String(localized: "Changes expected wages by")
                         ) {
                             Text(
                                 draft.editingEntryID == nil
@@ -279,17 +310,26 @@ struct AddWorkView: View {
                         .accessibilityIdentifier("work.wages-preview")
                     }
                     Text(
-                        "Payroll timezone: \(LinePayFormat.timeZoneName(model.currentTimeZoneIdentifier))"
+                        String(
+                            localized:
+                                "Payroll timezone: \(LinePayFormat.timeZoneName(model.currentTimeZoneIdentifier))"
+                        )
                     ).font(.footnote)
                     Text(
-                        "Guaranteed paid time is calculated separately, never added to your clock record."
+                        String(
+                            localized:
+                                "Guaranteed paid time is calculated separately, never added to your clock record."
+                        )
                     ).font(.footnote)
                 }
 
                 if let conflict {
                     Section {
                         Label(
-                            "Overlaps a logged shift: \(LinePayFormat.shiftTimes(conflict.interval)). Change the start or end time.",
+                            String(
+                                localized:
+                                    "Overlaps a logged shift: \(LinePayFormat.shiftTimes(conflict.interval)). Change the start or end time."
+                            ),
                             systemImage: "exclamationmark.triangle"
                         )
                         .foregroundStyle(LinePayColor.review)
@@ -334,16 +374,24 @@ struct AddWorkView: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("work.error")
                     }
-                    Button(draft.editingEntryID != nil ? "Save changes" : "Save work") { save() }
-                        .buttonStyle(LinePayPrimaryButtonStyle())
-                        .disabled(
-                            conflict != nil || draft.end <= draft.start || newCalloutNeedsDecision
-                                || legacyCalloutNeedsReview
-                        )
-                        .accessibilityIdentifier("work.save")
+                    Button(
+                        draft.editingEntryID != nil
+                            ? String(localized: "Save changes")
+                            : String(localized: "Save work")
+                    ) { save() }
+                    .buttonStyle(LinePayPrimaryButtonStyle())
+                    .disabled(
+                        conflict != nil || draft.end <= draft.start || newCalloutNeedsDecision
+                            || legacyCalloutNeedsReview
+                    )
+                    .accessibilityIdentifier("work.save")
                 }
             }
-            .navigationTitle(draft.editingEntryID != nil ? "Edit work" : "Add work")
+            .navigationTitle(
+                draft.editingEntryID != nil
+                    ? String(localized: "Edit work")
+                    : String(localized: "Add work")
+            )
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -363,7 +411,8 @@ struct AddWorkView: View {
         .onChange(of: draft) { _, value in
             guard !isClosing else { return }
             do { try model.saveWorkDraft(value) } catch {
-                errorMessage = "Draft could not be saved. Your earlier records are unchanged."
+                errorMessage = String(
+                    localized: "Draft could not be saved. Your earlier records are unchanged.")
             }
         }
         .onChange(of: draft.kind) { _, _ in
@@ -400,7 +449,8 @@ struct AddWorkView: View {
             }
         }
         .confirmationDialog(
-            "Keep your changes?", isPresented: $cancelConfirmation, titleVisibility: .visible
+            String(localized: "Keep your changes?"), isPresented: $cancelConfirmation,
+            titleVisibility: .visible
         ) {
             Button("Keep as draft") {
                 do {
@@ -429,7 +479,7 @@ struct AddWorkView: View {
             Text("A draft stays on this iPhone so you can finish it later.")
         }
         .confirmationDialog(
-            "Discard this unfinished entry?", isPresented: $discardConfirmation,
+            String(localized: "Discard this unfinished entry?"), isPresented: $discardConfirmation,
             titleVisibility: .visible
         ) {
             Button("Discard draft", role: .destructive) {
@@ -450,12 +500,15 @@ struct AddWorkView: View {
         Section("Callout event") {
             if legacyCalloutNeedsReview {
                 Label(
-                    "This older callout has no confirmed event identity.",
+                    String(localized: "This older callout has no confirmed event identity."),
                     systemImage: "exclamationmark.triangle"
                 )
                 .foregroundStyle(LinePayColor.review)
                 Text(
-                    "Do not let LinePaycheck guess whether older rows were one call or several. Confirm this row as one event, or merge it with an adjacent segment only when you know they were the same physical callout."
+                    String(
+                        localized:
+                            "Do not let LinePaycheck guess whether older rows were one call or several. Confirm this row as one event, or merge it with an adjacent segment only when you know they were the same physical callout."
+                    )
                 )
                 .font(.footnote)
                 Button("Confirm this row is one callout event") {
@@ -468,23 +521,33 @@ struct AddWorkView: View {
             if draft.editingEntryID == nil {
                 if adjacentCallouts.isEmpty {
                     Text(
-                        "One Callout entry represents one physical callout event. If later work is part of this same call, extend this entry instead of adding another event."
+                        String(
+                            localized:
+                                "One Callout entry represents one physical callout event. If later work is part of this same call, extend this entry instead of adding another event."
+                        )
                     )
                     .font(.footnote)
                 } else {
                     Label(
                         adjacentCallouts.count == 1
-                            ? "This segment touches an existing callout."
-                            : "This segment touches more than one existing callout.",
+                            ? String(localized: "This segment touches an existing callout.")
+                            : String(
+                                localized: "This segment touches more than one existing callout."),
                         systemImage: "link"
                     )
                     Text(
-                        "If this is continued work from the same physical call, merge it into the matching callout. If a new triggering call happened, explicitly confirm that it is separate."
+                        String(
+                            localized:
+                                "If this is continued work from the same physical call, merge it into the matching callout. If a new triggering call happened, explicitly confirm that it is separate."
+                        )
                     )
                     .font(.footnote)
                     ForEach(adjacentCallouts) { callout in
                         Button(
-                            "Continue existing callout · \(LinePayFormat.workDateRange(callout.interval))"
+                            String(
+                                localized:
+                                    "Continue existing callout · \(LinePayFormat.workDateRange(callout.interval))"
+                            )
                         ) {
                             mergeDraftInto(callout)
                         }
@@ -492,19 +555,25 @@ struct AddWorkView: View {
                         .accessibilityIdentifier("work.callout-continue")
                     }
                     Toggle(
-                        "This is a separate callout",
+                        String(localized: "This is a separate callout"),
                         isOn: $separateAdjacentCalloutConfirmed
                     )
                     .accessibilityIdentifier("work.callout-separate")
                 }
             } else {
                 Text(
-                    "Keep one physical callout as one row in this version of LinePaycheck. If this row was split from an adjacent segment of the same call, merge them below."
+                    String(
+                        localized:
+                            "Keep one physical callout as one row in this version of LinePaycheck. If this row was split from an adjacent segment of the same call, merge them below."
+                    )
                 )
                 .font(.footnote)
                 ForEach(adjacentCallouts) { callout in
                     Button(
-                        "Merge adjacent callout · \(LinePayFormat.workDateRange(callout.interval))"
+                        String(
+                            localized:
+                                "Merge adjacent callout · \(LinePayFormat.workDateRange(callout.interval))"
+                        )
                     ) {
                         mergeSavedCallout(with: callout)
                     }
@@ -514,7 +583,10 @@ struct AddWorkView: View {
             }
 
             Text(
-                "Callout grouping does not create a pay rule. If your confirmed rules include a minimum, that minimum is evaluated once per physical callout event; actual worked time stays unchanged."
+                String(
+                    localized:
+                        "Callout grouping does not create a pay rule. If your confirmed rules include a minimum, that minimum is evaluated once per physical callout event; actual worked time stays unchanged."
+                )
             )
             .font(.footnote)
         }
@@ -587,7 +659,7 @@ struct AddWorkView: View {
         guard let currentID = draft.editingEntryID,
             model.workEntries.contains(where: { $0.id == currentID })
         else {
-            errorMessage = "The callout being edited is no longer available."
+            errorMessage = String(localized: "The callout being edited is no longer available.")
             return
         }
         do {
@@ -603,7 +675,8 @@ struct AddWorkView: View {
             guard let undo = model.deleteWork(id: adjacent.id) else {
                 isClosing = false
                 errorMessage =
-                    model.lastPersistenceError ?? "The adjacent callout could not be merged."
+                    model.lastPersistenceError
+                    ?? String(localized: "The adjacent callout could not be merged.")
                 return
             }
             do {
@@ -614,11 +687,17 @@ struct AddWorkView: View {
                     try model.restoreWork(undo)
                     isClosing = false
                     errorMessage =
-                        "The merge was not saved. The adjacent callout was restored and your edits remain in this draft. \(error.localizedDescription)"
+                        String(
+                            localized:
+                                "The merge was not saved. The adjacent callout was restored and your edits remain in this draft. \(error.localizedDescription)"
+                        )
                 } catch let restoreError {
                     isClosing = false
                     errorMessage =
-                        "The merge failed and the adjacent row could not be restored automatically. Preserve your records and contact support. \(restoreError.localizedDescription)"
+                        String(
+                            localized:
+                                "The merge failed and the adjacent row could not be restored automatically. Preserve your records and contact support. \(restoreError.localizedDescription)"
+                        )
                 }
             }
         } catch {

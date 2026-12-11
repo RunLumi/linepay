@@ -1,0 +1,47 @@
+{
+  "locale": "ja",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "その給料、合ってる？",
+      "caption": "給与明細と働いた時間を照らし合わせよう。",
+      "qualifier": "表示はサンプルデータです · 初回の給与チェックは無料 · 2回目以降はPro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "給料日の前に、見込み額を",
+      "caption": "シフトを記録。見込みの総支給額がわかる。",
+      "qualifier": "表示はサンプルデータです"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "スキャン。確認。比較。",
+      "caption": "明細の数字はiPhoneで読み取り。確認はあなた。",
+      "qualifier": "表示はサンプルデータです"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "残業の差額、見つかるかも",
+      "caption": "設定した倍率を、行ごとにチェック。",
+      "qualifier": "表示はサンプルデータです"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "すべての数字に根拠を",
+      "caption": "各行を勤務記録と明細にたどれます。",
+      "qualifier": "表示はサンプルデータです"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "複雑な給与にも対応",
+      "caption": "呼び出し最低保証、日当、日付別ルールに。",
+      "qualifier": "表示はサンプルデータです"
+    }
+  ]
+}

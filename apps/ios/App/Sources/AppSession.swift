@@ -156,16 +156,24 @@ final class AppSession {
         revision = UUID()
         if model.persistenceIssue != nil {
             restoreNotice =
-                "The restored file was saved but could not be reopened. Use Data recovery."
+                String(
+                    localized:
+                        "The restored file was saved but could not be reopened. Use Data recovery.")
         } else if cleanupFailed || wasUnreadable {
             restoreNotice =
-                "Backup restored. Some previous original files may remain on this iPhone. "
-                + "Retry original cleanup from Settings > Privacy and local data. "
-                + "Your iCloud backup was not changed."
+                String(
+                    localized:
+                        "Backup restored. Some previous original files may remain on this iPhone. ")
+                + String(
+                    localized: "Retry original cleanup from Settings > Privacy and local data. ")
+                + String(localized: "Your iCloud backup was not changed.")
         } else {
             restoreNotice =
-                "Backup restored, including retained paystub originals. "
-                + "Your App Store subscription is unchanged. Your iCloud backup was not changed."
+                String(localized: "Backup restored, including retained paystub originals. ")
+                + String(
+                    localized:
+                        "Your App Store subscription is unchanged. Your iCloud backup was not changed."
+                )
         }
     }
 

@@ -1,0 +1,47 @@
+{
+  "locale": "te-IN",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "మీ జీతం సరిగ్గా ఉందా?",
+      "caption": "పే-స్లిప్‌ను మీరు పనిచేసిన గంటలతో పోల్చండి.",
+      "qualifier": "ఉదాహరణ డేటా · మొదటి పే-స్లిప్ తనిఖీ ఉచితం · తదుపరి తనిఖీలకు Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "జీతానికి ముందే తెలుసుకోండి",
+      "caption": "షిఫ్ట్‌లు నమోదు చేయండి, అంచనా స్థూల జీతం చూడండి.",
+      "qualifier": "ఉదాహరణ డేటా"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "స్కాన్. సమీక్ష. పోలిక.",
+      "caption": "అంకెలు iPhoneలో చదువుతాం. ధృవీకరణ మీదే.",
+      "qualifier": "ఉదాహరణ డేటా"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "ఓవర్‌టైమ్‌లో సాధ్యమైన తేడాలు",
+      "caption": "సెట్ చేసిన రెట్టింపు రేటు, ప్రతి వరుసా తనిఖీ.",
+      "qualifier": "ఉదాహరణ డేటా"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "ప్రతి అంకెకు వివరణ",
+      "caption": "ప్రతి వరుసను పనికి, పే-స్లిప్‌కు అనుసంధానించండి.",
+      "qualifier": "ఉదాహరణ డేటా"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "సంక్లిష్ట జీతాల కోసం",
+      "caption": "కాల్-అవుట్ కనీసం, రోజువారీ భత్యం, తేదీ నియమాలు.",
+      "qualifier": "ఉదాహరణ డేటా"
+    }
+  ]
+}

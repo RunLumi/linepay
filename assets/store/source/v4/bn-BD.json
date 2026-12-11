@@ -1,0 +1,47 @@
+{
+  "locale": "bn-BD",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "আপনার বেতন কি ঠিক আছে?",
+      "caption": "পে-স্লিপের সাথে কাজের ঘণ্টা মিলিয়ে দেখুন।",
+      "qualifier": "উদাহরণমূলক তথ্য · প্রথম পে-স্লিপ যাচাই বিনামূল্যে · পরবর্তী যাচাইয়ের জন্য Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "বেতনের আগেই জানুন",
+      "caption": "শিফট লিখুন, সম্ভাব্য মোট বেতন দেখুন।",
+      "qualifier": "উদাহরণমূলক তথ্য"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "স্ক্যান। যাচাই। তুলনা।",
+      "caption": "সংখ্যা iPhone-এ পড়া হয়। নিশ্চিত করেন আপনি।",
+      "qualifier": "উদাহরণমূলক তথ্য"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "ওভারটাইমে সম্ভাব্য ফাঁক",
+      "caption": "ঠিক করা দ্বিগুণ হার, প্রতি লাইনে যাচাই।",
+      "qualifier": "উদাহরণমূলক তথ্য"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "প্রতিটি সংখ্যার ব্যাখ্যা",
+      "caption": "প্রতিটি লাইন কাজ ও পে-স্লিপের সাথে মিলিয়ে দেখুন।",
+      "qualifier": "উদাহরণমূলক তথ্য"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "জটিল বেতনের জন্য তৈরি",
+      "caption": "কল-আউট সর্বনিম্ন, দৈনিক ভাতা ও তারিখভিত্তিক নিয়ম।",
+      "qualifier": "উদাহরণমূলক তথ্য"
+    }
+  ]
+}

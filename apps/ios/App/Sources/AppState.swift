@@ -39,10 +39,10 @@ enum PayPeriodCadence: String, Codable, CaseIterable, Hashable, Sendable, Identi
 
     var title: String {
         switch self {
-        case .weekly: "Weekly"
-        case .biweekly: "Every 2 weeks"
-        case .semimonthly: "Twice monthly (1–15, 16–end)"
-        case .manual: "Choose dates manually"
+        case .weekly: String(localized: "Weekly")
+        case .biweekly: String(localized: "Every 2 weeks")
+        case .semimonthly: String(localized: "Twice monthly (1–15, 16–end)")
+        case .manual: String(localized: "Choose dates manually")
         }
     }
 }
@@ -431,13 +431,14 @@ enum AuditDisplayStatus: Hashable, Sendable {
     /// a difference is possible, never proven; missing or incompatible inputs are never "correct".
     var title: String {
         switch self {
-        case .notAudited: "Not compared yet"
-        case .matches: "No difference within compared items"
-        case .grossMatches: "No difference within compared items: gross total only"
-        case .notComparable: "Unable to verify"
-        case .possibleShortfall: "Possible difference: paystub is lower"
-        case .possibleOverpayment: "Possible difference: paystub is higher"
-        case .needsReview: "Needs review"
+        case .notAudited: String(localized: "Not compared yet")
+        case .matches: String(localized: "No difference within compared items")
+        case .grossMatches:
+            String(localized: "No difference within compared items: gross total only")
+        case .notComparable: String(localized: "Unable to verify")
+        case .possibleShortfall: String(localized: "Possible difference: paystub is lower")
+        case .possibleOverpayment: String(localized: "Possible difference: paystub is higher")
+        case .needsReview: String(localized: "Needs review")
         }
     }
 
@@ -474,7 +475,8 @@ struct AuditFinding: Identifiable, Hashable, Sendable {
                 expected: Money(amount: item.expected, currencyCode: item.currencyCode),
                 paid: Money(amount: item.paid, currencyCode: item.currencyCode),
                 difference: Money(amount: item.difference, currencyCode: item.currencyCode),
-                explanation: "Compared using the paystub layout and gross basis you confirmed."
+                explanation: String(
+                    localized: "Compared using the paystub layout and gross basis you confirmed.")
             )
         }
     }
