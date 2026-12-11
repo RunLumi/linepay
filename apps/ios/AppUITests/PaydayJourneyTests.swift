@@ -446,6 +446,49 @@ final class PaydayJourneyTests: XCTestCase {
         capture("store-v3-06-advanced-rules")
     }
 
+    /// Paced walkthrough for App Store preview videos. The host records the Simulator screen; this test
+    /// attaches wall-clock marks so the recording can be trimmed to exactly the scripted span.
+    func testV4LocalizedAppPreviewWalkthrough() throws {
+        let environment = ProcessInfo.processInfo.environment
+        try XCTSkipUnless(
+            environment["LINEPAY_STORE_CAPTURE"] == "preview",
+            "Preview walkthroughs run only on request")
+        let language = environment["LINEPAY_STORE_LANG"] ?? "en"
+        let languageCode = language.split(separator: "-").first.map(String.init) ?? language
+        launch(scenario: "store-week-sourced", language: language, locale: languageCode + "_US")
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10))
+        settle()
+        let start = Date().timeIntervalSince1970
+        hold(3.0)
+        tabAt(1)
+        hold(2.0)
+        tap("pay.open-audit")
+        XCTAssertTrue(
+            app.descendants(matching: .any)["audit.difference"].firstMatch
+                .waitForExistence(timeout: 10))
+        hold(3.5)
+        dragContent(upBy: 0.55)
+        dragContent(upBy: 0.48)
+        let doubleTime = app.buttons["audit.line.doubleTimePay"].firstMatch
+        XCTAssertTrue(doubleTime.waitForExistence(timeout: 5))
+        hold(2.5)
+        if !doubleTime.isHittable { scrollTo(doubleTime) }
+        doubleTime.tap()
+        XCTAssertTrue(
+            app.descendants(matching: .any)["audit.line-scope"].firstMatch
+                .waitForExistence(timeout: 10))
+        hold(3.5)
+        let end = Date().timeIntervalSince1970
+        let mark = XCTAttachment(string: "\(start) \(end)")
+        mark.name = "preview-mark"
+        mark.lifetime = .keepAlways
+        add(mark)
+    }
+
+    private func hold(_ seconds: TimeInterval) {
+        _ = XCTWaiter.wait(for: [XCTestExpectation(description: "hold")], timeout: seconds)
+    }
+
     func testCurrentAuditCanOpenItsCorrectionWithoutLosingNavigation() throws {
         launch(scenario: "matches")
         tab("Pay")

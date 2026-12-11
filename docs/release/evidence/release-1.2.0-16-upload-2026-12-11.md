@@ -41,9 +41,10 @@ or physical-device acceptance.
 | Localizations | 50 version + 50 app-info localizations; name, subtitle, description, keywords, promotional text and What's New independently read back equal to `assets/store/metadata/ios/1.2.0/*.json` |
 | URLs | Privacy `https://linepaycheck.com/privacy`, support `https://linepaycheck.com/support`, marketing `https://linepaycheck.com` |
 | Screenshots | 300 (6 × 50 locales), `APP_IPHONE_67`, 1320 × 2868 RGB, all **COMPLETE**, explicit order saved and read back |
+| App Previews | 50 (one per locale), `IPHONE_67`, 886 × 1920, 30 fps H.264 with silent stereo AAC, 27.8–29.5 s, poster frame 00:00:08:00, all **COMPLETE**. Real Simulator footage of `testV4LocalizedAppPreviewWalkthrough` (Today → Pay → Paycheck result → line differences → double-time evidence) in each of the 34 app languages, recorded and encoded by `scripts/capture-app-previews.sh`; store-only locales use the English recording. Checksums: [`release-1.2.0-16-app-previews.sha256`](release-1.2.0-16-app-previews.sha256) |
 | Creative | Asset Library images `27000019-5d76-87cc-8009-22892eaf235d` (product page header, 3840 × 1646) and `11800019-5d76-87cc-801d-db023b601343` (search results, 1920 × 1280), placed on all 50 version localizations (`DEFAULT_PROFILE`) |
 
-Apple caps App Store metadata at 50 languages; all 50 are populated. The first metadata pass created each
+Apple caps App Store metadata at 50 languages ([Apple, March 2026](https://developer.apple.com/news/?id=97t4mt64): 11 added for a total of 50; the account's API offered no other locale); all 50 are populated. The first metadata pass created each
 app-info localization, which auto-created its version localization, so 49 version-localization POSTs returned
 409 and were then applied as PATCHes; no other write failed.
 
@@ -62,5 +63,4 @@ No private key was copied.
 - Some text still shows in English inside translated UIs: payroll-domain scope notes (the domain package stays
   locale-independent by rule), PDF report text, and a few pluralized counts.
 - 16 store-only locales (Indic languages, Urdu, Slovenian, Bengali and others) show English app captures under localized captions.
-- App Preview videos were not produced.
 - Remaining owner step: submit 1.2.0 for review, then release manually after approval.
