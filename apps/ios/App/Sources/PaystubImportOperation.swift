@@ -16,8 +16,8 @@ struct PaystubImportOperation: Equatable, Sendable {
     var message: String {
         switch phase {
         case .idle: ""
-        case .loading: "Preparing paystub input. Not saved yet."
-        case .readingSavedOriginal: "Reading on this iPhone. Original saved."
+        case .loading: String(localized: "Preparing paystub input. Not saved yet.")
+        case .readingSavedOriginal: String(localized: "Reading on this iPhone. Original saved.")
         }
     }
 

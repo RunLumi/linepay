@@ -1,0 +1,47 @@
+{
+  "locale": "kn-IN",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "ನಿಮ್ಮ ಸಂಬಳ ಸರಿಯಾಗಿದೆಯೇ?",
+      "caption": "ಪೇಸ್ಲಿಪ್ ಅನ್ನು ನಿಮ್ಮ ಕೆಲಸದ ಗಂಟೆಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ.",
+      "qualifier": "ಉದಾಹರಣೆ ಡೇಟಾ · ಮೊದಲ ಪೇಸ್ಲಿಪ್ ಪರಿಶೀಲನೆ ಉಚಿತ · ಮುಂದಿನ ಪರಿಶೀಲನೆಗಳಿಗೆ Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "ಸಂಬಳಕ್ಕೂ ಮುನ್ನ ತಿಳಿಯಿರಿ",
+      "caption": "ಶಿಫ್ಟ್ ದಾಖಲಿಸಿ, ನಿರೀಕ್ಷಿತ ಒಟ್ಟು ವೇತನ ನೋಡಿ.",
+      "qualifier": "ಉದಾಹರಣೆ ಡೇಟಾ"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "ಸ್ಕ್ಯಾನ್. ಪರಿಶೀಲನೆ. ಹೋಲಿಕೆ.",
+      "caption": "ಅಂಕಿಗಳು iPhone ನಲ್ಲಿ ಓದಲ್ಪಡುತ್ತವೆ. ದೃಢೀಕರಣ ನಿಮ್ಮದು.",
+      "qualifier": "ಉದಾಹರಣೆ ಡೇಟಾ"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "ಓವರ್‌ಟೈಮ್ ವ್ಯತ್ಯಾಸ ಸಾಧ್ಯತೆ",
+      "caption": "ಹೊಂದಿಸಿದ ದುಪ್ಪಟ್ಟು ದರ, ಪ್ರತಿ ಸಾಲಿನ ಪರಿಶೀಲನೆ.",
+      "qualifier": "ಉದಾಹರಣೆ ಡೇಟಾ"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "ಪ್ರತಿ ಅಂಕಿಯ ವಿವರಣೆ",
+      "caption": "ಪ್ರತಿ ಸಾಲನ್ನು ಕೆಲಸ ಮತ್ತು ಪೇಸ್ಲಿಪ್‌ಗೆ ಜೋಡಿಸಿ.",
+      "qualifier": "ಉದಾಹರಣೆ ಡೇಟಾ"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "ಸಂಕೀರ್ಣ ವೇತನಕ್ಕಾಗಿ ರೂಪಿತ",
+      "caption": "ಕಾಲ್‌ಔಟ್ ಕನಿಷ್ಠ, ದೈನಂದಿನ ಭತ್ಯೆ, ದಿನಾಂಕ ನಿಯಮಗಳು.",
+      "qualifier": "ಉದಾಹರಣೆ ಡೇಟಾ"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Use your built-in image generation tool (not an API script) to create THREE separate square 1024x1024 iOS app icon candidates for "Paycheck Audit", an iPhone app that lets hourly workers compare the pay they expected for the hours they worked with their actual paystub and spot possible differences. Save them as originals/icon-a.png, originals/icon-b.png, originals/icon-c.png in the current directory.
+
+Requirements for every icon:
+- Full-bleed square artwork, NO rounded corners, NO transparency, NO text, letters, numbers other than a single dollar sign glyph if used, NO device frames, NO drop-shadowed squircle mockup.
+- Bold, simple silhouette that is instantly readable at 60x60 pixels in App Store search results. One central symbol, generous padding, max 3 colors plus white.
+- Premium modern iOS-icon look with subtle depth (soft gradient, gentle highlight), not flat clip-art, not photorealistic.
+- Palette anchored on deep teal/oxide green (#0E746C to #0A4F49) with warm porcelain white (#F4F1E8) and a small accent of warm copper (#E48A59) or bright mint (#55C9BE).
+Concepts:
+A) A paystub/receipt shape with a large magnifying glass whose lens reveals a bold dollar sign — "audit your paycheck".
+B) A paycheck stub with a bold check mark integrated into a dollar sign, on a rich teal gradient.
+C) Two stacked horizontal bars of slightly different lengths (expected vs paid) with a small copper gap highlight, inside a clean paystub card on teal — "spot the difference".
+After generating, list the saved file paths and their pixel dimensions.

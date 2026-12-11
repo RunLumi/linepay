@@ -29,7 +29,10 @@ struct BenefitStatementOriginalView: View {
                 ContentUnavailableView(
                     "Original not retained", systemImage: "doc",
                     description: Text(
-                        "Saved observations and comparisons remain. A file created or shared elsewhere is separate from the original retained here."
+                        String(
+                            localized:
+                                "Saved observations and comparisons remain. A file created or shared elsewhere is separate from the original retained here."
+                        )
                     ))
             } else if let checkedURL {
                 VStack(spacing: 0) {
@@ -43,7 +46,10 @@ struct BenefitStatementOriginalView: View {
                 ContentUnavailableView(
                     "Original unavailable or changed", systemImage: "doc.badge.exclamationmark",
                     description: Text(
-                        "The retained PDF could not be checked against this statement's recorded fingerprint. Keep your records and review the source manually."
+                        String(
+                            localized:
+                                "The retained PDF could not be checked against this statement's recorded fingerprint. Keep your records and review the source manually."
+                        )
                     ))
             } else {
                 ProgressView("Checking retained original")

@@ -1,0 +1,47 @@
+{
+  "locale": "ru",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Зарплата посчитана верно?",
+      "caption": "Сверьте расчётный листок с отработанными часами.",
+      "qualifier": "Условные данные · Первая проверка бесплатно · Дальнейшие проверки — в Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Знайте зарплату заранее",
+      "caption": "Вносите смены и смотрите ожидаемую сумму брутто.",
+      "qualifier": "Условные данные"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Скан. Проверка. Сверка.",
+      "caption": "Цифры листка читаются на iPhone. Вы подтверждаете каждую.",
+      "qualifier": "Условные данные"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Расхождения в сверхурочных?",
+      "caption": "Двойная ставка из настроек, проверка строка за строкой.",
+      "qualifier": "Условные данные"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Каждая цифра с пояснением",
+      "caption": "Прослеживайте каждую строку до смен и листка.",
+      "qualifier": "Условные данные"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Для сложных систем оплаты",
+      "caption": "Минимумы за вызов, суточные и правила по датам.",
+      "qualifier": "Условные данные"
+    }
+  ]
+}

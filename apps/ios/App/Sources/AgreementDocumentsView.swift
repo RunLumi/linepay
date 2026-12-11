@@ -15,7 +15,10 @@ struct AgreementDocumentsView: View {
         List {
             Section {
                 Text(
-                    "Import an agreement PDF to find candidate pay rules with page citations. Everything is read on this device. No rule becomes active until you review and save it in the rule editor."
+                    String(
+                        localized:
+                            "Import an agreement PDF to find candidate pay rules with page citations. Everything is read on this device. No rule becomes active until you review and save it in the rule editor."
+                    )
                 )
                 Button("Choose agreement PDF") { importing = true }
                     .linePayRowAction().disabled(isReadingFile)
@@ -37,14 +40,16 @@ struct AgreementDocumentsView: View {
                             Text(document.filename).font(.headline)
                             Text(
                                 document.candidates.map {
-                                    "\($0.count) candidate clauses · review required"
+                                    String(
+                                        localized: "\($0.count) candidate clauses · review required"
+                                    )
                                 }
-                                    ?? "Original saved · reading not completed"
+                                    ?? String(localized: "Original saved · reading not completed")
                             )
                             .font(.subheadline).foregroundStyle(LinePayColor.textSecondary)
                             if document.evidence == nil {
                                 Label(
-                                    "Original not retained",
+                                    String(localized: "Original not retained"),
                                     systemImage: "doc.badge.exclamationmark"
                                 )
                                 .font(.caption)
@@ -67,7 +72,10 @@ struct AgreementDocumentsView: View {
             guard case .success(let url) = result else {
                 if case .failure = result {
                     errorMessage =
-                        "The file could not be selected. Your saved originals are unchanged."
+                        String(
+                            localized:
+                                "The file could not be selected. Your saved originals are unchanged."
+                        )
                 }
                 return
             }
@@ -96,5 +104,8 @@ func agreementImportMessage(_ error: any Error) -> String {
         return error.localizedDescription
     }
     return
-        "This document could not be read or saved safely. Existing records and retained originals are unchanged. Retry or use confirmed rules manually."
+        String(
+            localized:
+                "This document could not be read or saved safely. Existing records and retained originals are unchanged. Retry or use confirmed rules manually."
+        )
 }

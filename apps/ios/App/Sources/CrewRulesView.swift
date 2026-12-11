@@ -6,7 +6,7 @@ struct CrewRulesView: View {
     let model: AppModel
     var onPrepared: (() -> Void)? = nil
     @FocusState private var focusedField: String?
-    @State private var title = "Shared pay rules"
+    @State private var title = String(localized: "Shared pay rules")
     @State private var revision = "1"
     @State private var includeAmounts = false
     @State private var rightsConfirmed = false
@@ -42,7 +42,10 @@ struct CrewRulesView: View {
         Form {
             Section {
                 Text(
-                    "Exchange selected rules without copying work, paycheck history or original documents. A worker-provided draft is not an official agreement or a verified source."
+                    String(
+                        localized:
+                            "Exchange selected rules without copying work, paycheck history or original documents. A worker-provided draft is not an official agreement or a verified source."
+                    )
                 )
             }
             if model.profile != nil { exportSection }
@@ -51,7 +54,10 @@ struct CrewRulesView: View {
                     .linePayRowAction().disabled(reading)
                     .accessibilityIdentifier("crew-rules.choose-file")
                 Text(
-                    "Select a .linepayrules file, up to 64 KB. Opening it does not change your rules or work history."
+                    String(
+                        localized:
+                            "Select a .linepayrules file, up to 64 KB. Opening it does not change your rules or work history."
+                    )
                 )
                 .font(.footnote)
                 if reading { ProgressView("Reading selected draft") }
@@ -66,14 +72,23 @@ struct CrewRulesView: View {
                             VStack(alignment: .leading, spacing: 5) {
                                 Text(packet.title).font(.headline)
                                 Text(
-                                    "Draft revision \(packet.revision) · confirmed for \(LinePayFormat.timeZoneName(origin.timeZoneIdentifier))"
+                                    String(
+                                        localized:
+                                            "Draft revision \(packet.revision) · confirmed for \(LinePayFormat.timeZoneName(origin.timeZoneIdentifier))"
+                                    )
                                 )
                                 Text(
-                                    "Worker-confirmed rate: \(LinePayFormat.money(origin.adoption.hourlyRate))/hour"
+                                    String(
+                                        localized:
+                                            "Worker-confirmed rate: \(LinePayFormat.money(origin.adoption.hourlyRate))/hour"
+                                    )
                                 )
                                 .monospacedDigit()
                                 Text(
-                                    "Original draft and recipient choices retained locally. This reference is not source approval."
+                                    String(
+                                        localized:
+                                            "Original draft and recipient choices retained locally. This reference is not source approval."
+                                    )
                                 )
                                 .font(.footnote)
                             }
@@ -98,16 +113,22 @@ struct CrewRulesView: View {
         .sheet(isPresented: $showingSetup) { PayProfileSetupView(model: model) }
         .fileExporter(
             isPresented: $exporting, item: prepared, contentTypes: [.linePayCrewRules],
-            defaultFilename: exportPacket.map { "Crew rules-\($0.templateID.uuidString.prefix(8))" }
-                ?? "Crew rules"
+            defaultFilename: exportPacket.map {
+                String(localized: "Crew rules-\($0.templateID.uuidString.prefix(8))")
+            }
+                ?? String(localized: "Crew rules")
         ) { result in
             messageArea = .exportFile
             switch result {
             case .success:
                 message =
-                    "Saved to the selected location. Confirm any cloud upload in Files. Copies you save or send elsewhere remain under your control."
+                    String(
+                        localized:
+                            "Saved to the selected location. Confirm any cloud upload in Files. Copies you save or send elsewhere remain under your control."
+                    )
             case .failure:
-                message = "The draft was not saved. Check the selected destination and retry."
+                message = String(
+                    localized: "The draft was not saved. Check the selected destination and retry.")
             }
         }
         .fileImporter(
@@ -117,7 +138,10 @@ struct CrewRulesView: View {
             message = nil
             guard case .success(let url) = result else {
                 message =
-                    "The file could not be selected. Saved rules and history are unchanged. Retry from Files."
+                    String(
+                        localized:
+                            "The file could not be selected. Saved rules and history are unchanged. Retry from Files."
+                    )
                 return
             }
             task?.cancel()
@@ -139,13 +163,19 @@ struct CrewRulesView: View {
                     replaceDraft = false
                     messageArea = .inspectDraft
                     message =
-                        "Draft inspected. No pay rules or work records changed. Enter and confirm your own amounts."
+                        String(
+                            localized:
+                                "Draft inspected. No pay rules or work records changed. Enter and confirm your own amounts."
+                        )
                 } catch is CancellationError {
                     return
                 } catch {
                     messageArea = .inspectDraft
                     message =
-                        "This draft could not be read safely. Saved rules and history are unchanged. Use a supported rule draft or enter confirmed rules manually."
+                        String(
+                            localized:
+                                "This draft could not be read safely. Saved rules and history are unchanged. Use a supported rule draft or enter confirmed rules manually."
+                        )
                 }
             }
         }
@@ -156,18 +186,21 @@ struct CrewRulesView: View {
             LinePayTextField(
                 "Draft title", text: $title, focus: $focusedField, identifier: "crew-rules.title")
             LinePayTextField(
-                "Draft revision", text: $revision, focus: $focusedField,
+                String(localized: "Draft revision"), text: $revision, focus: $focusedField,
                 identifier: "crew-rules.revision"
             )
             .textInputAutocapitalization(.never)
             Toggle("Include hourly and per-diem amounts", isOn: $includeAmounts)
                 .accessibilityIdentifier("crew-rules.include-amounts")
             Text(
-                "Amounts are omitted by default. The title and conditions may still identify your group. Schedules, weekly rules, date premiums and effective-date limits cannot be exported in this format."
+                String(
+                    localized:
+                        "Amounts are omitted by default. The title and conditions may still identify your group. Schedules, weekly rules, date premiums and effective-date limits cannot be exported in this format."
+                )
             )
             .font(.footnote)
             Toggle(
-                "I have permission to share these selected rules and this title",
+                String(localized: "I have permission to share these selected rules and this title"),
                 isOn: $rightsConfirmed
             )
             .accessibilityIdentifier("crew-rules.rights")
@@ -176,7 +209,7 @@ struct CrewRulesView: View {
                 .accessibilityIdentifier("crew-rules.review-export")
             if let exportPacket, let prepared {
                 CrewRuleSummary(packet: exportPacket)
-                DisclosureGroup("Exact file contents") {
+                DisclosureGroup(String(localized: "Exact file contents")) {
                     Text(String(decoding: prepared.data, as: UTF8.self)).font(.caption.monospaced())
                         .textSelection(.enabled)
                 }
@@ -209,7 +242,10 @@ struct CrewRulesView: View {
                 if perDiemChoice == .confirmedAmount {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(
-                            "Your confirmed per diem (\(packet.rules.currency) per worked local date)"
+                            String(
+                                localized:
+                                    "Your confirmed per diem (\(packet.rules.currency) per worked local date)"
+                            )
                         )
                         TextField("Amount", text: $perDiemAmount).keyboardType(.decimalPad)
                             .accessibilityLabel("Your confirmed per-diem amount")
@@ -226,12 +262,15 @@ struct CrewRulesView: View {
                 .accessibilityIdentifier("crew-rules.time-zone")
             }
             Toggle(
-                "I checked these rules against my work, classification and dates",
+                String(
+                    localized: "I checked these rules against my work, classification and dates"),
                 isOn: $applicabilityConfirmed
             )
             .accessibilityIdentifier("crew-rules.confirm-applicability")
             Toggle(
-                "I confirmed my amounts, currency, rounding and highest-premium rule",
+                String(
+                    localized: "I confirmed my amounts, currency, rounding and highest-premium rule"
+                ),
                 isOn: $valuesConfirmed
             )
             .accessibilityIdentifier("crew-rules.confirm-values")
@@ -240,7 +279,10 @@ struct CrewRulesView: View {
                     .accessibilityIdentifier("crew-rules.replace-draft")
             }
             Text(
-                "This format includes no weekly overtime, schedule, holiday or effective-date coverage. Unconfigured obligations are not waived. The next editor reviews your period and save scope; existing history stays unchanged."
+                String(
+                    localized:
+                        "This format includes no weekly overtime, schedule, holiday or effective-date coverage. Unconfigured obligations are not waived. The next editor reviews your period and save scope; existing history stays unchanged."
+                )
             )
             .font(.footnote)
             Button("Prepare my rule setup") { prepareImport() }
@@ -283,7 +325,10 @@ struct CrewRulesView: View {
             prepared = nil
             exportPacket = nil
             message =
-                "These rules cannot be exported in this format, or the title/revision needs review. No partial rule draft was created."
+                String(
+                    localized:
+                        "These rules cannot be exported in this format, or the title/revision needs review. No partial rule draft was created."
+                )
         }
     }
     private func prepareImport() {
@@ -298,10 +343,16 @@ struct CrewRulesView: View {
             try model.prepareCrewRuleDraft(draft, replaceExistingDraft: replaceDraft)
             if let onPrepared { onPrepared() } else { showingSetup = true }
             message =
-                "Rule setup draft saved locally. Review and save it in the editor before any new rules apply."
+                String(
+                    localized:
+                        "Rule setup draft saved locally. Review and save it in the editor before any new rules apply."
+                )
         } catch {
             message =
-                "The draft could not be prepared. Confirm your own amounts and applicability, compatible currency/rounding and any replacement of unfinished setup. Saved rules and history are unchanged."
+                String(
+                    localized:
+                        "The draft could not be prepared. Confirm your own amounts and applicability, compatible currency/rounding and any replacement of unfinished setup. Saved rules and history are unchanged."
+                )
         }
     }
 }
@@ -327,10 +378,16 @@ private struct CrewRuleSummary: View {
             }
             Text(
                 packet.rules.perDiem.configured
-                    ? "Per diem per worked local date: \(packet.rules.perDiem.amount ?? "amount omitted")"
-                    : "Per diem not configured")
+                    ? String(
+                        localized:
+                            "Per diem per worked local date: \(packet.rules.perDiem.amount ?? "amount omitted")"
+                    )
+                    : String(localized: "Per diem not configured"))
             Text(
-                "Rounding: \(packet.rules.rounding.scale) decimal places, \(packet.rules.rounding.mode.rawValue), per pay category. Highest applicable premium wins; premiums do not multiply together."
+                String(
+                    localized:
+                        "Rounding: \(packet.rules.rounding.scale) decimal places, \(packet.rules.rounding.mode.rawValue), per pay category. Highest applicable premium wins; premiums do not multiply together."
+                )
             )
             .font(.footnote)
         }

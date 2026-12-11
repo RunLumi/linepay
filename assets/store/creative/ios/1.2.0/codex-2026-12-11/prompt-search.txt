@@ -1,0 +1,6 @@
+Use your built-in image generation tool (not an API script) to create TWO landscape 3:2 images (1536x1024) for the App Store Search Results creative of "Paycheck Audit", an iPhone app that lets hourly workers compare the pay they expected for the hours they worked with their real paystub and spot possible differences. Save them as originals/search-a.png and originals/search-b.png in the current directory.
+They are shown small in search results, so: one bold, instantly readable subject, large in frame, strong contrast, simple background. Absolutely NO text, letters, numbers, logos, watermarks or phone/app user interface.
+Palette: rich teal/oxide green gradient background (#0E746C to #063330), porcelain white (#F4F1E8), copper (#E48A59) and mint (#55C9BE) accents. Polished 3D-illustration style with soft depth.
+A) A large stylised paystub card with blank lines and a big magnifying glass over one line that glows copper — "audit your paycheck".
+B) A stylised paystub and a stylised weekly timesheet/calendar card side by side, connected by a glowing mint line linking matching rows, one row marked with a small copper highlight — "compare hours and pay".
+After generating, list the saved files with pixel dimensions.

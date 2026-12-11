@@ -1,0 +1,47 @@
+{
+  "locale": "ur-PK",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "کیا آپ کی تنخواہ درست ہے؟",
+      "caption": "پے سلپ کو اپنے کام کے گھنٹوں سے ملائیں۔",
+      "qualifier": "مثالی ڈیٹا · پہلی پے سلپ کی جانچ مفت · مزید جانچ کے لیے Pro"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "تنخواہ سے پہلے جانیں",
+      "caption": "شفٹ درج کریں، متوقع مجموعی تنخواہ دیکھیں۔",
+      "qualifier": "مثالی ڈیٹا"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "اسکین۔ جائزہ۔ موازنہ۔",
+      "caption": "اعداد iPhone پر پڑھے جاتے ہیں۔ تصدیق آپ کرتے ہیں۔",
+      "qualifier": "مثالی ڈیٹا"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "اوور ٹائم میں ممکنہ فرق",
+      "caption": "طے شدہ دگنی شرح، ہر لائن کی جانچ۔",
+      "qualifier": "مثالی ڈیٹا"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "ہر عدد کی وضاحت",
+      "caption": "ہر لائن کو کام اور پے سلپ سے جوڑیں۔",
+      "qualifier": "مثالی ڈیٹا"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "پیچیدہ تنخواہ کے لیے",
+      "caption": "کال آؤٹ کم از کم، یومیہ الاؤنس اور تاریخ کے اصول۔",
+      "qualifier": "مثالی ڈیٹا"
+    }
+  ]
+}

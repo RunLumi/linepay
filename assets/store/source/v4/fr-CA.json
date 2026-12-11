@@ -1,0 +1,47 @@
+{
+  "locale": "fr-CA",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Votre paie est-elle bonne ?",
+      "caption": "Comparez votre talon de paie à vos heures travaillées.",
+      "qualifier": "Données fictives · Première vérification gratuite · Pro pour les vérifications suivantes"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Votre paie, avant le jour J",
+      "caption": "Notez vos quarts. Voyez votre brut estimé.",
+      "qualifier": "Données fictives"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Scannez. Vérifiez. Comparez.",
+      "caption": "Chiffres du talon lus sur iPhone. Vous validez chacun.",
+      "qualifier": "Données fictives"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Heures sup : écarts possibles",
+      "caption": "Temps double configuré, vérifié ligne par ligne.",
+      "qualifier": "Données fictives"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Chaque chiffre expliqué",
+      "caption": "Reliez chaque ligne à votre travail et à votre talon.",
+      "qualifier": "Données fictives"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Pour les paies complexes",
+      "caption": "Minimums de rappel, indemnités et règles datées.",
+      "qualifier": "Données fictives"
+    }
+  ]
+}

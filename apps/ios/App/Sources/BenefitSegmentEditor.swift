@@ -27,35 +27,47 @@ struct BenefitSegmentEditor: View {
                     identifier: "benefits.units"
                 ).linePayNumberEntry()
                 Text(
-                    "Currency: \(currencyCode). Decimal separator: \(separator). Percentages use separately reviewed eligible earnings; wage gross and allowances are not inserted automatically."
+                    String(
+                        localized:
+                            "Currency: \(currencyCode). Decimal separator: \(separator). Percentages use separately reviewed eligible earnings; wage gross and allowances are not inserted automatically."
+                    )
                 ).font(.footnote)
                 if line.basis == .fixedPeriod {
                     Text(
-                        "Enter 1 whole period. Its applicable dates must exactly match the whole check period; no monthly-to-weekly proration is inferred."
+                        String(
+                            localized:
+                                "Enter 1 whole period. Its applicable dates must exactly match the whole check period; no monthly-to-weekly proration is inferred."
+                        )
                     ).font(.footnote)
                 }
             }
             Section("Dates for these eligible units") {
                 DatePicker("First work date", selection: $line.start, displayedComponents: .date)
                 DatePicker(
-                    "Last work date", selection: benefitLastDate($line.end, zone: zone),
+                    String(localized: "Last work date"),
+                    selection: benefitLastDate($line.end, zone: zone),
                     displayedComponents: .date)
             }
             Section("Reviewed applicability dates") {
                 DatePicker(
-                    "Rule applies from", selection: $line.effectiveStart, displayedComponents: .date
+                    String(localized: "Rule applies from"), selection: $line.effectiveStart,
+                    displayedComponents: .date
                 )
                 DatePicker(
-                    "Rule applies through",
+                    String(localized: "Rule applies through"),
                     selection: benefitLastDate($line.effectiveEnd, zone: zone),
                     displayedComponents: .date)
                 Text(
-                    "Use only dates you checked this rate applies to. This is the scope of your review, not a guessed agreement expiry. Dates here are proposals until final confirmation."
+                    String(
+                        localized:
+                            "Use only dates you checked this rate applies to. This is the scope of your review, not a guessed agreement expiry. Dates here are proposals until final confirmation."
+                    )
                 ).font(.footnote)
             }
             Section("Source reference") {
                 LinePayTextField(
-                    "Reference or version (optional)", text: $line.reference, focus: $editing,
+                    String(localized: "Reference or version (optional)"), text: $line.reference,
+                    focus: $editing,
                     identifier: "benefits.reference")
                 Menu("Add a clause from a retained agreement") {
                     ForEach(model.agreementDocuments) { document in
@@ -64,7 +76,8 @@ struct BenefitSegmentEditor: View {
                                 Button("PDF page \(candidate.page + 1): \(candidate.kind.title)") {
                                     let source = AgreementSource(
                                         title: document.filename, url: "",
-                                        section: "PDF page \(candidate.page + 1)",
+                                        section: String(
+                                            localized: "PDF page \(candidate.page + 1)"),
                                         documentID: document.id,
                                         documentSHA256: document.sha256,
                                         documentPage: candidate.page,
@@ -97,7 +110,10 @@ struct BenefitSegmentEditor: View {
                     }
                 }
                 Text(
-                    "A citation records your source. It does not verify eligibility, legal authority or fund membership. Enter and review the rate separately."
+                    String(
+                        localized:
+                            "A citation records your source. It does not verify eligibility, legal authority or fund membership. Enter and review the rate separately."
+                    )
                 ).font(.footnote)
             }
         }

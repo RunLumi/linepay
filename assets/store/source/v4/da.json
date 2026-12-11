@@ -1,0 +1,47 @@
+{
+  "locale": "da",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "Er din løn rigtig?",
+      "caption": "Sammenlign lønsedlen med dine arbejdstimer.",
+      "qualifier": "Illustrative data · Første tjek gratis · Pro til løbende tjek"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "Kend din løn før lønningsdag",
+      "caption": "Log vagter. Se din forventede bruttoløn.",
+      "qualifier": "Illustrative data"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "Scan. Gennemgå. Sammenlign.",
+      "caption": "Tal læses på din iPhone. Du bekræfter hvert enkelt.",
+      "qualifier": "Illustrative data"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "Mulige huller i overarbejde",
+      "caption": "Indstillet dobbelt tillæg, tjekket linje for linje.",
+      "qualifier": "Illustrative data"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "Hvert tal forklaret",
+      "caption": "Følg hver linje til dit arbejde og din lønseddel.",
+      "qualifier": "Illustrative data"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "Bygget til kompleks løn",
+      "caption": "Minimumsbetaling ved tilkald, diæter og datoregler.",
+      "qualifier": "Illustrative data"
+    }
+  ]
+}

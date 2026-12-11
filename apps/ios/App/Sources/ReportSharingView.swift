@@ -44,24 +44,33 @@ struct ReportSharingView: View {
             Form {
                 Section("Choose what to share") {
                     Text(
-                        "The default copy includes pay amounts, dates, calculations and source page references. Original paystub pages, optional OCR source text, profile names, source identifiers and follow-up notes are excluded. It is not anonymous."
+                        String(
+                            localized:
+                                "The default copy includes pay amounts, dates, calculations and source page references. Original paystub pages, optional OCR source text, profile names, source identifiers and follow-up notes are excluded. It is not anonymous."
+                        )
                     )
                     Toggle("Include optional source details", isOn: $privacy.includeSourceDetails)
                         .accessibilityIdentifier("report.include-source-details")
                     Toggle(
-                        "Include follow-up history and notes",
+                        String(localized: "Include follow-up history and notes"),
                         isOn: $privacy.includeResolutionHistory
                     )
                     .accessibilityIdentifier("report.include-resolution")
                     if privacy.includeResolutionHistory {
                         Text(
-                            "Your follow-up notes may contain personal information. Review the entire report before sharing."
+                            String(
+                                localized:
+                                    "Your follow-up notes may contain personal information. Review the entire report before sharing."
+                            )
                         )
                         .font(.footnote)
                     }
                     if privacy.includeSourceDetails {
                         Label(
-                            "This adds profile identity, source names and URLs, agreement excerpts and file fingerprints, private rule notes and OCR source lines. Those lines may include unrelated personal information. Review every page before sharing.",
+                            String(
+                                localized:
+                                    "This adds profile identity, source names and URLs, agreement excerpts and file fingerprints, private rule notes and OCR source lines. Those lines may include unrelated personal information. Review every page before sharing."
+                            ),
                             systemImage: "exclamationmark.triangle"
                         )
                         .foregroundStyle(LinePayColor.review)
@@ -75,7 +84,10 @@ struct ReportSharingView: View {
                     .buttonStyle(LinePayPrimaryButtonStyle())
                     .accessibilityIdentifier("report.preview")
                     Text(
-                        "Nothing is sent automatically. Your original records stay unchanged. Deleting local data cannot remove a copy you previously shared or saved in Files."
+                        String(
+                            localized:
+                                "Nothing is sent automatically. Your original records stay unchanged. Deleting local data cannot remove a copy you previously shared or saved in Files."
+                        )
                     ).font(.footnote)
                 }
                 if let message = session.errorMessage {
@@ -127,7 +139,8 @@ struct ReportPreviewView: View {
                         .task { session.previewLoaded(report) }
                     if session.shareURL == report.url {
                         ShareLink(
-                            "Share report", item: ReportSharePayload(report: report),
+                            String(localized: "Share report"),
+                            item: ReportSharePayload(report: report),
                             preview: SharePreview(
                                 "Paycheck audit report", image: Image(systemName: "doc.text"))
                         )
@@ -142,7 +155,10 @@ struct ReportPreviewView: View {
                     ContentUnavailableView(
                         "Preview unavailable", systemImage: "doc.badge.ellipsis",
                         description: Text(
-                            "Go back and prepare the report again. Your records are unchanged.")
+                            String(
+                                localized:
+                                    "Go back and prepare the report again. Your records are unchanged."
+                            ))
                     )
                     .task { session.previewFailed(report) }
                 }

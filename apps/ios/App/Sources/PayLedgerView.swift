@@ -24,17 +24,22 @@ struct PayLedgerView: View {
                             Text("No work logged yet").font(.title2.bold())
                         } else {
                             PayAmount(
-                                label: "Expected wages", money: context.calculation?.expectedWages,
+                                label: String(localized: "Expected wages"),
+                                money: context.calculation?.expectedWages,
                                 prominent: true
                             )
                             .onAppear { model.observedExpectedPay(periodID: context.id) }
                             if let value = context.calculation?.expectedAllowances,
                                 value.amount > 0
                             {
-                                PayAmount(label: "Expected per diem", money: value)
+                                PayAmount(
+                                    label: String(localized: "Expected per diem"), money: value)
                             }
                             Text(
-                                "\(LinePayFormat.workDuration(model.totalHours)) worked · rules version \(context.agreement.version)"
+                                String(
+                                    localized:
+                                        "\(LinePayFormat.workDuration(model.totalHours)) worked · rules version \(context.agreement.version)"
+                                )
                             ).font(.footnote).monospacedDigit()
                         }
                         if let error = model.calculationError {
@@ -45,14 +50,20 @@ struct PayLedgerView: View {
                         }
                         if context.agreement.weeklyOvertime != nil {
                             Text(
-                                "Weekly overtime over 40 h is not included in this estimate. Check each complete workweek separately."
+                                String(
+                                    localized:
+                                        "Weekly overtime over 40 h is not included in this estimate. Check each complete workweek separately."
+                                )
                             )
                             .font(.footnote).foregroundStyle(LinePayColor.textSecondary)
                         } else if model.totalHours > 40 {
                             // GAP-01: the main estimate never adds weekly overtime. Say so where
                             // it could matter instead of letting the total look complete.
                             Label(
-                                "Over 40 h logged. Weekly overtime is not part of this estimate; turn on the weekly overtime review in your rules if it applies to you.",
+                                String(
+                                    localized:
+                                        "Over 40 h logged. Weekly overtime is not part of this estimate; turn on the weekly overtime review in your rules if it applies to you."
+                                ),
                                 systemImage: "info.circle"
                             )
                             .font(.footnote).foregroundStyle(LinePayColor.information)
@@ -69,10 +80,16 @@ struct PayLedgerView: View {
                     if context.workEntries.isEmpty {
                         Section {
                             Text(
-                                "No work to check yet. To check a paycheck, first add the shifts you worked in this pay period."
+                                String(
+                                    localized:
+                                        "No work to check yet. To check a paycheck, first add the shifts you worked in this pay period."
+                                )
                             )
                             Text(
-                                "Log each shift as you work it. When the paycheck arrives, compare it with what this period should pay."
+                                String(
+                                    localized:
+                                        "Log each shift as you work it. When the paycheck arrives, compare it with what this period should pay."
+                                )
                             )
                             .font(.footnote).foregroundStyle(LinePayColor.textSecondary)
                             Button(workButtonTitle) { openWorkEntry() }.buttonStyle(
@@ -93,7 +110,8 @@ struct PayLedgerView: View {
                                     CheckSummaryRows(assessment: assessment)
                                     Text(
                                         assessment.scope == .grossOnly
-                                            ? "Gross comparison only" : "Confirmed-line comparison"
+                                            ? String(localized: "Gross comparison only")
+                                            : String(localized: "Confirmed-line comparison")
                                     ).font(.footnote)
                                 }
                                 NavigationLink("View paycheck result") {
@@ -106,8 +124,9 @@ struct PayLedgerView: View {
                             Button(
                                 context.paystub == nil
                                     ? (model.hasUsedFreeAudit
-                                        ? "Check paycheck" : "Check first paycheck free")
-                                    : "Review or correct paycheck"
+                                        ? String(localized: "Check paycheck")
+                                        : String(localized: "Check first paycheck free"))
+                                    : String(localized: "Review or correct paycheck")
                             ) {
                                 beginAudit(context.id)
                             }
@@ -116,7 +135,10 @@ struct PayLedgerView: View {
                             .accessibilityIdentifier("pay.check-paycheck")
                             if context.paystub == nil {
                                 Text(
-                                    "When the paycheck arrives, enter its gross pay or scan the paystub to compare it with this estimate."
+                                    String(
+                                        localized:
+                                            "When the paycheck arrives, enter its gross pay or scan the paystub to compare it with this estimate."
+                                    )
                                 )
                                 .font(.footnote).foregroundStyle(LinePayColor.textSecondary)
                             }
@@ -134,15 +156,24 @@ struct PayLedgerView: View {
                                 .accessibilityIdentifier("pay.finish-period")
                             Text(
                                 context.calculation == nil
-                                    ? "This period needs calculation review. Closing preserves the work and lets you continue logging the next period."
-                                    : "The next work period can start before this paycheck arrives. Pending paychecks stay available in History."
+                                    ? String(
+                                        localized:
+                                            "This period needs calculation review. Closing preserves the work and lets you continue logging the next period."
+                                    )
+                                    : String(
+                                        localized:
+                                            "The next work period can start before this paycheck arrives. Pending paychecks stay available in History."
+                                    )
                             ).font(.footnote)
                         }
                     }
                 } else {
                     Section {
                         Text(
-                            "Start the next manual period from Today. Earlier paychecks can still be checked from History."
+                            String(
+                                localized:
+                                    "Start the next manual period from Today. Earlier paychecks can still be checked from History."
+                            )
                         )
                     }
                 }
@@ -177,7 +208,9 @@ struct PayLedgerView: View {
     }
 
     private var workButtonTitle: String {
-        model.workDraft?.templateSource != nil ? "Resume repeated shift" : "Add work"
+        model.workDraft?.templateSource != nil
+            ? String(localized: "Resume repeated shift")
+            : String(localized: "Add work")
     }
 
     private func openWorkEntry() {
@@ -214,14 +247,20 @@ struct FinishPayPeriodView: View {
                                 context.window, timeZoneIdentifier: context.timeZoneIdentifier)
                         ).font(.headline)
                         PayAmount(
-                            label: "Expected wages", money: context.calculation?.expectedWages)
+                            label: String(localized: "Expected wages"),
+                            money: context.calculation?.expectedWages)
                         if let paid = context.paystub {
-                            PayAmount(label: "Confirmed paid gross", money: paid.grossPay)
+                            PayAmount(
+                                label: String(localized: "Confirmed paid gross"),
+                                money: paid.grossPay)
                             AuditStatusView(status: model.status(for: context))
                         } else {
                             Label("Awaiting paycheck", systemImage: "clock")
                             Text(
-                                "Work and rules will be frozen. Attach this paycheck later from History while continuing to log the next period."
+                                String(
+                                    localized:
+                                        "Work and rules will be frozen. Attach this paycheck later from History while continuing to log the next period."
+                                )
                             )
                         }
                         if let issue = context.calculationIssue {
@@ -232,13 +271,15 @@ struct FinishPayPeriodView: View {
                             Text(issue).font(.footnote)
                         }
                         if let difference = context.paystub?.assessment?.difference {
-                            PayAmount(label: "Possible difference", money: difference)
+                            PayAmount(
+                                label: String(localized: "Possible difference"), money: difference)
                         }
                     }
                     Section {
                         Button(
                             context.paystub == nil
-                                ? "Close work, await paycheck" : "Finish and archive"
+                                ? String(localized: "Close work, await paycheck")
+                                : String(localized: "Finish and archive")
                         ) {
                             do {
                                 try model.archiveCurrentPeriod()

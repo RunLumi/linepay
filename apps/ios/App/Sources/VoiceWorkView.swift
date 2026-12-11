@@ -30,16 +30,25 @@ struct VoiceWorkView: View {
                 Section("Review a work description") {
                     Text(
                         WorkReadingAvailability.recordingEnabled
-                            ? "Record up to one minute in English. Recognition must run on this device; there is no server fallback. Audio is temporary, not an original work record. The reading is not saved until you use reviewed facts in the work editor."
-                            : "Type or paste a short work description in English. Review the proposed dates, times and breaks before using them in the work editor. The draft cannot choose pay rules or save work for you."
+                            ? String(
+                                localized:
+                                    "Record up to one minute in English. Recognition must run on this device; there is no server fallback. Audio is temporary, not an original work record. The reading is not saved until you use reviewed facts in the work editor."
+                            )
+                            : String(
+                                localized:
+                                    "Type or paste a short work description in English. Review the proposed dates, times and breaks before using them in the work editor. The draft cannot choose pay rules or save work for you."
+                            )
                     )
                     Text(
-                        "Example: ‘Regular from seven AM to three PM. No unpaid breaks.’ For overnight work, add ‘next day’ after the end time. For a break: ‘Unpaid break from noon to twelve thirty PM.’"
+                        String(
+                            localized:
+                                "Example: ‘Regular from seven AM to three PM. No unpaid breaks.’ For overnight work, add ‘next day’ after the end time. For a break: ‘Unpaid break from noon to twelve thirty PM.’"
+                        )
                     )
                     .font(.footnote)
                     if let periodRange {
                         DatePicker(
-                            "Work starts on", selection: $day, in: periodRange,
+                            String(localized: "Work starts on"), selection: $day, in: periodRange,
                             displayedComponents: .date)
                     } else {
                         DatePicker("Work starts on", selection: $day, displayedComponents: .date)
@@ -53,10 +62,15 @@ struct VoiceWorkView: View {
                         } else if capture.busy {
                             ProgressView(
                                 capture.phase == .permission
-                                    ? "Waiting for permission" : "Reading on this device")
+                                    ? String(localized: "Waiting for permission")
+                                    : String(localized: "Reading on this device"))
                             Button("Cancel recording") { capture.cancel() }
                         } else {
-                            Button(reading.isEmpty ? "Record work" : "Record again") {
+                            Button(
+                                reading.isEmpty
+                                    ? String(localized: "Record work")
+                                    : String(localized: "Record again")
+                            ) {
                                 proposal = nil
                                 confirmed = false
                                 message = nil
@@ -66,7 +80,10 @@ struct VoiceWorkView: View {
                     }
                     if capture.cleanupIssue {
                         Label(
-                            "Temporary audio cleanup is pending. The app retries at next launch; Delete all local data also retries removal. Exported pay backups exclude this audio.",
+                            String(
+                                localized:
+                                    "Temporary audio cleanup is pending. The app retries at next launch; Delete all local data also retries removal. Exported pay backups exclude this audio."
+                            ),
                             systemImage: "exclamationmark.triangle")
                     }
                     if let issue = capture.message {
@@ -75,12 +92,16 @@ struct VoiceWorkView: View {
                 }
                 Section("Edit the reading before review") {
                     TextField(
-                        "Work type, clock times and unpaid breaks", text: $reading, axis: .vertical
+                        String(localized: "Work type, clock times and unpaid breaks"),
+                        text: $reading, axis: .vertical
                     )
                     .lineLimit(4...12).accessibilityIdentifier("voice.reading")
                     .disabled(capture.busy)
                     Text(
-                        "Use AM/PM or 24-hour times. State every unpaid break or ‘no unpaid breaks’. Unclear wording, missing facts and repeated or nonexistent daylight-saving times require manual entry. Speech does not choose overtime, rates or callout guarantees."
+                        String(
+                            localized:
+                                "Use AM/PM or 24-hour times. State every unpaid break or ‘no unpaid breaks’. Unclear wording, missing facts and repeated or nonexistent daylight-saving times require manual entry. Speech does not choose overtime, rates or callout guarantees."
+                        )
                     )
                     .font(.footnote)
                     Button("Review clock facts") {
@@ -120,12 +141,17 @@ struct VoiceWorkView: View {
                             }
                         }
                         ConfirmationCheckRow(
-                            "I confirm the dates, times, work type and every unpaid break",
+                            String(
+                                localized:
+                                    "I confirm the dates, times, work type and every unpaid break"),
                             isOn: $confirmed
                         )
                         .accessibilityIdentifier("voice.confirm")
                         Text(
-                            "Using these facts replaces this editor's times, work type and breaks. Your note stays. Review overlaps and callout event choices in the editor, then choose Save work yourself."
+                            String(
+                                localized:
+                                    "Using these facts replaces this editor's times, work type and breaks. Your note stays. Review overlaps and callout event choices in the editor, then choose Save work yourself."
+                            )
                         )
                         .font(.footnote)
                     }
@@ -178,7 +204,10 @@ struct VoiceWorkView: View {
             if value == .background || (value == .inactive && capture.phase == .recording) {
                 capture.cancel()
                 message =
-                    "Voice capture stopped when the app left the foreground. No facts were applied."
+                    String(
+                        localized:
+                            "Voice capture stopped when the app left the foreground. No facts were applied."
+                    )
             }
         }
         .onDisappear { capture.cancel() }

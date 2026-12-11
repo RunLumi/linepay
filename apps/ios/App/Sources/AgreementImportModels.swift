@@ -8,21 +8,21 @@ enum ImportedRuleKind: String, Codable, CaseIterable, Hashable, Sendable {
 
     var title: String {
         switch self {
-        case .baseRate: "Base hourly rate"
-        case .dailyOvertime: "Daily overtime"
-        case .dailyDoubleTime: "Daily double time"
-        case .sundayPremium: "Sunday premium"
-        case .holidayPremium: "Holiday premium"
-        case .calloutMinimum: "Callout minimum"
-        case .perDiem: "Per diem per worked date"
-        case .weeklyOvertime: "Weekly overtime"
-        case .benefitRate: "Employer benefit contribution"
-        case .shiftDifferential: "Shift differential"
-        case .mealPremium: "Meal premium"
-        case .showUpMinimum: "Show-up minimum"
-        case .effectiveStart: "Effective start"
-        case .effectiveEnd: "Effective end"
-        case .unmapped: "Unmapped clause"
+        case .baseRate: String(localized: "Base hourly rate")
+        case .dailyOvertime: String(localized: "Daily overtime")
+        case .dailyDoubleTime: String(localized: "Daily double time")
+        case .sundayPremium: String(localized: "Sunday premium")
+        case .holidayPremium: String(localized: "Holiday premium")
+        case .calloutMinimum: String(localized: "Callout minimum")
+        case .perDiem: String(localized: "Per diem per worked date")
+        case .weeklyOvertime: String(localized: "Weekly overtime")
+        case .benefitRate: String(localized: "Employer benefit contribution")
+        case .shiftDifferential: String(localized: "Shift differential")
+        case .mealPremium: String(localized: "Meal premium")
+        case .showUpMinimum: String(localized: "Show-up minimum")
+        case .effectiveStart: String(localized: "Effective start")
+        case .effectiveEnd: String(localized: "Effective end")
+        case .unmapped: String(localized: "Unmapped clause")
         }
     }
 
@@ -44,26 +44,37 @@ enum ImportedRuleKind: String, Codable, CaseIterable, Hashable, Sendable {
 
     var valueLabel: String {
         switch self {
-        case .baseRate: "Hourly amount"
-        case .dailyOvertime, .dailyDoubleTime: "After worked hours per day"
-        case .sundayPremium, .holidayPremium: "Multiplier"
-        case .calloutMinimum, .showUpMinimum: "Minimum paid hours"
-        case .perDiem: "Amount per worked date"
-        default: "Value"
+        case .baseRate: String(localized: "Hourly amount")
+        case .dailyOvertime, .dailyDoubleTime: String(localized: "After worked hours per day")
+        case .sundayPremium, .holidayPremium: String(localized: "Multiplier")
+        case .calloutMinimum, .showUpMinimum: String(localized: "Minimum paid hours")
+        case .perDiem: String(localized: "Amount per worked date")
+        default: String(localized: "Value")
         }
     }
 
     var behavior: String {
         switch self {
-        case .baseRate: "Straight-time hourly wage, in the profile's currency."
+        case .baseRate: String(localized: "Straight-time hourly wage, in the profile's currency.")
         case .dailyOvertime, .dailyDoubleTime:
-            "A payroll-local calendar-day threshold. The highest applicable multiplier wins; premiums do not stack. Selected daily tiers replace the draft's daily tiers."
-        case .sundayPremium: "A multiplier for work on Sunday in the payroll timezone."
+            String(
+                localized:
+                    "A payroll-local calendar-day threshold. The highest applicable multiplier wins; premiums do not stack. Selected daily tiers replace the draft's daily tiers."
+            )
+        case .sundayPremium:
+            String(localized: "A multiplier for work on Sunday in the payroll timezone.")
         case .calloutMinimum:
-            "An isolated paid-hours minimum per confirmed physical callout. Separate callout rates, adjoining work, rest and repeated-call interactions are not inferred."
-        case .perDiem: "One flat allowance per worked local date, kept apart from wages."
+            String(
+                localized:
+                    "An isolated paid-hours minimum per confirmed physical callout. Separate callout rates, adjoining work, rest and repeated-call interactions are not inferred."
+            )
+        case .perDiem:
+            String(localized: "One flat allowance per worked local date, kept apart from wages.")
         default:
-            "This clause needs separate review. It is not automatically applied to expected wages."
+            String(
+                localized:
+                    "This clause needs separate review. It is not automatically applied to expected wages."
+            )
         }
     }
 }
@@ -90,10 +101,10 @@ enum ImportedRuleDecision: String, Codable, CaseIterable, Hashable, Sendable, Id
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .unreviewed: "Not reviewed"
-        case .confirmed: "Reviewed for my work"
-        case .notApplicable: "Not applicable to my work"
-        case .unresolved: "Keep as unresolved"
+        case .unreviewed: String(localized: "Not reviewed")
+        case .confirmed: String(localized: "Reviewed for my work")
+        case .notApplicable: String(localized: "Not applicable to my work")
+        case .unresolved: String(localized: "Keep as unresolved")
         }
     }
 }

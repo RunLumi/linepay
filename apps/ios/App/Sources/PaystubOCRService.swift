@@ -17,10 +17,15 @@ enum PaystubOCRError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unsupportedDocument:
-            "This document could not be opened. The original is kept; enter the numbers manually."
+            String(
+                localized:
+                    "This document could not be opened. The original is kept; enter the numbers manually."
+            )
         case .noReadablePages:
-            "No readable text was found. The original is kept; enter the numbers manually."
-        case .oversizedDocument: "Choose a document up to 25 MB."
+            String(
+                localized:
+                    "No readable text was found. The original is kept; enter the numbers manually.")
+        case .oversizedDocument: String(localized: "Choose a document up to 25 MB.")
         }
     }
 }
@@ -83,7 +88,10 @@ struct PaystubOCRService: Sendable {
             recognizedText: lines.map(\.text).joined(separator: "\n"),
             suggestions: PaystubTextParser.parse(lines), pageCount: pageCount,
             notice: pageCount > 8
-                ? "Only the first 8 of \(pageCount) pages were read. Review the remaining original pages; this audit is limited."
+                ? String(
+                    localized:
+                        "Only the first 8 of \(pageCount) pages were read. Review the remaining original pages; this audit is limited."
+                )
                 : nil)
     }
 

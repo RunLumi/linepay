@@ -1,0 +1,47 @@
+{
+  "locale": "ar-SA",
+  "frames": [
+    {
+      "id": "01-paycheck-result",
+      "raw": "store-v3-01-paycheck-result.png",
+      "headline": "هل راتبك صحيح؟",
+      "caption": "قارن قسيمة راتبك بساعات عملك.",
+      "qualifier": "بيانات توضيحية · أول فحص للراتب مجاني · اشتراك Pro للفحوصات اللاحقة"
+    },
+    {
+      "id": "02-expected-pay",
+      "raw": "store-v3-02-today.png",
+      "headline": "اعرف راتبك قبل يوم الصرف",
+      "caption": "سجّل ورديّاتك وشاهد إجمالي راتبك المتوقع.",
+      "qualifier": "بيانات توضيحية"
+    },
+    {
+      "id": "03-scan-paystub",
+      "raw": "store-v3-03-scan-review.png",
+      "headline": "امسح. راجع. قارن.",
+      "caption": "تُقرأ أرقام القسيمة على iPhone وتؤكد كل رقم بنفسك.",
+      "qualifier": "بيانات توضيحية"
+    },
+    {
+      "id": "04-overtime-gaps",
+      "raw": "store-v3-04-line-differences.png",
+      "headline": "فروق محتملة في الإضافي",
+      "caption": "ضعف الأجر المُعدّ، يُفحص سطرًا بسطر.",
+      "qualifier": "بيانات توضيحية"
+    },
+    {
+      "id": "05-evidence",
+      "raw": "store-v3-05-line-evidence.png",
+      "headline": "كل رقم له تفسير",
+      "caption": "تتبّع كل سطر إلى عملك وقسيمة راتبك.",
+      "qualifier": "بيانات توضيحية"
+    },
+    {
+      "id": "06-complex-pay",
+      "raw": "store-v3-06-advanced-rules.png",
+      "headline": "للرواتب المعقدة",
+      "caption": "حدود دنيا للاستدعاء وبدلات يومية وقواعد بتواريخ.",
+      "qualifier": "بيانات توضيحية"
+    }
+  ]
+}

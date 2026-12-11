@@ -18,7 +18,7 @@ struct ProPlan: Identifiable, Equatable, Sendable {
         static func years(_ count: Int) -> FreeTrial { FreeTrial(count, unit: "year", days: nil) }
 
         private init(_ count: Int, unit: String, days: Int?) {
-            duration = "\(count) \(unit)\(count == 1 ? "" : "s")"
+            duration = String(localized: "\(count) \(unit)\(count == 1 ? "" : "s")")
             length = "\(count)-\(unit)"
             self.days = days
         }
@@ -34,7 +34,11 @@ struct ProPlan: Identifiable, Equatable, Sendable {
     /// Present only when Apple supplies a free-trial introductory offer and reports eligibility.
     let freeTrial: FreeTrial?
 
-    var periodName: String { period == .year ? "year" : "month" }
+    var periodName: String {
+        period == .year
+            ? String(localized: "year")
+            : String(localized: "month")
+    }
 
     /// Whole-percent saving of the annual plan against twelve monthly payments, rounded down so
     /// the claim is never overstated. Nil unless both prices exist in the same currency.
