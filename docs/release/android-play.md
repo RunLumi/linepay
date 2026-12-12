@@ -79,6 +79,8 @@ python3 scripts/play-api.py --allow-write upload --aab PATH.aab --version-code N
 python3 scripts/play-api.py --allow-write send --version-code N
 python3 scripts/play-api.py listing
 python3 scripts/play-api.py --allow-write listing --set-file LISTING.json
+python3 scripts/play-api.py icon
+python3 scripts/play-api.py --allow-write icon --set assets/store/creative/android/1.1.1/play-icon-512.png
 ```
 
 - `upload` stages a **draft** release on the track (production by default). It keeps the live
@@ -90,6 +92,8 @@ python3 scripts/play-api.py --allow-write listing --set-file LISTING.json
   Google approves. Sending is a separate authorization from uploading.
 - `listing --set-file` patches title (30), short description (80) and full description (4000)
   per language, then commits the edit. Each edit is deleted unless every step succeeds.
+- `icon --set` replaces the store-listing icon in every listing language with a 512x512 PNG and
+  commits; listing changes go to Google review like a release.
 - After any write, read back with `status` and the Publishing overview; record the bundle SHA-256
   Play returns next to the local artifact hash. Record upload, review, testing availability
 and production availability separately. A saved draft or successful upload is not publication.

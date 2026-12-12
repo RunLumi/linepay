@@ -19,6 +19,7 @@ PACKAGE = "com.streamentry.linepay.android"
 SCOPE = "https://www.googleapis.com/auth/androidpublisher"
 TRACKS = {"internal", "alpha", "beta", "production"}
 LISTING_FIELDS = {"title": 30, "shortDescription": 80, "fullDescription": 4000}
+ICON_SIZE = 512
 RELEASE_NAME_MAX = 50
 
 
@@ -145,6 +146,39 @@ def cmd_listing(edits, args):
         print("committed listing edit", e.commit())
 
 
+def check_icon(path):
+    """Play requires a 512 x 512 PNG for the store icon."""
+    data = Path(path).read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise SystemExit("Store icon must be a PNG.")
+    width, height = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if (width, height) != (ICON_SIZE, ICON_SIZE):
+        raise SystemExit(f"Store icon must be {ICON_SIZE}x{ICON_SIZE}; got {width}x{height}.")
+
+
+def cmd_icon(edits, args):
+    """Read the store icon per language, or replace it with --set PNG."""
+    with Edit(edits) as e:
+        languages = [item["language"] for item in edits.listings().list(packageName=PACKAGE, editId=e.id).execute().get("listings", [])]
+        if args.set is None:
+            for language in languages:
+                images = edits.images().list(packageName=PACKAGE, editId=e.id, language=language, imageType="icon").execute()
+                print(language, json.dumps([{k: i.get(k) for k in ("id", "sha256")} for i in images.get("images", [])]))
+            return
+        require_write(args)
+        check_icon(args.set)
+        from googleapiclient.http import MediaFileUpload
+
+        for language in languages:
+            edits.images().deleteall(packageName=PACKAGE, editId=e.id, language=language, imageType="icon").execute()
+            uploaded = edits.images().upload(
+                packageName=PACKAGE, editId=e.id, language=language, imageType="icon",
+                media_body=MediaFileUpload(args.set, mimetype="image/png"),
+            ).execute()
+            print("staged icon", language, uploaded["image"].get("sha256"))
+        print("committed icon edit", e.commit())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allow-write", action="store_true")
@@ -163,8 +197,10 @@ def main():
     send.add_argument("--track", choices=sorted(TRACKS), default="production")
     listing = sub.add_parser("listing", help="Read listings, or patch them from a JSON file.")
     listing.add_argument("--set-file", help='JSON like {"en-US": {"shortDescription": "..."}}')
+    icon = sub.add_parser("icon", help="Read the store icon, or replace it with a 512x512 PNG.")
+    icon.add_argument("--set", help="512x512 PNG to use as the store icon in every listing language.")
     args = parser.parse_args()
-    {"status": cmd_status, "upload": cmd_upload, "send": cmd_send, "listing": cmd_listing}[args.command](client(), args)
+    {"status": cmd_status, "upload": cmd_upload, "send": cmd_send, "listing": cmd_listing, "icon": cmd_icon}[args.command](client(), args)
 
 
 if __name__ == "__main__":

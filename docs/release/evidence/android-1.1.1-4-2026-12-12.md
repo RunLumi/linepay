@@ -41,4 +41,6 @@ to be uploaded. After the draft was staged, they replied "Yes, send 1.1.1", whic
   The mapping was attached, and the release was staged as draft `1.1.1 (4) — new icon`.
 - Send edit `04614158501680947392` made 1.1.1 (4) production's single completed release.
   API readback: `[1.1.1 (4) — new icon, completed, [4]]`.
-- The Play store-listing icon is unchanged and still shows the old logo.
+- Store-listing icon: at the owner's request, `scripts/play-api.py icon --set` replaced the en-US icon
+  with `assets/store/creative/android/1.1.1/play-icon-512.png`, the same logo at 512x512. Edit
+  `12665987344737560264`; readback image SHA-256 `3db4f98eb39b76a319ee65a1df1e579652839d69403c76ffcd36cc2ff8e0ed60`.
