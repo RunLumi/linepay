@@ -1,8 +1,8 @@
 # LinePaycheck Android
 
-The next Android candidate uses the owner-selected display name **Lineman Pay** while preserving
-`com.streamentry.linepay.android`. This source change does not change the existing Play listing or
-the prior candidate's release state. See [Play release and signing recovery](../../docs/release/android-play.md).
+Android 1.1.0 (3) uses the display name **Paycheck Audit**, matching the iPhone app and the owner's
+December 12, 2026 choice (ADR 0033's brand; it supersedes the interim Lineman Pay label), while preserving
+`com.streamentry.linepay.android`. See [Play release and signing recovery](../../docs/release/android-play.md).
 
 The owner authorized native Android for the v2 work on October 16, 2026. The client uses Kotlin
 and Jetpack Compose. Payroll data remains in app-private local storage; the app has no LinePaycheck
