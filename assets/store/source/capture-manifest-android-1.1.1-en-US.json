@@ -1,0 +1,107 @@
+{
+ "platform": "android",
+ "locale": "en-US",
+ "displayType": "PLAY_PHONE_SCREENSHOTS",
+ "fixtureID": "store-android-week-2026-12-v1",
+ "captureTest": "com.streamentry.linepay.android.StoreScreenshotsTest#captureSyntheticStoreScreens",
+ "sourceCommit": "46cb8bd",
+ "appVersion": "1.1.1",
+ "buildNumber": "4",
+ "device": "LinePaycheck_E2E_API_36 (synthetic AVD, 1080x2400)",
+ "osVersion": "Android 16 (API 36)",
+ "appearance": "light",
+ "payrollTimeZone": "America/Chicago",
+ "note": "Debug build of the 1.1.1 source; status bar in System UI demo mode. Framed at 1080x1920 because Play allows at most 2:1.",
+ "images": [
+  {
+   "id": "01-paycheck-check",
+   "export": "assets/store/exports/android/1.1.1/phone-en-US/01-paycheck-check.png",
+   "exportSHA256": "323a70d25c71da26a5d09f71b6c442f9d36e890be4bc4cc6b608ab2aac5a1dfd",
+   "exportPixels": [
+    1080,
+    1920
+   ],
+   "rawCapture": "assets/store/raw/android/1.1.1/en-US/04-history.png",
+   "rawSHA256": "f036eecccc803886245b4d6c22c3c5b46774fd5ea8bc8ce0226210bf712a7414",
+   "sourceCropPixels": null,
+   "scaledCapturePixels": null,
+   "headline": "Is your paycheck right?",
+   "caption": "Compare your paystub with your hours.",
+   "qualifier": "Illustrative data",
+   "productState": "saved-check-needs-review-gross-lower",
+   "accessRequirement": "Free; the Android app has no purchases"
+  },
+  {
+   "id": "02-expected-pay",
+   "export": "assets/store/exports/android/1.1.1/phone-en-US/02-expected-pay.png",
+   "exportSHA256": "b2c75f0e0e48230091e50f123496f5e27f6d57312922a986c92f671c22bc47eb",
+   "exportPixels": [
+    1080,
+    1920
+   ],
+   "rawCapture": "assets/store/raw/android/1.1.1/en-US/01-today.png",
+   "rawSHA256": "f4646e31c327c97ac032b884d3683afb8ea00f82e13cea68752dd2554030b863",
+   "sourceCropPixels": null,
+   "scaledCapturePixels": null,
+   "headline": "Know your pay before payday",
+   "caption": "Log shifts. See your expected gross pay.",
+   "qualifier": "Illustrative data",
+   "productState": "expected-pay-five-shifts",
+   "accessRequirement": "Free; the Android app has no purchases"
+  },
+  {
+   "id": "03-paycheck-review",
+   "export": "assets/store/exports/android/1.1.1/phone-en-US/03-paycheck-review.png",
+   "exportSHA256": "3dc4c0325d1e54ece0414cf9de997c7ab0c8b267f70669f9000488d50f2b8a18",
+   "exportPixels": [
+    1080,
+    1920
+   ],
+   "rawCapture": "assets/store/raw/android/1.1.1/en-US/03-check-result.png",
+   "rawSHA256": "206f4e19439f6faa02f19b13bdf70107445fec0220a5f0229d381d8e2288eba2",
+   "sourceCropPixels": null,
+   "scaledCapturePixels": null,
+   "headline": "Check every paycheck",
+   "caption": "Enter paystub figures. You confirm each one.",
+   "qualifier": "Illustrative data",
+   "productState": "pay-tab-latest-check-needs-review",
+   "accessRequirement": "Free; the Android app has no purchases"
+  },
+  {
+   "id": "04-line-by-line",
+   "export": "assets/store/exports/android/1.1.1/phone-en-US/04-line-by-line.png",
+   "exportSHA256": "cf7fe1fad58793962cfc2dd6f0b19227758d637f0aad75d8ed3b531e3b284cb0",
+   "exportPixels": [
+    1080,
+    1920
+   ],
+   "rawCapture": "assets/store/raw/android/1.1.1/en-US/05-lines.png",
+   "rawSHA256": "3d1cdbaf24164d1b55a1aa9a72e315ef97a682f11736b8af45bd6d3a303549e7",
+   "sourceCropPixels": null,
+   "scaledCapturePixels": null,
+   "headline": "Every number explained",
+   "caption": "Each paystub line, compared with your work.",
+   "qualifier": "Illustrative data",
+   "productState": "confirmed-line-comparison-overtime-lower",
+   "accessRequirement": "Free; the Android app has no purchases"
+  },
+  {
+   "id": "05-private",
+   "export": "assets/store/exports/android/1.1.1/phone-en-US/05-private.png",
+   "exportSHA256": "de1a38e7550aaf0297d2450481701f5ade958b9d856aebcf3df7911af1c234ef",
+   "exportPixels": [
+    1080,
+    1920
+   ],
+   "rawCapture": "assets/store/raw/android/1.1.1/en-US/06-settings.png",
+   "rawSHA256": "cbbd6ebc8e48db958133d6ef136a58e7261fa8b8f2638147bb4803ac94b271ae",
+   "sourceCropPixels": null,
+   "scaledCapturePixels": null,
+   "headline": "Your pay stays on your phone",
+   "caption": "No account. No pay-data server.",
+   "qualifier": "Illustrative data",
+   "productState": "settings-privacy-local-data",
+   "accessRequirement": "Free; the Android app has no purchases"
+  }
+ ]
+}

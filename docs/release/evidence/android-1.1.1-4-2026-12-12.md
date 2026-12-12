@@ -44,3 +44,12 @@ to be uploaded. After the draft was staged, they replied "Yes, send 1.1.1", whic
 - Store-listing icon: at the owner's request, `scripts/play-api.py icon --set` replaced the en-US icon
   with `assets/store/creative/android/1.1.1/play-icon-512.png`, the same logo at 512x512. Edit
   `12665987344737560264`; readback image SHA-256 `3db4f98eb39b76a319ee65a1df1e579652839d69403c76ffcd36cc2ff8e0ed60`.
+- Feature graphic and phone screenshots, at the owner's request, through `scripts/play-api.py images`:
+  - Feature graphic: `assets/store/creative/android/1.1.1/feature-graphic-1024x500.png`, built from the iOS
+    1.2.0 header art and the app icon. Edit `13946680019018862467`; readback SHA-256
+    `b2973c59761e344392b20584a3ac5dd2e345854288a4de46aef421c907f6ac32`.
+  - Five phone screenshots, 1080x1920, replacing the two old ones. Edit `17371948639255127375`.
+    They are framed from real 1.1.1 debug-build screens captured by `StoreScreenshotsTest` on the
+    synthetic AVD, with synthetic shifts and paystub values and the status bar in demo mode. The
+    readback hashes match `assets/store/exports/android/1.1.1/phone-en-US/` in order. Captions are in
+    `assets/store/source/android/1.1.1/en-US.json`, and each frame is marked "Illustrative data".

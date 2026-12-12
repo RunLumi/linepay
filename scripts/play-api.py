@@ -146,38 +146,80 @@ def cmd_listing(edits, args):
         print("committed listing edit", e.commit())
 
 
-def check_icon(path):
-    """Play requires a 512 x 512 PNG for the store icon."""
+# Play's store-image rules: exact sizes for the icon and feature graphic, and for screenshots
+# 320-3840 px per side, at most 2:1, 2-8 images.
+IMAGE_RULES = {
+    "icon": {"exact": (ICON_SIZE, ICON_SIZE), "count": (1, 1), "formats": ("png",)},
+    "featureGraphic": {"exact": (1024, 500), "count": (1, 1), "formats": ("png", "jpeg")},
+    "phoneScreenshots": {"exact": None, "count": (2, 8), "formats": ("png", "jpeg")},
+}
+
+
+def image_size(path):
+    """Return (format, width, height) for a PNG or baseline/progressive JPEG."""
     data = Path(path).read_bytes()
-    if data[:8] != b"\x89PNG\r\n\x1a\n":
-        raise SystemExit("Store icon must be a PNG.")
-    width, height = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
-    if (width, height) != (ICON_SIZE, ICON_SIZE):
-        raise SystemExit(f"Store icon must be {ICON_SIZE}x{ICON_SIZE}; got {width}x{height}.")
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return "png", int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                break
+            marker, length = data[i + 1], int.from_bytes(data[i + 2:i + 4], "big")
+            if marker in (0xC0, 0xC1, 0xC2):
+                return "jpeg", int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+            i += 2 + length
+    raise SystemExit(f"{path}: store images must be PNG or JPEG.")
 
 
-def cmd_icon(edits, args):
-    """Read the store icon per language, or replace it with --set PNG."""
+def check_images(image_type, paths):
+    rule = IMAGE_RULES[image_type]
+    low, high = rule["count"]
+    if not low <= len(paths) <= high:
+        raise SystemExit(f"{image_type} needs {low}-{high} image(s); got {len(paths)}.")
+    for path in paths:
+        kind, width, height = image_size(path)
+        if kind not in rule["formats"]:
+            raise SystemExit(f"{path}: {image_type} must be {' or '.join(rule['formats']).upper()}.")
+        if rule["exact"] and (width, height) != rule["exact"]:
+            raise SystemExit(f"{path}: {image_type} must be {rule['exact'][0]}x{rule['exact'][1]}; got {width}x{height}.")
+        if not rule["exact"] and (min(width, height) < 320 or max(width, height) > 3840 or max(width, height) > 2 * min(width, height)):
+            raise SystemExit(f"{path}: screenshots need 320-3840 px per side and at most 2:1; got {width}x{height}.")
+
+
+def replace_images(edits, args, image_type, paths):
+    """Read store images per language, or replace them in every listing language and commit."""
     with Edit(edits) as e:
         languages = [item["language"] for item in edits.listings().list(packageName=PACKAGE, editId=e.id).execute().get("listings", [])]
-        if args.set is None:
+        if not paths:
             for language in languages:
-                images = edits.images().list(packageName=PACKAGE, editId=e.id, language=language, imageType="icon").execute()
-                print(language, json.dumps([{k: i.get(k) for k in ("id", "sha256")} for i in images.get("images", [])]))
+                images = edits.images().list(packageName=PACKAGE, editId=e.id, language=language, imageType=image_type).execute()
+                print(language, image_type, json.dumps([{k: i.get(k) for k in ("id", "sha256")} for i in images.get("images", [])]))
             return
         require_write(args)
-        check_icon(args.set)
+        check_images(image_type, paths)
         from googleapiclient.http import MediaFileUpload
 
         for language in languages:
-            edits.images().deleteall(packageName=PACKAGE, editId=e.id, language=language, imageType="icon").execute()
-            uploaded = edits.images().upload(
-                packageName=PACKAGE, editId=e.id, language=language, imageType="icon",
-                media_body=MediaFileUpload(args.set, mimetype="image/png"),
-            ).execute()
-            print("staged icon", language, uploaded["image"].get("sha256"))
-        print("committed icon edit", e.commit())
+            edits.images().deleteall(packageName=PACKAGE, editId=e.id, language=language, imageType=image_type).execute()
+            for path in paths:
+                kind, _, _ = image_size(path)
+                uploaded = edits.images().upload(
+                    packageName=PACKAGE, editId=e.id, language=language, imageType=image_type,
+                    media_body=MediaFileUpload(path, mimetype=f"image/{kind}"),
+                ).execute()
+                print("staged", image_type, language, uploaded["image"].get("sha256"))
+        print(f"committed {image_type} edit", e.commit())
 
+
+def cmd_icon(edits, args):
+    """Read the store icon, or replace it with --set PNG."""
+    replace_images(edits, args, "icon", [args.set] if args.set else [])
+
+
+def cmd_images(edits, args):
+    """Read or replace the feature graphic or phone screenshots, in the order given."""
+    replace_images(edits, args, args.type, args.set or [])
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -199,8 +241,11 @@ def main():
     listing.add_argument("--set-file", help='JSON like {"en-US": {"shortDescription": "..."}}')
     icon = sub.add_parser("icon", help="Read the store icon, or replace it with a 512x512 PNG.")
     icon.add_argument("--set", help="512x512 PNG to use as the store icon in every listing language.")
+    images = sub.add_parser("images", help="Read or replace the feature graphic or phone screenshots.")
+    images.add_argument("--type", required=True, choices=["featureGraphic", "phoneScreenshots"])
+    images.add_argument("--set", nargs="+", help="Image file(s) to use, in display order, in every listing language.")
     args = parser.parse_args()
-    {"status": cmd_status, "upload": cmd_upload, "send": cmd_send, "listing": cmd_listing, "icon": cmd_icon}[args.command](client(), args)
+    {"status": cmd_status, "upload": cmd_upload, "send": cmd_send, "listing": cmd_listing, "icon": cmd_icon, "images": cmd_images}[args.command](client(), args)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,10 @@
+{
+  "locale": "en-US",
+  "frames": [
+    {"id": "01-paycheck-check", "raw": "04-history.png", "headline": "Is your paycheck right?", "caption": "Compare your paystub with your hours.", "qualifier": "Illustrative data"},
+    {"id": "02-expected-pay", "raw": "01-today.png", "headline": "Know your pay before payday", "caption": "Log shifts. See your expected gross pay.", "qualifier": "Illustrative data"},
+    {"id": "03-paycheck-review", "raw": "03-check-result.png", "headline": "Check every paycheck", "caption": "Enter paystub figures. You confirm each one.", "qualifier": "Illustrative data"},
+    {"id": "04-line-by-line", "raw": "05-lines.png", "headline": "Every number explained", "caption": "Each paystub line, compared with your work.", "qualifier": "Illustrative data"},
+    {"id": "05-private", "raw": "06-settings.png", "headline": "Your pay stays on your phone", "caption": "No account. No pay-data server.", "qualifier": "Illustrative data"}
+  ]
+}

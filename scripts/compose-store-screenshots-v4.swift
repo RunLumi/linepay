@@ -1,6 +1,10 @@
 // Compose v4 App Store screenshots: bold Oxide canvas, large localized headline, unedited capture.
 //
-//   swift scripts/compose-store-screenshots-v4.swift CAPTIONS.json RAW_DIR OUT_DIR
+//   swift scripts/compose-store-screenshots-v4.swift CAPTIONS.json RAW_DIR OUT_DIR [WIDTHxHEIGHT]
+//
+// The optional size (default 1320x2868, the App Store 6.9-inch bucket) sets the output canvas;
+// Google Play phone screenshots use 1080x1920 because Play allows at most a 2:1 aspect ratio.
+// The layout is drawn at a 1320-point design width and scaled to the requested width.
 //
 // CAPTIONS.json: {"locale": "de-DE", "frames": [{"id", "raw", "headline", "caption", "qualifier"}]}
 // Pixels inside each raw capture are never edited; it is only scaled, rounded and framed.
@@ -78,20 +82,22 @@ func measure(_ string: NSAttributedString, width: CGFloat) -> CGFloat {
     ).height)
 }
 
-func compose(frame: Frame, rawDir: URL, out: URL, rtl: Bool) throws {
+func compose(frame: Frame, rawDir: URL, out: URL, rtl: Bool, canvas: CGSize) throws {
     guard let shot = NSImage(contentsOf: rawDir.appendingPathComponent(frame.raw)),
         let shotRep = shot.representations.first
     else { throw NSError(domain: "compose", code: 1, userInfo: [NSLocalizedDescriptionKey: "missing \(frame.raw)"]) }
-    let W = Layout.size.width, H = Layout.size.height
+    // Draw in design points (1320 wide) and scale to the requested pixel canvas.
+    let scale = canvas.width / Layout.size.width
+    let W = Layout.size.width, H = (canvas.height / scale).rounded()
     guard let cg = CGContext(
-        data: nil, width: Int(W), height: Int(H), bitsPerComponent: 8, bytesPerRow: 0,
+        data: nil, width: Int(canvas.width), height: Int(canvas.height), bitsPerComponent: 8, bytesPerRow: 0,
         space: CGColorSpace(name: CGColorSpace.sRGB)!,
         bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
     else { throw NSError(domain: "compose", code: 2) }
     NSGraphicsContext.saveGraphicsState()
     // AppKit's origin is bottom-left; flip so layout reads top-down.
-    cg.translateBy(x: 0, y: H)
-    cg.scaleBy(x: 1, y: -1)
+    cg.translateBy(x: 0, y: canvas.height)
+    cg.scaleBy(x: scale, y: -scale)
     let flipped = NSGraphicsContext(cgContext: cg, flipped: true)
     NSGraphicsContext.current = flipped
 
@@ -160,17 +166,26 @@ func compose(frame: Frame, rawDir: URL, out: URL, rtl: Bool) throws {
 }
 
 let args = CommandLine.arguments
-guard args.count == 4 else {
-    FileHandle.standardError.write("usage: compose-store-screenshots-v4.swift CAPTIONS.json RAW_DIR OUT_DIR\n".data(using: .utf8)!)
+guard args.count == 4 || args.count == 5 else {
+    FileHandle.standardError.write("usage: compose-store-screenshots-v4.swift CAPTIONS.json RAW_DIR OUT_DIR [WIDTHxHEIGHT]\n".data(using: .utf8)!)
     exit(2)
 }
+let canvas: CGSize = {
+    guard args.count == 5 else { return Layout.size }
+    let parts = args[4].split(separator: "x").compactMap { Double($0) }
+    guard parts.count == 2, parts[0] >= 320, parts[1] >= 320 else {
+        FileHandle.standardError.write("size must look like 1080x1920\n".data(using: .utf8)!)
+        exit(2)
+    }
+    return CGSize(width: parts[0], height: parts[1])
+}()
 do {
     let captions = try JSONDecoder().decode(Captions.self, from: Data(contentsOf: URL(fileURLWithPath: args[1])))
     let out = URL(fileURLWithPath: args[3], isDirectory: true)
     try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
     let rtl = ["ar", "he", "ur"].contains { captions.locale.hasPrefix($0) }
     for frame in captions.frames {
-        try compose(frame: frame, rawDir: URL(fileURLWithPath: args[2], isDirectory: true), out: out, rtl: rtl)
+        try compose(frame: frame, rawDir: URL(fileURLWithPath: args[2], isDirectory: true), out: out, rtl: rtl, canvas: canvas)
         print("\(captions.locale) \(frame.id)")
     }
 } catch {
