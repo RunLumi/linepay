@@ -110,6 +110,12 @@ class FakeEdits:
                 return Call({"listings": [{"language": "en-US"}]})
 
             def patch(self, language, body, **kw):
+                outer.log.append(("patch", language))
+                outer.listings_state[language] = body
+                return Call(body)
+
+            def update(self, language, body, **kw):
+                outer.log.append(("update", language))
                 outer.listings_state[language] = body
                 return Call(body)
 
@@ -250,6 +256,29 @@ class PlayAPITests(unittest.TestCase):
                 run(api.cmd_images, edits, allow_write=True, type="phoneScreenshots", set=shots)
             self.assertNotIn("commit", edits.log)
             self.assertNotIn(("deleteall", "en-US", "phoneScreenshots"), edits.log)
+
+
+    def listing_file(self, changes):
+        path = Path(tempfile.mkdtemp()) / "listings.json"
+        path.write_text(json.dumps(changes), encoding="utf-8")
+        return str(path)
+
+    def test_listing_patches_existing_and_adds_new_languages(self):
+        edits = FakeEdits()
+        full = {"title": "Paycheck Audit", "shortDescription": "Kurz", "fullDescription": "Lang"}
+        run(api.cmd_listing, edits, allow_write=True,
+            set_file=self.listing_file({"en-US": {"title": "Paycheck Audit"}, "de-DE": full}))
+        self.assertIn(("patch", "en-US"), edits.log)
+        self.assertIn(("update", "de-DE"), edits.log)
+        self.assertEqual("de-DE", edits.listings_state["de-DE"]["language"])
+        self.assertIn("commit", edits.log)
+
+    def test_new_language_needs_every_field_before_anything_is_staged(self):
+        edits = FakeEdits()
+        with self.assertRaises(SystemExit):
+            run(api.cmd_listing, edits, allow_write=True,
+                set_file=self.listing_file({"en-US": {"title": "Paycheck Audit"}, "fr-FR": {"title": "Paycheck Audit"}}))
+        self.assertNotIn("commit", edits.log)
 
 
 if __name__ == "__main__":

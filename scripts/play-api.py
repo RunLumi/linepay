@@ -141,8 +141,19 @@ def cmd_listing(edits, args):
                 limit = LISTING_FIELDS.get(field)
                 if limit is None or len(value) > limit:
                     raise SystemExit(f"{language}.{field}: unknown field or over {limit} characters.")
-            edits.listings().patch(packageName=PACKAGE, editId=e.id, language=language, body=fields).execute()
-            print("staged listing", language, sorted(fields))
+        existing = {item["language"] for item in edits.listings().list(packageName=PACKAGE, editId=e.id).execute().get("listings", [])}
+        for language, fields in changes.items():
+            if language in existing:
+                edits.listings().patch(packageName=PACKAGE, editId=e.id, language=language, body=fields).execute()
+                print("staged listing", language, sorted(fields))
+                continue
+            # patch only edits an existing language; a new language is created with update,
+            # which needs at least the title and both descriptions.
+            missing = sorted(set(LISTING_FIELDS) - set(fields))
+            if missing:
+                raise SystemExit(f"{language}: a new listing language needs {missing}.")
+            edits.listings().update(packageName=PACKAGE, editId=e.id, language=language, body={**fields, "language": language}).execute()
+            print("added listing", language)
         print("committed listing edit", e.commit())
 
 

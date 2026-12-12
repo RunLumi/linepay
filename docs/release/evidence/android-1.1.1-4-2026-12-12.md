@@ -53,3 +53,9 @@ to be uploaded. After the draft was staged, they replied "Yes, send 1.1.1", whic
     synthetic AVD, with synthetic shifts and paystub values and the status bar in demo mode. The
     readback hashes match `assets/store/exports/android/1.1.1/phone-en-US/` in order. Captions are in
     `assets/store/source/android/1.1.1/en-US.json`, and each frame is marked "Illustrative data".
+- Listing translations, at the owner's request: edit `13861289656314261181` added 70 languages
+  from `assets/store/metadata/android/1.1.1/`, so Play now has 71 listing languages with en-US unchanged.
+  Every language's readback matches its file. Translations were drafted by AI agents from the
+  en-US master and checked by the validator, a script check and a spot review of es-US and de-DE.
+  Native speakers have not reviewed them. Screenshots and the feature graphic stay English in
+  every language.
