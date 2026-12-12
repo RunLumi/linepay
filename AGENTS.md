@@ -23,7 +23,7 @@ Small fixes stay small.
 These are deliberately different:
 
 - Public product brand: **LinePaycheck**
-- vNext display name: **Paycheck Audit** (Oct 24; pending release)
+- Display name: **Paycheck Audit**
 - Repository: `streamentry/linepay`
 - iOS bundle ID: **`com.streamentry.linepay`**
 - Xcode project / scheme / target: `LinePay`
@@ -62,6 +62,7 @@ Do not load every document for every task.
 | New iOS feature | `.agents/skills/ios-feature/SKILL.md` |
 | Simulator / visual / Maestro QA | `.agents/skills/mobile-ui-qa/SKILL.md`, `docs/testing/maestro.md` |
 | TestFlight / release work | `.agents/skills/release-readiness/SKILL.md`, `docs/release/checklists/ios-before-first-testflight.md` |
+| Store uploads/listings via API | `scripts/asc-api.py`, [`play-api.py`](docs/release/android-play.md#api-workflow) |
 | Agent harness itself | `docs/engineering/agentic-development.md` |
 | Legal-risk, sharing, claims or release approval | `docs/legal/README.md`; `python3 scripts/legal_guardrails.py check` |
 
@@ -211,6 +212,6 @@ Do not create process artifacts for trivial reversible choices.
 
 Follow the [complexity budget and anti-goals](docs/engineering/agentic-development.md#complexity-budget); preserve payroll correctness, privacy, and data safety.
 
-Legal-risk closure requires the issue's actual acceptance evidence. Never turn source tests, mechanical hashes or a generated template into owner/counsel approval. App Store writes require the exact authorized request and release-evidence checks described in `docs/legal/README.md`.
+Legal-risk closure requires the issue's actual acceptance evidence. Never turn source tests, mechanical hashes or a generated template into owner/counsel approval. Store writes need the exact authorized request and evidence in `docs/legal/README.md`.
 
-ASC `2HR347AH8Q` (App Manager): team `7MBXZKYSY4`, app `6808889292`. Issuer: private `credential-reference.json`; verify GET before reuse. Keep credentials outside Git. See [release procedure](docs/release/api-and-testflight.md).
+ASC `2HR347AH8Q` (App Manager): team `7MBXZKYSY4`, app `6808889292`; issuer in private `credential-reference.json`. Credentials stay outside Git. See [procedure](docs/release/api-and-testflight.md).

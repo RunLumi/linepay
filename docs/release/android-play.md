@@ -48,7 +48,10 @@ certificate; retain source SHA, artifact hashes, certificate fingerprint and act
 ## Play Console
 
 Check for an existing listing before creating one. Preserve the package ID permanently.
-Use the current Play Console UI through the Browser plugin for this owner-authorized release.
+Use the Google Play Developer API through `scripts/play-api.py` for uploads, release notes,
+track changes and store-listing text (owner instruction, December 12, 2026). Use the Play Console
+UI only for what the API cannot do (app creation, policy declarations, app content, countries)
+or to read back what the API reports.
 App creation requires publisher attestations for Developer Program policies and U.S. export
 laws; technical tests do not supply those attestations. Keep an approval block visible rather
 than using another interface to bypass it.
@@ -60,7 +63,34 @@ Use real synthetic Android screenshots and the existing brand asset. Never reuse
 to imply Android features. Keep US payroll scope explicit and do not claim legal certification.
 
 Upload the signed AAB, confirm package/version/certificate readback, review the selected track
-and countries, then submit the authorized release. Record upload, review, testing availability
+and countries, then submit the authorized release.
+
+### API workflow
+
+Authenticate with the existing Play service account for developer account
+`8959600245071053925`. Point `LINEPAY_PLAY_SERVICE_ACCOUNT_JSON` at its key file in the owner's
+private key backup. Never copy that key into this repository, CI, release bundles or logs. The
+client needs `google-api-python-client` and `google-auth`. It reads by default; every write needs
+`--allow-write` and the owner's authorization for that exact action.
+
+```bash
+python3 scripts/play-api.py status
+python3 scripts/play-api.py --allow-write upload --aab PATH.aab --version-code N --name "1.1.0 (3) — Paycheck Audit" --notes-file NOTES.txt
+python3 scripts/play-api.py --allow-write send --version-code N
+python3 scripts/play-api.py listing
+python3 scripts/play-api.py --allow-write listing --set-file LISTING.json
+```
+
+- `upload` stages a **draft** release on the track (production by default). It keeps the live
+  completed release, drops stale console drafts, and fails if the bundle's versionCode differs.
+  Release names are limited to 50 characters.
+- `send` turns that draft into the track's single completed release (Play allows only one) and
+  commits. With managed publishing off, this sends it for review and it rolls out fully once
+  Google approves. Sending is a separate authorization from uploading.
+- `listing --set-file` patches title (30), short description (80) and full description (4000)
+  per language, then commits the edit. Each edit is deleted unless every step succeeds.
+- After any write, read back with `status` and the Publishing overview; record the bundle SHA-256
+  Play returns next to the local artifact hash. Record upload, review, testing availability
 and production availability separately. A saved draft or successful upload is not publication.
 Google may impose testing or account-verification requirements; report the actual console state.
 
