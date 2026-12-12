@@ -1,0 +1,14 @@
+{
+ "_comment": "Play listing language code -> iOS 1.2.0 metadata file whose name (title) to reuse, or null to write a new title.",
+ "ar": "ar-SA", "bn-BD": "bn-BD", "ca": "ca", "cs-CZ": "cs", "da-DK": "da", "de-DE": "de-DE",
+ "el-GR": "el", "es-ES": "es-ES", "es-419": "es-MX", "es-US": "es-MX", "fi-FI": "fi", "fr-CA": "fr-CA",
+ "fr-FR": "fr-FR", "gu": "gu-IN", "iw-IL": "he", "hi-IN": "hi", "hr": "hr", "hu-HU": "hu", "id": "id",
+ "it-IT": "it", "ja-JP": "ja", "kn-IN": "kn-IN", "ko-KR": "ko", "ml-IN": "ml-IN", "mr-IN": "mr-IN",
+ "ms": "ms", "nl-NL": "nl-NL", "no-NO": "no", "pa": "pa-IN", "pl-PL": "pl", "pt-BR": "pt-BR",
+ "pt-PT": "pt-PT", "ro": "ro", "ru-RU": "ru", "sk": "sk", "sl": "sl-SI", "sv-SE": "sv", "ta-IN": "ta-IN",
+ "te-IN": "te-IN", "th": "th", "tr-TR": "tr", "uk": "uk", "ur": "ur-PK", "vi": "vi", "zh-CN": "zh-Hans",
+ "zh-TW": "zh-Hant", "zh-HK": "zh-Hant",
+ "fil": null, "bg": null, "et": null, "lv": null, "lt": null, "sr": null, "fa": null, "sw": null,
+ "af": null, "hy-AM": null, "az-AZ": null, "ka-GE": null, "kk": null, "ne-NP": null, "si-LK": null,
+ "km-KH": null, "my-MM": null, "am": null, "sq": null, "mk-MK": null, "is-IS": null, "eu-ES": null, "gl-ES": null
+}

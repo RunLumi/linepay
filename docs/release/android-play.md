@@ -100,6 +100,11 @@ python3 scripts/play-api.py --allow-write images --type phoneScreenshots --set a
   Then pull `/data/local/tmp/store-*.png` and frame them with
   `swift scripts/compose-store-screenshots-v4.swift CAPTIONS.json RAW_DIR OUT_DIR 1080x1920`.
   Play allows at most a 2:1 ratio, so the iPhone canvas size cannot be reused.
+- Listing translations live in `assets/store/metadata/android/1.1.1/`, one `<play-code>.json` per
+  language, with `BRIEF.md`, `locales.json` and `validate_listing.py`. Merge them into one
+  `{code: fields}` file for `listing --set-file`. It patches existing languages and adds new ones
+  with `update`, which needs the title and both descriptions. The Android app's screens are
+  English-only, and every translated listing says so.
 - `images --set` replaces the feature graphic (exactly 1024x500) or the phone screenshots (2-8 files,
   in display order) in every listing language, and commits.
 - `icon --set` replaces the store-listing icon in every listing language with a 512x512 PNG and
