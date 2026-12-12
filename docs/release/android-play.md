@@ -111,6 +111,12 @@ python3 scripts/play-api.py --allow-write images --type phoneScreenshots --set a
   each language into `OUT/<play-code>/` and upload with `images --type phoneScreenshots --set-dir OUT`,
   which replaces only those languages. The 350 PNGs stay in the private release bundle; their
   hashes are in `localized-exports-sha256.json`.
+- Localized feature graphics: `swift scripts/compose-play-feature-graphic.swift ART ICON METADATA_DIR
+  CAPTIONS_DIR OUT` writes `OUT/<play-code>/feature-graphic.png` for every caption file. It reuses
+  frame `01-paycheck-check`'s checked headline and caption and the listing title's subtitle, and
+  mirrors the art for right-to-left languages. Upload with `images --type featureGraphic --set-dir OUT`.
+  The PNGs stay in the private release bundle; their hashes are in
+  `localized-feature-graphics-sha256.json`.
 - `images --set` replaces the feature graphic (exactly 1024x500) or the phone screenshots (2-8 files,
   in display order) in every listing language, and commits.
 - `icon --set` replaces the store-listing icon in every listing language with a 512x512 PNG and
