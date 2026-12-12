@@ -75,7 +75,7 @@ client needs `google-api-python-client` and `google-auth`. It reads by default; 
 
 ```bash
 python3 scripts/play-api.py status
-python3 scripts/play-api.py --allow-write upload --aab PATH.aab --version-code N --name "1.1.0 (3) — Paycheck Audit" --notes-file NOTES.txt
+python3 scripts/play-api.py --allow-write upload --aab PATH.aab --version-code N --name "1.1.0 (3) — Paycheck Audit" --notes-file NOTES.txt --mapping apps/android/app/build/outputs/mapping/release/mapping.txt
 python3 scripts/play-api.py --allow-write send --version-code N
 python3 scripts/play-api.py listing
 python3 scripts/play-api.py --allow-write listing --set-file LISTING.json
@@ -84,6 +84,7 @@ python3 scripts/play-api.py --allow-write listing --set-file LISTING.json
 - `upload` stages a **draft** release on the track (production by default). It keeps the live
   completed release, drops stale console drafts, and fails if the bundle's versionCode differs.
   Release names are limited to 50 characters.
+  Pass `--mapping` for R8 release builds so Play can deobfuscate crash reports.
 - `send` turns that draft into the track's single completed release (Play allows only one) and
   commits. With managed publishing off, this sends it for review and it rolls out fully once
   Google approves. Sending is a separate authorization from uploading.

@@ -89,6 +89,13 @@ def cmd_upload(edits, args):
         print("uploaded", json.dumps(bundle))
         if bundle["versionCode"] != args.version_code:
             raise SystemExit(f"Bundle versionCode {bundle['versionCode']} != expected {args.version_code}.")
+        if args.mapping:
+            edits.deobfuscationfiles().upload(
+                packageName=PACKAGE, editId=e.id, apkVersionCode=args.version_code,
+                deobfuscationFileType="proguard",
+                media_body=MediaFileUpload(args.mapping, mimetype="application/octet-stream", resumable=True),
+            ).execute()
+            print("uploaded R8 mapping for versionCode", args.version_code)
         track = edits.tracks().get(packageName=PACKAGE, editId=e.id, track=args.track).execute()
         kept = [r for r in track.get("releases", []) if r.get("status") != "draft"]
         draft = {
@@ -148,6 +155,7 @@ def main():
     up.add_argument("--version-code", type=int, required=True)
     up.add_argument("--name", required=True)
     up.add_argument("--notes-file", required=True)
+    up.add_argument("--mapping", help="R8 mapping.txt, so Play can deobfuscate crash reports.")
     up.add_argument("--language", default="en-US")
     up.add_argument("--track", choices=sorted(TRACKS), default="production")
     send = sub.add_parser("send", help="Send a staged draft release for review.")

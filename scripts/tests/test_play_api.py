@@ -75,6 +75,16 @@ class FakeEdits:
 
         return Bundles()
 
+    def deobfuscationfiles(self):
+        outer = self
+
+        class Files:
+            def upload(self, apkVersionCode, deobfuscationFileType, **kw):
+                outer.log.append(("mapping", apkVersionCode, deobfuscationFileType))
+                return Call({})
+
+        return Files()
+
     def listings(self):
         outer = self
 
@@ -111,7 +121,8 @@ class PlayAPITests(unittest.TestCase):
     def test_upload_stages_draft_and_keeps_live_release(self):
         edits = FakeEdits({"production": [COMPLETED_V2, {"status": "draft"}]})
         run(api.cmd_upload, edits, allow_write=True, aab="a.aab", version_code=3, name="1.1.0 (3)",
-            notes_file=self.notes(), language="en-US", track="production")
+            notes_file=self.notes(), language="en-US", track="production", mapping="mapping.txt")
+        self.assertIn(("mapping", 3, "proguard"), edits.log)
         releases = edits.tracks_state["production"]
         self.assertEqual(releases[0], COMPLETED_V2)
         self.assertEqual(releases[1]["status"], "draft")
@@ -122,14 +133,15 @@ class PlayAPITests(unittest.TestCase):
     def test_upload_rejects_long_release_name(self):
         with self.assertRaises(SystemExit):
             run(api.cmd_upload, FakeEdits(), allow_write=True, aab="a.aab", version_code=3, name="x" * 51,
-                notes_file=self.notes(), language="en-US", track="production")
+                notes_file=self.notes(), language="en-US", track="production", mapping=None)
 
     def test_upload_wrong_version_discards_edit(self):
         edits = FakeEdits(bundle_version=2)
         with self.assertRaises(SystemExit):
             run(api.cmd_upload, edits, allow_write=True, aab="a.aab", version_code=3, name="1.1.0 (3)",
-                notes_file=self.notes(), language="en-US", track="production")
+                notes_file=self.notes(), language="en-US", track="production", mapping="mapping.txt")
         self.assertNotIn("commit", edits.log)
+        self.assertFalse(any(isinstance(item, tuple) and item[0] == "mapping" for item in edits.log))
         self.assertEqual(edits.log[-1], "delete")
 
     def test_send_makes_draft_the_single_completed_release(self):
