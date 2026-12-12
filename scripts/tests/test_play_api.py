@@ -191,15 +191,16 @@ class PlayAPITests(unittest.TestCase):
         self.assertIn("commit", edits.log)
 
 
-    def png(self, size):
+    def png(self, size, height=None):
         import struct
         import zlib
+        height = height or size
         row = b"\x00" + b"\x00\x80\x80" * size
         def chunk(kind, data):
             return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
-        data = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
-                + chunk(b"IDAT", zlib.compress(row * size)) + chunk(b"IEND", b""))
-        path = Path(tempfile.mkdtemp()) / f"icon-{size}.png"
+        data = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, height, 8, 2, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(row * height)) + chunk(b"IEND", b""))
+        path = Path(tempfile.mkdtemp()) / f"image-{size}x{height}.png"
         path.write_bytes(data)
         return str(path)
 
@@ -223,6 +224,32 @@ class PlayAPITests(unittest.TestCase):
     def test_icon_write_needs_allow_write(self):
         with self.assertRaises(SystemExit):
             run(api.cmd_icon, FakeEdits(), allow_write=False, set=self.png(512))
+
+
+    def test_screenshots_replace_in_order_and_commit(self):
+        edits = FakeEdits()
+        shots = [self.png(540, 960), self.png(540, 960), self.png(540, 960)]
+        run(api.cmd_images, edits, allow_write=True, type="phoneScreenshots", set=shots)
+        self.assertIn(("deleteall", "en-US", "phoneScreenshots"), edits.log)
+        self.assertEqual(3, edits.log.count(("image", "en-US", "phoneScreenshots")))
+        self.assertIn("commit", edits.log)
+
+    def test_feature_graphic_needs_exact_size(self):
+        edits = FakeEdits()
+        run(api.cmd_images, edits, allow_write=True, type="featureGraphic", set=[self.png(1024, 500)])
+        self.assertIn("commit", edits.log)
+        refused = FakeEdits()
+        with self.assertRaises(SystemExit):
+            run(api.cmd_images, refused, allow_write=True, type="featureGraphic", set=[self.png(1024, 512)])
+        self.assertNotIn("commit", refused.log)
+
+    def test_screenshots_refuse_bad_ratio_or_count(self):
+        for shots in ([self.png(400, 900), self.png(400, 900)], [self.png(540, 960)]):
+            edits = FakeEdits()
+            with self.subTest(count=len(shots)), self.assertRaises(SystemExit):
+                run(api.cmd_images, edits, allow_write=True, type="phoneScreenshots", set=shots)
+            self.assertNotIn("commit", edits.log)
+            self.assertNotIn(("deleteall", "en-US", "phoneScreenshots"), edits.log)
 
 
 if __name__ == "__main__":

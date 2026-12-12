@@ -81,6 +81,8 @@ python3 scripts/play-api.py listing
 python3 scripts/play-api.py --allow-write listing --set-file LISTING.json
 python3 scripts/play-api.py icon
 python3 scripts/play-api.py --allow-write icon --set assets/store/creative/android/1.1.1/play-icon-512.png
+python3 scripts/play-api.py --allow-write images --type featureGraphic --set assets/store/creative/android/1.1.1/feature-graphic-1024x500.png
+python3 scripts/play-api.py --allow-write images --type phoneScreenshots --set assets/store/exports/android/1.1.1/phone-en-US/*.png
 ```
 
 - `upload` stages a **draft** release on the track (production by default). It keeps the live
@@ -92,6 +94,14 @@ python3 scripts/play-api.py --allow-write icon --set assets/store/creative/andro
   Google approves. Sending is a separate authorization from uploading.
 - `listing --set-file` patches title (30), short description (80) and full description (4000)
   per language, then commits the edit. Each edit is deleted unless every step succeeds.
+- Store screenshots come from real Android screens with synthetic data. Pass
+  `-Pandroid.testInstrumentationRunnerArguments.class=com.streamentry.linepay.android.StoreScreenshotsTest`
+  and `-Pandroid.testInstrumentationRunnerArguments.storeScreenshots=true` to `:app:connectedDebugAndroidTest`.
+  Then pull `/data/local/tmp/store-*.png` and frame them with
+  `swift scripts/compose-store-screenshots-v4.swift CAPTIONS.json RAW_DIR OUT_DIR 1080x1920`.
+  Play allows at most a 2:1 ratio, so the iPhone canvas size cannot be reused.
+- `images --set` replaces the feature graphic (exactly 1024x500) or the phone screenshots (2-8 files,
+  in display order) in every listing language, and commits.
 - `icon --set` replaces the store-listing icon in every listing language with a 512x512 PNG and
   commits; listing changes go to Google review like a release.
 - After any write, read back with `status` and the Publishing overview; record the bundle SHA-256
