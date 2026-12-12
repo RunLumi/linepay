@@ -1,0 +1,40 @@
+{
+ "locale": "tr-TR",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Maaşın doğru mu?",
+   "caption": "Maaş bordronu çalıştığın saatlerle karşılaştır.",
+   "qualifier": "Örnek veriler · Uygulama ekranları İngilizce"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Maaş gününden önce öğren",
+   "caption": "Vardiyaları kaydet. Beklenen brüt ücreti gör.",
+   "qualifier": "Örnek veriler · Uygulama ekranları İngilizce"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Her maaşı kontrol et",
+   "caption": "Bordro rakamlarını gir. Her birini sen onaylarsın.",
+   "qualifier": "Örnek veriler · Uygulama ekranları İngilizce"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Her rakam açıklanır",
+   "caption": "Her satırın izini işe ve bordroya kadar sür.",
+   "qualifier": "Örnek veriler · Uygulama ekranları İngilizce"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Maaşın telefonunda kalır",
+   "caption": "Hesap yok. Maaş verisi sunucusu yok.",
+   "qualifier": "Örnek veriler · Uygulama ekranları İngilizce"
+  }
+ ]
+}

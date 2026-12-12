@@ -1,0 +1,40 @@
+{
+ "locale": "ko-KR",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "급여, 맞게 받았나요?",
+   "caption": "급여명세서와 근무 시간을 비교해 보세요.",
+   "qualifier": "예시 데이터 · 앱 화면은 영어입니다"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "월급날 전에 미리 확인",
+   "caption": "근무를 기록하고 예상 총급여를 확인하세요.",
+   "qualifier": "예시 데이터 · 앱 화면은 영어입니다"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "급여를 매번 확인하세요",
+   "caption": "명세서 금액을 입력하고 직접 확인하세요.",
+   "qualifier": "예시 데이터 · 앱 화면은 영어입니다"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "모든 숫자에 근거를",
+   "caption": "각 항목을 근무 기록과 명세서까지 추적.",
+   "qualifier": "예시 데이터 · 앱 화면은 영어입니다"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "급여 정보는 내 폰에만",
+   "caption": "계정 없음. 급여 데이터 서버 없음.",
+   "qualifier": "예시 데이터 · 앱 화면은 영어입니다"
+  }
+ ]
+}

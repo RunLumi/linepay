@@ -1,0 +1,40 @@
+{
+ "locale": "pl-PL",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Pensja się zgadza?",
+   "caption": "Porównaj pasek wypłaty z przepracowanymi godzinami.",
+   "qualifier": "Dane poglądowe · Ekrany aplikacji po angielsku"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Wiesz, ile dostaniesz",
+   "caption": "Zapisuj zmiany. Zobacz oczekiwaną kwotę brutto.",
+   "qualifier": "Dane poglądowe · Ekrany aplikacji po angielsku"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Sprawdź każdą wypłatę",
+   "caption": "Wpisz kwoty z paska. Każdą potwierdzasz sam.",
+   "qualifier": "Dane poglądowe · Ekrany aplikacji po angielsku"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Każda kwota wyjaśniona",
+   "caption": "Powiąż każdy wiersz z pracą i paskiem wypłaty.",
+   "qualifier": "Dane poglądowe · Ekrany aplikacji po angielsku"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Pensja zostaje w telefonie",
+   "caption": "Bez konta. Bez serwera danych o płacy.",
+   "qualifier": "Dane poglądowe · Ekrany aplikacji po angielsku"
+  }
+ ]
+}

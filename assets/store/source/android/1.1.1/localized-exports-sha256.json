@@ -1,0 +1,492 @@
+{
+ "af": {
+  "01-paycheck-check.png": "1dbbb5a39b3ed061eb2d1e2bedf7408e5f47cb7f198ceaec0189329b8a4237c7",
+  "02-expected-pay.png": "4a57ff3a157d4f5f137047c42e9d3a172663bf150a15bf3ea3af2b28ee7501a3",
+  "03-paycheck-review.png": "8f75afcb853ddfc11e7fafbc30b5e6958749fe8686415dfc50b2bde4890acb53",
+  "04-line-by-line.png": "25c1ea44d957fcc561814c085411be4cf643a791a6395a4e84ced6389ffb22e3",
+  "05-private.png": "b6ec169ab874c325d668c00f723af11c10822b0575eeadeefb6dfc3d3d4d48bb"
+ },
+ "am": {
+  "01-paycheck-check.png": "5e5df6590b0d86fa7dd37aa48b0e3f4fd1257f59aa0a78fa566f1fe5d3d34ce2",
+  "02-expected-pay.png": "fe6509f7bbe94cca5a0e6b9eda38278375a2a55c7ee53bd94b3fa88a6d89b1d6",
+  "03-paycheck-review.png": "480a23888be9576e1407661ee1ea0bf631e81b8f5d722d0dc7e42dd365b67108",
+  "04-line-by-line.png": "8bfdb4c513f6f45b872622b848da9ec47daa9f58af96e16556ef68a60ce16690",
+  "05-private.png": "75d4469ed5e42ce8f1c57441d0b24de26c74c75159fba6340f89e4b01029bf28"
+ },
+ "ar": {
+  "01-paycheck-check.png": "dc4f6f0f9b4447a8852da24c5935f4732a96ffd194ce576483dc9947d0e696ab",
+  "02-expected-pay.png": "b6bb568716b8650ff6c4b12b7146fdd360bc833e7611cca2419c32fc81b4965f",
+  "03-paycheck-review.png": "4a3133bdd2a7333792e73fbdbc805c996e292812590c3c07a4841bfa5b3f157b",
+  "04-line-by-line.png": "5a2210d85b26fb4f2e8eaf418c344d1c131391673ae64931d1483c362cdbd869",
+  "05-private.png": "0f1c8da843ce7b15aaef30ae81af9e5571e185ed3594d4bc3786bed04dbfd01e"
+ },
+ "az-AZ": {
+  "01-paycheck-check.png": "1b125f123ace9110f2591f8cc6c5a64b51ec01d4c19d05718bcc0688d4ff92fc",
+  "02-expected-pay.png": "8aa0837dfbc5a47f87dfe95ea9aa1814713f42fa41325f11f50468187df85bff",
+  "03-paycheck-review.png": "873798a782ca9a4916375d2d032d58474c002e8cd297ffdead199bdc028f89e5",
+  "04-line-by-line.png": "a7c7f35c9a71d493e4b3daa7b421e7eb329696dc990d4b49edc8838b59fac11f",
+  "05-private.png": "710afaaf213f87b24781b0c9624865d993fbcabf352e7dc4ccc840beb42fb2e9"
+ },
+ "bg": {
+  "01-paycheck-check.png": "12d07653949532eac9f25c8e91cf6f081e29725290c3b2c401bd5cd152cedc27",
+  "02-expected-pay.png": "3f881138d6f67e62f23131ee281ba3e659c8c6dc9970fda0cb880e58c7c21abf",
+  "03-paycheck-review.png": "8fe5b722ca501e32952edeb94b1bfed8bd72148de93838f50d4e69b0f5105434",
+  "04-line-by-line.png": "390a6da393b7acd890c0fbed4a56e20f058378516ec705c367b3e7b25ccdebeb",
+  "05-private.png": "2a428c9da706c89590010f185b39638db4584da033f0da153e424a7295d1c440"
+ },
+ "bn-BD": {
+  "01-paycheck-check.png": "a64bfda0c8346841aad11c5743325bc04df4e8ffa1a87c08979714a10daf37c8",
+  "02-expected-pay.png": "bda3acbe6360406ae27eb95c4381c91b717d3019a05df25fa0f7182666d53030",
+  "03-paycheck-review.png": "18dbc0e406a57c95eb33172ab6faeefe4dc70e163bbd72a6267a5a9ac87e7112",
+  "04-line-by-line.png": "51975f0a3f026908e4cca9763d8af60861660ac089abc3551fdbe5c8d459aa2b",
+  "05-private.png": "0caaf1d2d75fb459f1f75e9d937170c8a2ecd674640f8a7cd6995bac89cc06ad"
+ },
+ "ca": {
+  "01-paycheck-check.png": "dd3383a566dbb0ce76debf22ceaa57d309ad07a587b6fcc4d9590ce919688cda",
+  "02-expected-pay.png": "6088e8249ca0b77a8da6e81f43b94f85da01e0d827974be490bbe480d02d3142",
+  "03-paycheck-review.png": "9bd47cd52d501ea3f239df7c06af8474c2fe474647345f3abe886efd277d3588",
+  "04-line-by-line.png": "d5bf2379320183272c96d23a2437adcd1b21445cc47b7d77a90e060807800b53",
+  "05-private.png": "98863e1bc446b535a56d6fdeaf63760b3c12845e69c4e851ed96de2c1c425525"
+ },
+ "cs-CZ": {
+  "01-paycheck-check.png": "62f6f5c02ee5d48cf62470c54b62c050a84a78579a902ca33e5eae902059c04a",
+  "02-expected-pay.png": "98b68518a7df189689b7c9a26d65093f3792e53004a9330a4688d0fb4edab61a",
+  "03-paycheck-review.png": "22c10db6c6775a4ca90abe5ce16809810e360ea50c860ef2a23ddbdbee2daa77",
+  "04-line-by-line.png": "d29afaca2dbee045307868be561cc4298b06ecc791f1f015efe070a14b0d04a4",
+  "05-private.png": "61927902fd4fda12d7642e5a8ac1096cf01d9b9145c0b460295688aa20dd14ff"
+ },
+ "da-DK": {
+  "01-paycheck-check.png": "00ab486389555767a56fdefe04580636c163304ad69ead594fa49ad1f5a94ef9",
+  "02-expected-pay.png": "9385090b217a24b2a4235323e191f185a2c7e8c2a141e53adfae3244cc8a5c6f",
+  "03-paycheck-review.png": "5f6d33806cce22c45b03e67b7e0c1f18f805ea7e25fb5b8a9c804c880f2ea973",
+  "04-line-by-line.png": "2d2c2ba16e28ce1124c1ae69dea730d35de0ca507c405e65759c9475d84f9630",
+  "05-private.png": "ebb96580ca51a77915744950d1655499f35ecbf3f28e78a831b1f509936677d1"
+ },
+ "de-DE": {
+  "01-paycheck-check.png": "0b74a2764600a01570338f858b6a1d74b3a909e7de6474db0f0f773351464ab2",
+  "02-expected-pay.png": "220aceb62ce058bed235430081a00355ad8670c2aaeaad7b9da1f4dbb327aa44",
+  "03-paycheck-review.png": "6f56c957b938b80a6721649807862c72f4351e60be918a4c72213de82e1b3bd6",
+  "04-line-by-line.png": "9a64a9cc11910bdade7e582b371740f6fa72142e1b07bc029141c46bbf20b2b7",
+  "05-private.png": "cdcea075c0e1bb71bb9991780ddbfc20c7968c193b7d0da6a5ed148d7c911e9d"
+ },
+ "el-GR": {
+  "01-paycheck-check.png": "1be7a7a86255f11e867a7f3f0825d4c12fc3b30937d1673af689df3a40ac986a",
+  "02-expected-pay.png": "50f78baff0efcfbdf1005711a5d058db5a20a59c9a93c97400ccf5c863140f0f",
+  "03-paycheck-review.png": "b126b88b43afa05578e553778abaeb3c2103a2a1c755587f4b22c314c8ed6e1d",
+  "04-line-by-line.png": "58d0b790016dd17223f4716becba58fe01a8902c3b6a0c2c18e988b7a7a6efc0",
+  "05-private.png": "080f7426e5afe0d544a6044fd5101cd31f7a99bb6356a15ed0334d2c2977e4eb"
+ },
+ "es-419": {
+  "01-paycheck-check.png": "817737b277ae699f774b74df5270591f57c7ab9a0816fb297dbfb6d43f5e7c56",
+  "02-expected-pay.png": "4b30536a01b3e2fad3787ac5a7f7ec3ff8d7b731eeb3d9560f8cdabb370c89f1",
+  "03-paycheck-review.png": "7867dcc2e3c6dd83f1e2e22c6e0bc66bfcf3db9e9490a0fca922966ae4e4edc2",
+  "04-line-by-line.png": "d9ae10698a1521951369b9b21ca3de13e03f9334ebc4b97ae94ebab0305c898c",
+  "05-private.png": "52534f32fb0882f550dbedc87141db2b357f29c505bb01980e370dea3e37965c"
+ },
+ "es-ES": {
+  "01-paycheck-check.png": "79748590b6554dbdb3f443c31bc72d0d48cdceba736aed1b40b6acdc5ee69726",
+  "02-expected-pay.png": "9108e07f50b093ed28a0b9abd36f97199fc7f6de94b5cfbcde7047f9d31d4859",
+  "03-paycheck-review.png": "b57a62538d5a079915123f211ef9b625dcbc504802816083b3149689187a3920",
+  "04-line-by-line.png": "38fb17dc9c90d3b7098650868e87e6e830e1aaff253ea2f55e67e902c5f0db56",
+  "05-private.png": "38c05e20b88082912c392258627e33a5fc91c67c74005a2369a542b816744632"
+ },
+ "es-US": {
+  "01-paycheck-check.png": "817737b277ae699f774b74df5270591f57c7ab9a0816fb297dbfb6d43f5e7c56",
+  "02-expected-pay.png": "4b30536a01b3e2fad3787ac5a7f7ec3ff8d7b731eeb3d9560f8cdabb370c89f1",
+  "03-paycheck-review.png": "7867dcc2e3c6dd83f1e2e22c6e0bc66bfcf3db9e9490a0fca922966ae4e4edc2",
+  "04-line-by-line.png": "d9ae10698a1521951369b9b21ca3de13e03f9334ebc4b97ae94ebab0305c898c",
+  "05-private.png": "52534f32fb0882f550dbedc87141db2b357f29c505bb01980e370dea3e37965c"
+ },
+ "et": {
+  "01-paycheck-check.png": "3aed5bc0de34046618d00a4b697ccdb77d50488b262c1265c1480e0a0ddc69ff",
+  "02-expected-pay.png": "74316f0637f7b0eb218ab4b7b94e9d7f010bfb9d993f160d5ab883608a83c212",
+  "03-paycheck-review.png": "a32fc277ba39ed3aad30d9cf2c95b09890fd35965500c9a2cac7fe48632a7be6",
+  "04-line-by-line.png": "1bffacf950cc5f5039fe0fe9ec8e8182be7b60a51035fd311bfbf057bbabedec",
+  "05-private.png": "68987600cfb28d734b3b5fa9863d9520fd744966e2a29ac7c5cc472d8d714360"
+ },
+ "eu-ES": {
+  "01-paycheck-check.png": "bd4dcec00dbb067d4638862c8a905718d3ebb3d148a4440f5cce949f7d12d28b",
+  "02-expected-pay.png": "66161c2e761d951fd13d7c8ad5f7d8d2fdea4d5289a4d0571bf4626c4fbd8653",
+  "03-paycheck-review.png": "9ae78fbcbfad2162e60bf17d59fd1ba185c1ea1c01d213fc40a425ac3897bf4c",
+  "04-line-by-line.png": "0fb10030510093e149bade5c28a7a9184af3ff005741c024e45b6566236d36b5",
+  "05-private.png": "d392bc800100bef51d42497ba64b1f322f2ae0e786aa2ea5ea96a37f5f75af8a"
+ },
+ "fa": {
+  "01-paycheck-check.png": "c60f1301e3cfa6e4e6a0d4819aa1a8cc3fc29f6954536f5972aa1cdcbed0e5a4",
+  "02-expected-pay.png": "1ce3de0d84f6978fc4171e92c73704a1392eeed836fdb67fca54b420d3513ac8",
+  "03-paycheck-review.png": "8061a27d4264b46b3719e91e2d6f4d67c567adc403ca70093617d352ed870c2b",
+  "04-line-by-line.png": "46abd42a3730f26a919b3c091761f2177d2a916a014d72d16419c221c7527309",
+  "05-private.png": "e6e99f7ff7fbb882f5e442426a0d6ba7aeb0d74a6340b0553109a8f0c99b1aeb"
+ },
+ "fi-FI": {
+  "01-paycheck-check.png": "b241f6edfec1cf2f556989a5c1d3b82686673c652b27dcdb2ca35d27e62fe682",
+  "02-expected-pay.png": "b523fc23a3abc711add493a7f40e237a03b04e3fbcb43c04fe3401f17b2cb4f6",
+  "03-paycheck-review.png": "205d29525ceffa150cb17a4a5c4830209f0643693928a586a070e676b0f70c20",
+  "04-line-by-line.png": "f0e793160536aa959dfb33e3bae5839432716e505cf738fac7b9082225388a41",
+  "05-private.png": "cc656326813b7d2a94dce7ac53629722ad3dd0da271ac3bee669a3790e9f163c"
+ },
+ "fil": {
+  "01-paycheck-check.png": "b4a56cdd44b6cec36e2297e231f9db2aa913f732ebfea25223ba447403fda1a6",
+  "02-expected-pay.png": "17ab04fdc63d851c779b208c9054a42a55da063e752d5ce09572028094be371b",
+  "03-paycheck-review.png": "ac6751a4573bd43a400a10c45d109b5ba10582abc86f43bff60fa025105acfbd",
+  "04-line-by-line.png": "c710b03b351f827f8ee93caee1f47117dc5520574c72cb33d033276dd7f75ae8",
+  "05-private.png": "e22dbc638e51114b4d8bbd9a5fa69b42f51cef7eef9c1fc342bee44d3322e3d5"
+ },
+ "fr-CA": {
+  "01-paycheck-check.png": "95f12b1913cbff87183dd4c0ddef1c375b2731e375e91e747b00e762e247ebf3",
+  "02-expected-pay.png": "d43931562b93a12d2d9ba5a28bf39cd9878e1ea2cd348589da4cb3155dfbef53",
+  "03-paycheck-review.png": "cad27048eaa6f9deba175f32988bb5f4fe37514c35a887296b4737ac7d933095",
+  "04-line-by-line.png": "466dcfacac46a91016ee0f70ca39cf64f6b6c46876952207a7f422c5babd06e5",
+  "05-private.png": "f4718fb6f873e43fc6e7b881a6eaaad1d6e1400fd9538286e4f50bccc9650dd4"
+ },
+ "fr-FR": {
+  "01-paycheck-check.png": "30deee40960bc5efc37d56d861071537db88336c9d90e7573e664c430e225f6b",
+  "02-expected-pay.png": "aa36ca24123e6f034111634978f55cd6fe1cf8a0593616cdc03e5eaeca2229fa",
+  "03-paycheck-review.png": "e96ea284f4c9aefc124744c863b9cc9255db75514f04939526b8883edbb79aaf",
+  "04-line-by-line.png": "2801d9860f5828cc17b91315a3782c57b942c21e296e3db0ff88e6c7a72d2212",
+  "05-private.png": "c9de58838ed9117e95685d2a1b8d4cf9bcf8e7abf1855c9ed3d80cf4d6048c9c"
+ },
+ "gl-ES": {
+  "01-paycheck-check.png": "b5f03b125d937a38e1f81c5192712891458fae6809474e91c66cd8770f04a617",
+  "02-expected-pay.png": "a996667f650708e303ae21d81ddbd713861293d4a9c63933d8815620c0c06ba6",
+  "03-paycheck-review.png": "2bff92655e86a73d54561ef78ca65a3e9ccb4ec78d681fe029c4c4c7d1d97cbe",
+  "04-line-by-line.png": "f754dc84bde041d49e3ebe49edf6dded11be1100fbed3b577ff843994775a3e7",
+  "05-private.png": "22a925329da8c5923bd94aa040758b050fe313880ea2bf56b0cef22bf9623adb"
+ },
+ "gu": {
+  "01-paycheck-check.png": "1b53f5d45a59851f4edd06d5d2463d181c0aa4e212ae9e8a23623a709a9681c8",
+  "02-expected-pay.png": "7e3702293c96336ff8e47acf5f55ff5ba693f9fa29072ce182c5dd099c21f6d0",
+  "03-paycheck-review.png": "21604ef47160652b9db8a7502a7e501b2f97dffd10d01b98b0314c3194ea2214",
+  "04-line-by-line.png": "e85ce8bb638262662d6040cc446f106f34550cca179972ac470d7792aeb8559f",
+  "05-private.png": "3ba53c21d7c06759fcc6a47f51dc4944316ff729cab6d42d9074ea64d70492d2"
+ },
+ "hi-IN": {
+  "01-paycheck-check.png": "ac1af824222358035a8561f9b3c5a1f0dc171352fc795fc89ca420de8881c82e",
+  "02-expected-pay.png": "54e7c256d19d0b873b77f451ee3ce32bf0af9c796cf2ad45a0ddb2ddc00c1540",
+  "03-paycheck-review.png": "86970c975028a54188238950e86b8065c879a3e06cefcaf0403cc1effa496a81",
+  "04-line-by-line.png": "88120750f5281312be36832047d2ef20bdca25c17bc294bceeb0e103139573bd",
+  "05-private.png": "d43e240d673a1349843d4a27a7b27ae66748a2fdce720ba3f04e28d5b3c79b92"
+ },
+ "hr": {
+  "01-paycheck-check.png": "1fbf1a92c1f39dfdf421c97e470c6d7a99b169deee8672eed97b5875b0421c1c",
+  "02-expected-pay.png": "5b1753d81b4cfc463ba7441925ee3a52ee4368dc8909018b31f382afc098c48b",
+  "03-paycheck-review.png": "d35e73e2b1a81e55f7c9518959e3406288b1203e6d1337be42717da0e8e10dc8",
+  "04-line-by-line.png": "1ee5e643ccffec13d8ec59b34744e9439826dc639fdef4dad63f24414c23740d",
+  "05-private.png": "43f2518f79163d32b7c5f92a7c67adb287d2c99e274842c322e013cc2c0a7609"
+ },
+ "hu-HU": {
+  "01-paycheck-check.png": "3c28df08ac9e9cdc7c59b512b446ac27a04d626b5f74b3f9d7c241b0ad462953",
+  "02-expected-pay.png": "2bd2a80ff949a37e6f91abd4cc792b66fd7249cbb8fe0d5c00804526013dbb60",
+  "03-paycheck-review.png": "6539674f7a69d408c838bb5985add356ede597ae73ecb75a59d587d294a93e5f",
+  "04-line-by-line.png": "43731253ddda1340af8f18fb28fbd92fbc86736b5262dd9a8ca323f1ec59e239",
+  "05-private.png": "bb03b1f1f84fe974b3bd2ab4f95db36fe6684b754ebe7bd49e9e3a04f2cadf0c"
+ },
+ "hy-AM": {
+  "01-paycheck-check.png": "84428a84ca87b858e3ad40338af5ec0fe90927d5eda8a95a0c07a660833634a8",
+  "02-expected-pay.png": "74ecbe69f21db5bb838d8d5e2a283812d45ad25a8e6e13cc35b1333d8e6552c3",
+  "03-paycheck-review.png": "0f679fd922455aca4b9e77f3fc8f8b68862d0a49471043a5522cb79d9b82bba7",
+  "04-line-by-line.png": "73b1973f0cfc9f7a781a01d23b58bc0045bdb8bab549342f36b1b2ca4433235a",
+  "05-private.png": "cc533e3e3dfeafd1b0b190b4cbebd7c118719b35d875b31198a6d339018dc0eb"
+ },
+ "id": {
+  "01-paycheck-check.png": "668a293529b56bec2f5323a810a5f0ba258ca4ad5082a9ae6643dcce49e91966",
+  "02-expected-pay.png": "644da8ff58f78bacfc4c9388540522c1aa0397eb2d8be04d8031fc1fb368020e",
+  "03-paycheck-review.png": "cc3205251a3418e6c0aa99fc0f120aa9e3039e4af2aec702b9952117be184143",
+  "04-line-by-line.png": "26322ecef4daefa105273f6259ec8390ed0e90350e83684dbc6442b5216b5d19",
+  "05-private.png": "d5aedffad898bf8ffbec87ed6899ca32aad22cf9314ef61946564e744bfce4e4"
+ },
+ "is-IS": {
+  "01-paycheck-check.png": "fc633acb0e585ea75967af20f3dde26d88629324c6be23ab66b276d26b8a180c",
+  "02-expected-pay.png": "d06c9bc8eef2e88c0d18c4c5ef3245572d84e2bc71097d085ff286677fac80c8",
+  "03-paycheck-review.png": "8a194739cadc2852e7590f7b856c82c5ef99c236f7e276f19c20ae4e31b5845e",
+  "04-line-by-line.png": "015bb892d9e98f68c96226395dd6951dcd8d371795331e37184a76f2bcfbda09",
+  "05-private.png": "e010374cd8ecf7422f02f71fe5079022e85d80d829eb0060a0f19186128ffc53"
+ },
+ "it-IT": {
+  "01-paycheck-check.png": "020e733d4e7a7ff15d03a124f1993274f27207ce15832b1de171a452c23dffdd",
+  "02-expected-pay.png": "dae5562ddf77d649ae8249fbf2178c84c0ca5aceee8bb7d41e92e0b0fde5a7f8",
+  "03-paycheck-review.png": "9173c41d4a5b12ce7fb4c25cf0d1dd1277b2747de65f821bfff0acb55f47de82",
+  "04-line-by-line.png": "cc92e34acf3b149603d887e949721102a88b126754432d95438bf7996017d1d8",
+  "05-private.png": "25dce83e56e82d7cb20d84fe5ca1ee003bc7ed3cf10dd108f0f3b20c4ee4262a"
+ },
+ "iw-IL": {
+  "01-paycheck-check.png": "1b2c342c7c14633eec341a574de6f66f7356c90dd8a8c815677088024f604906",
+  "02-expected-pay.png": "44bab29f08f95b98f3d4b9e120dbd86fa3d630cda3309edb690e2528e5d4be58",
+  "03-paycheck-review.png": "b4bba2f7258770d18cfbf2cef611522ef1df2664bf67017dbef9edf09484e3ed",
+  "04-line-by-line.png": "18e13cdadfac634b3f743ebfa9185ba120c5b63cd9e0f28eb954c4679b68aad3",
+  "05-private.png": "6146663fd3a433f99d90dbe1eb614c78266f1dff518e63bff3b6e2401d6391ab"
+ },
+ "ja-JP": {
+  "01-paycheck-check.png": "c98954e0ef935d376e2334df39d75f1d64fd8603fc68052e8d2fbc1919bb54d7",
+  "02-expected-pay.png": "1b9005654c809cbcd275ec484a272f608134090edc0087272afcdf02d32ce046",
+  "03-paycheck-review.png": "f804725be8763c497911adadf73355f46f160cd2f5ddbe1895fc20674ba90264",
+  "04-line-by-line.png": "2b94fa1e6712e997f89428359c3bc0d1427adf821e9fcab0a90b7590105f1a12",
+  "05-private.png": "8949e9303db15fbfdabcca6d3241cf9d49f3ae52f2b3314e7c4a25d429760ac1"
+ },
+ "ka-GE": {
+  "01-paycheck-check.png": "e91a46daee4bc359a24c7861bd3e3de5c034457f4f8d05c070784871966c0c01",
+  "02-expected-pay.png": "53fa5a2bd382357a735258be2f01e2990f6a89debff40e94e011c497823697f9",
+  "03-paycheck-review.png": "c3f0ac386d5721715365f742f6c5cfb7e790817f873ae13a15e0bbd486b05fce",
+  "04-line-by-line.png": "8594269269fbcb7e5cc92c44a805b99137ed12a7fc4f7a86c6f64dd16656e987",
+  "05-private.png": "d94859b2b7a83bcbf10877a03c6ba63d9e3343fe00397d95935026866589440a"
+ },
+ "kk": {
+  "01-paycheck-check.png": "dfbbed2ef0b853c1eaf3aff0977bbbf6f9fdfc639387d9dd89616c8bfa44f2f1",
+  "02-expected-pay.png": "a4c0bb73865b89c76ba218b8a60180c3a6f4b6024ac5bedb2fe2d90b1cdf18cd",
+  "03-paycheck-review.png": "6eb94baa3869b7fec79efb583e672e8a1443e85664f229c9bb5084707e0cdae7",
+  "04-line-by-line.png": "018cbca1ab0a470e6b9327e008d2a1a7ab9600227b06cce876ca0bb54e3fa5b4",
+  "05-private.png": "1e9acf170688522bb55daa3e7e526de1c7817d6c10683f5f6364b6c87c3c08e9"
+ },
+ "km-KH": {
+  "01-paycheck-check.png": "8609cc13205d6beac93cf155509afd4099f7cb807ec45263fbc9b027783d4006",
+  "02-expected-pay.png": "479ba3be2001e60446e6b368d5d1e65df7ff2e71de42fc286021d555fb0848ca",
+  "03-paycheck-review.png": "ec25b02defbcc4bd2f6679d5a1a62ed5bd31ed1c471184f3c734c8df5d20f179",
+  "04-line-by-line.png": "04533ac6e379d9ffcd2323f4bc06b6bd94fbe73a34a46a99f04f917c2e7d50b4",
+  "05-private.png": "88eb2b5d3adb28ad4f70f4dba18cac69f97556c4a84e3673a251b48ccf3e30c8"
+ },
+ "kn-IN": {
+  "01-paycheck-check.png": "e21b06bb7917f60de99cc93d917dc993e6a31c9fa1db2e605e88e1a9990ac55e",
+  "02-expected-pay.png": "d73ff01b41ebfaf6c999efa0b269581df41c3f4dd8a88f13ac09e96fd5c3e571",
+  "03-paycheck-review.png": "b1594093b63d41a92ef0d65ea61c2dc2eb77c631feddc976f0a699f153e9ccf2",
+  "04-line-by-line.png": "56715028d5fb654277bdd40cb9a144176a497900d12bb3349b29d06957d326ff",
+  "05-private.png": "4a8939a62d45140e411f9e7bed0fa4c5a71cf8a9f9b9fd7ae0736da1f7cde22d"
+ },
+ "ko-KR": {
+  "01-paycheck-check.png": "be70d6ab13dc16125dd1e982097261ab7451aec9d130ee038a9871ba52d4ff2a",
+  "02-expected-pay.png": "bbaff907897219f0ec4e463d4ad37a32f865dd1f7093cbd8169354a706eeb3ed",
+  "03-paycheck-review.png": "7b053575ea9f81fc0cc26c347d0bc66c574bf5fbd04452f281426f066e7017c9",
+  "04-line-by-line.png": "5c0b7dab196a9115b11d86c620b0abf82470474d04bc9b2390e61c1e1f560ad8",
+  "05-private.png": "6ccee7c236d325f3dd345d3600bf59b2283939c3cc29dedacea48ebc8a88bc78"
+ },
+ "lt": {
+  "01-paycheck-check.png": "b774046ddff2d8d43de2e9b1593d0483a48240551da7a0c4901dabeebb127d96",
+  "02-expected-pay.png": "4f9ace81f152aa0cc43a6510134670522a0e503464e8ec372276868deb3c1fbf",
+  "03-paycheck-review.png": "163a20d8a8a027fbf81131b27feb8143120c2d65b96a1f47e86ca391c94fc23e",
+  "04-line-by-line.png": "8d35dd6868feb2941a88a9b1748577f6bd5eb9b1d6a1fcefbe4d7f07424a7f65",
+  "05-private.png": "bbe1ce0cee6d2545e9da493966db07aed01fa4d9308d9831d3a5f67519479136"
+ },
+ "lv": {
+  "01-paycheck-check.png": "dbc4df3c10f3eb7e9f3cb19ade03590adf460c374aefe8f54bac7b9b9180b691",
+  "02-expected-pay.png": "23a6ceedef384a2cf7e7e2d72c2c6983ea80c8383426f2427dddf76705e4e3ba",
+  "03-paycheck-review.png": "1af5861e12d9431f11a7e117c707294b7a9cf116b87eeebd37c2173db67722a5",
+  "04-line-by-line.png": "6730cdcd2b5ab5caa6b72cff99cf9d32ff61c3b8b876a40ed007d5b667b96cb4",
+  "05-private.png": "9486f39ef5218ed49176759f06cc598bfdc9b65c0f34ba520641146fd33f9561"
+ },
+ "mk-MK": {
+  "01-paycheck-check.png": "ab7daf91ae3b59324977e8f11903469073ba90cb624c0824968346c4984bd7ed",
+  "02-expected-pay.png": "343ddd95c6ff14e2b81c9c47c6d2ed50daf6be99862f257322cdabbf9a2a4749",
+  "03-paycheck-review.png": "481bd8b038886b1d01822e7715ac50f79eaacdf9f3eec462328750b179c0bd3b",
+  "04-line-by-line.png": "cca46516178560233c9ae64f00c13c1576bbd624346114dd04d4825fb118610d",
+  "05-private.png": "46d45c121053e76563ac6ba6459760663388ef8f0c69609423bfdbdf79294f7e"
+ },
+ "ml-IN": {
+  "01-paycheck-check.png": "8ba99db84f30551675c582e745ea19eb3a80c20e432c5a7d0081210c9e6ed28a",
+  "02-expected-pay.png": "f2997d5af395f540652bf47193cadc4175b7f557cc292c2fc07fd70cc4f06f7e",
+  "03-paycheck-review.png": "e1a61a27ca8e093219c185541e2b576c893baf8aca4f3acb6b077fd7029a9853",
+  "04-line-by-line.png": "ead2b39268075a7d210fab4d6a6e1089decfe901a227ba9bb0e1761b65e39254",
+  "05-private.png": "458bd8cd5aad945f439a5fb2d316a148ab6fdda56af11e42c6dfaebbf67190c2"
+ },
+ "mr-IN": {
+  "01-paycheck-check.png": "83c4a7c8ee5c8e85b88e1645fe81a25f44a30bfee91f7f6a4502398dff84dd65",
+  "02-expected-pay.png": "cc3cf444eb1624e4729d02b880858d6783e0bb37cac04f52f715dad074e2751f",
+  "03-paycheck-review.png": "ef07d04a726de22a772d8f09339ef83d7d585fb73347d38cc5f2b49a112d5b75",
+  "04-line-by-line.png": "69aaa7d087440e7c7b7db44ab28ee5a476344bbf0e8786169fccbf2ed6e7e805",
+  "05-private.png": "fda3f6ad3d4874c976cea46f98c46c98a5d2100637a8984808b6d3c4fde240f8"
+ },
+ "ms": {
+  "01-paycheck-check.png": "2f1e512483e7c4178907f97ea52eac8d9c1aca06389902ef0a7d42bd37cf31bc",
+  "02-expected-pay.png": "d9d5632dcd5f27aafd23af1fd920e209512880588003232aacf4c1011ac8354d",
+  "03-paycheck-review.png": "4ff2eaeb0a199916d655c64cbfc6209a2220327efc363681d866f65fb5e0003b",
+  "04-line-by-line.png": "baf8317d7411268ddb5052635dde271f7ce5a3b7a49073344f7493f521ef8c38",
+  "05-private.png": "ec479f8ad0400708e45e197d96d30445bf980dfef57fc1b537b2dc3c86e72801"
+ },
+ "my-MM": {
+  "01-paycheck-check.png": "c35cb9163865c84379a110a7fd3464e3b4838c7d4ff90f5a2ae4c38b8e405103",
+  "02-expected-pay.png": "4270856fdc0070bea748b977b9b380cf87c5fd5a4bf2f2d33b9a39943350827b",
+  "03-paycheck-review.png": "82787b075d65fe40c4ab8a9168fb96045b58f953f22e1dd91279ca3fa06e26c1",
+  "04-line-by-line.png": "08baa3dccc81ff156e95de05c427e3522b247edcb23e9c90910461875cad57cb",
+  "05-private.png": "968af936d1b1f4f2354058e25c03481f6275db297df780c6f99e84d4a460f8d9"
+ },
+ "ne-NP": {
+  "01-paycheck-check.png": "d4dd1fe6d4db28d31f2eaf0d66989bd45f4749219e1ea356320bd03ac95d1162",
+  "02-expected-pay.png": "900c139d657c22db9a738ceeb099b59833e24e2835ada376976a76e86676edd6",
+  "03-paycheck-review.png": "c0d1302d76b3262365c06c1903face2b5487ade5d580ab1015eb267e5b228733",
+  "04-line-by-line.png": "34bde439c2f91087834143512662cec170bb0372b8c9c4ad9c4a513a9909c696",
+  "05-private.png": "a7c3ca78710ab6052de4adcb0d2c51e3697b3346dbb0cf7e68c49d1d72bee99d"
+ },
+ "nl-NL": {
+  "01-paycheck-check.png": "de58d469b1031094557fa763e574b8399c645d2a37a08c7f8948f7bb4d07bac6",
+  "02-expected-pay.png": "21ca1d664ae5428696bd97f0ca7a4b2e8a5d6fdcaae31599ff9159bacfec64c0",
+  "03-paycheck-review.png": "e57861fc5f1f64f2b3b39ef1ce20062c627d7ff191e369974f0e226607374981",
+  "04-line-by-line.png": "c7f4f19bd6d968fb61a86357a276bc1e09b0c0cdc538681996650f77d7f44a75",
+  "05-private.png": "0a5b816ef6ee709bea75e1ea5901c35bd6758ad7e22a7377205a82dbfcdbcf7d"
+ },
+ "no-NO": {
+  "01-paycheck-check.png": "227d1d098d515d656508675b9e7244d6c5bf00b36082597717a3ff341813fab2",
+  "02-expected-pay.png": "a61e82b17a0a51d0e51aae753696c2a4e5c114f13481a4e0a1acf158d5712e5f",
+  "03-paycheck-review.png": "445a0986a3706749896ecbce34d6f3f9efbd8d59d8e7f1aa6b426fb64486bdd4",
+  "04-line-by-line.png": "f21b2e32d4d9dffa0f32a3431a3f1dd95c552fe5fe1d4c642bca0c3fd3d67e2e",
+  "05-private.png": "add177c1e70e6d53c8a4b459848f6027bc53ce568d1020176417d292bca25ff7"
+ },
+ "pa": {
+  "01-paycheck-check.png": "d349c0563eb454561979ef13dc217f793d2cb6893bd4b52b9809d279cdc0dff5",
+  "02-expected-pay.png": "88fe29c5fd121087d9c2cdbffdaf4d6628bbd4b9d8ea5573855d2848c26c531c",
+  "03-paycheck-review.png": "3de51d3b21d4f3fe19b87a6d777d2cb6b26c04fdf7dd9963db3aabd588ce1aab",
+  "04-line-by-line.png": "aac898d30b594bccc31a2986f0887e237f7b2612925744b8fe075fd4b62c4c75",
+  "05-private.png": "ce1ca91df37415d759fb39dbdcd4b42713c252090c8137f21b332e45213e028c"
+ },
+ "pl-PL": {
+  "01-paycheck-check.png": "7dde58db2098b4af9a44ee181eb1cb62b273f9eec6c26e0db4ab8f691ec96758",
+  "02-expected-pay.png": "2e43e8389b1c369b807f2be9864097901b80b9eea9884b0c1369b80e04f4dc94",
+  "03-paycheck-review.png": "e9d1d4bf25e2a276da145019e210dc584fe5f247bcf0173bb2747da9cc02dd59",
+  "04-line-by-line.png": "9c3910f25215fc8bbe43e4917403b50bb9d7963fd71e2d5e7385754333ec4b05",
+  "05-private.png": "e159b635bc811eef64620ce6ca6dc4cb38b32af4062523f2e9ec7a04fcff5b10"
+ },
+ "pt-BR": {
+  "01-paycheck-check.png": "27bc3d83feedb2198426ee632d6bdc7b026d749be33ed4448b12da554b02870b",
+  "02-expected-pay.png": "1b134f99d362aa126afb0d276290bd386af555f1879a3ceca6d05ff5c8dc30d8",
+  "03-paycheck-review.png": "162185fcaee94b16853d53fb9454836a4a07ba65d57913b5dd6b1bb15af71a22",
+  "04-line-by-line.png": "efd0f8e14ef9f6f7ece9d6c9684a55daad70b2e87addfb61ce1852feb8061c81",
+  "05-private.png": "13910cab4b69ffde5bddf7dd8a03af0c9cf2b9938abf74428ee481e1f856ef94"
+ },
+ "pt-PT": {
+  "01-paycheck-check.png": "56c826d42e9f793a86454bace2abecf5bef3e0c11ddfe209f39c94e293f433ac",
+  "02-expected-pay.png": "464009438010e3cc1cd8108dbceaa426c6bee9ee948b1b6fad12562aa8d58909",
+  "03-paycheck-review.png": "3e9ab1f859442fbbc2d33d06ad249a0e8cd1b5ce1fc00ce7be679e0e8f109725",
+  "04-line-by-line.png": "de75b56c77138ae1828e3f75fe57096b12e69b6e485f11eb78b8ed9e03229850",
+  "05-private.png": "794deaf03ed81eeb6d35052672ff09afbc92b4b1e64a0a333fb77725127ecf77"
+ },
+ "ro": {
+  "01-paycheck-check.png": "37dd3a625f033c79d551adfd480cde7cd7bba7da0e2db568643bb527516baae6",
+  "02-expected-pay.png": "ab732f491240682c32dd0741dc25564d15f291e63c489110fd0a6cdfca9e427c",
+  "03-paycheck-review.png": "15eaae83f9b08f43e43b64cae07e570c872553242f82afa033b6dd3339c5ebd4",
+  "04-line-by-line.png": "0061df3afb3baa0e4d0b8093ac363ee271200f0d8bd58e43ac6b4fbd924919d2",
+  "05-private.png": "4051e45ee867b4317ae08868674f93424da0689d26c7ab0fb174c7cdb7d78804"
+ },
+ "ru-RU": {
+  "01-paycheck-check.png": "10d8426e8bb1f8e9bec1beac8066ea919f5507ed9a723b2e29b6b9f53add9726",
+  "02-expected-pay.png": "b25bce8568cf3f627b392277cafbbab1d4a640f7cc91d266c07aba4d5e0a84d4",
+  "03-paycheck-review.png": "0243b36bdfa5038635da9ccbe749e3582e623b0fea500a92eb41507e499d47d7",
+  "04-line-by-line.png": "f5d0f83efccb02b14b4774773fa777ba3d8a7fbb6039a095b29911beda2ac671",
+  "05-private.png": "0f1663cc03742043c447751f6832f8b9a7d55d055fba9471e6bc262559d0e737"
+ },
+ "si-LK": {
+  "01-paycheck-check.png": "e7f337689c0b01a36126f4262cffebd90522b8de5c7acf13b9590d21139df70f",
+  "02-expected-pay.png": "44fafe69dfd30a722c7bb19e388dba35716bf26117032aa6d59dcc03d33a6583",
+  "03-paycheck-review.png": "0afeabbac56c0d6daac4a21ffa1e4834239502dfadbe0a87c63af38e56455dc6",
+  "04-line-by-line.png": "d9d7810ca80dc9640d31c20f829e56776bea9702f602c7009b600b3e989fd107",
+  "05-private.png": "804a36934af4c6db14fdfe67ea96ff975bc882daa3f3dbeb07a0f01252808bda"
+ },
+ "sk": {
+  "01-paycheck-check.png": "4fe8edace4b4a1105c4ea301721cc5b171c7c2320ea6c0c463dcb2d79de4f338",
+  "02-expected-pay.png": "8f5dfe2899e21c30388689a0e146952c028dd84a15b1a96ad2db6ffe27c09774",
+  "03-paycheck-review.png": "6bb5bb273eadc7c708331196bb2480c8b2c9f51f4c407d6d6d83fd0f69723697",
+  "04-line-by-line.png": "6a27630a4716e0929ebe7511bf8873043959e15ea83fd51542156b5a1555a5ca",
+  "05-private.png": "daa2bc6c02829f69225cc5fffc0e8b484a8f1f9708b4e24d0bc076e738d3e51c"
+ },
+ "sl": {
+  "01-paycheck-check.png": "37d09d60082bc10bdac53cab90d6e952cd46feb1c599d7a2cd3928eba2d22737",
+  "02-expected-pay.png": "a2a3c117174a0c167b5107d49eb011283b02faedb8a7effb947474ad41732fec",
+  "03-paycheck-review.png": "b77d5a12984982ad0a5a03dcba8480e7002915cbdf8eafd079342dfe9d75859f",
+  "04-line-by-line.png": "d705e62d6c6ef000928a167671bd618545fba3184c8f3e373c7e7cbbc34f00b1",
+  "05-private.png": "6b4b78512a510fd38478f8dc2d51798d908deaa1d2117b70034cc5b538f8a4c7"
+ },
+ "sq": {
+  "01-paycheck-check.png": "7fa658970a2a3cf88e9c8df5082751602307f129f77136b718fce5124f4f95fd",
+  "02-expected-pay.png": "48fa19cf37f757dafbdc91e6e10e7b64a58367c2f59ff7c57dc021dc0e8af358",
+  "03-paycheck-review.png": "54aa6f6de054b50f32149ebb574f6ec31eb23169b198d8c291432124efe1f251",
+  "04-line-by-line.png": "ac148a44364ed1b5037831a4d4a9a7d8f02606f74d755bd578c3d617071c44e0",
+  "05-private.png": "608732d0ea2c0cc9abfb7c739aef9a67d2eaf165efe0e4420bf433f6d74fec85"
+ },
+ "sr": {
+  "01-paycheck-check.png": "c999cc50e5d4d88fbd40922772da8057631ebb93d521db10131bba2e259da3e4",
+  "02-expected-pay.png": "6ad6c0a9619e0ad3a9448011f72f066ded01061c738fb3bb83d98c6b1a54910e",
+  "03-paycheck-review.png": "8053d59a7bd4cbfce88472906d1a3aaa7870215c38884e2d4796ccad1f3d2e56",
+  "04-line-by-line.png": "d70a412291eabe58986e504fde0377e834d969a5420425980acd6a47187867f8",
+  "05-private.png": "fc09e2c7e0446a42ae81c0131dcb5505244575f603c35f58cd42a57cae2a1ac8"
+ },
+ "sv-SE": {
+  "01-paycheck-check.png": "89f5f1cde55b673b684099c0e893d1f14169dcaf304ce9390ebd55b1faa36ffc",
+  "02-expected-pay.png": "3dffa8e51e7d9a06ed78b6f9ceee69dde82d244a00da158b00ce88c37e190f93",
+  "03-paycheck-review.png": "fff28d987a5035d63d30f1983ff61bbefaf731f94e09bc96a6b12da2a074edb8",
+  "04-line-by-line.png": "b8b02e5653c0f83d6bea0c6ae4c6a206f7da1dc7de0282dd055acd2f47330e68",
+  "05-private.png": "1e0168f865f2f0178166b57cae492188e20f449234f07aad901a81dc5227fdce"
+ },
+ "sw": {
+  "01-paycheck-check.png": "6e2c69064f5949cad6ed61bbffed17764736a2531b510e6a67856dd0431c7809",
+  "02-expected-pay.png": "bd6356fafce05d00fadcff600e3e5b2ae012b5fcb8824784b1f838b77245c735",
+  "03-paycheck-review.png": "c8223d19c4b255b2a2202ca73905d9c059cf66e55c391d94295f6368ca132c97",
+  "04-line-by-line.png": "ce4b59fab6656f8a0395e60394df59eaadc987e52a7a77bb2a79b8497a050ecd",
+  "05-private.png": "f7f604e2407c19a6df29b28c034fdd6d014b07ab310696ccfbee613d300a0d09"
+ },
+ "ta-IN": {
+  "01-paycheck-check.png": "9879a850d98468fcb55985c8afd673a6a26485fb209cafce8648fa15aededd08",
+  "02-expected-pay.png": "b3c193d9db3e8ebb7c9306ad5575b3e51778a137ba2648a451f0cb023d9aa9b6",
+  "03-paycheck-review.png": "6a55c6f1e4ece25d2971ea52fe04febfc1c4ec6906b161c314b847f386e45fa2",
+  "04-line-by-line.png": "f4ea2a2e94b29815875617bc4815e5c6d84996f5bac1f51d13d2109ff3cbec9c",
+  "05-private.png": "2e13d1cab424654c3fca47f0ca713554f16b85a082382605304d101a071a47d9"
+ },
+ "te-IN": {
+  "01-paycheck-check.png": "b6dc822888bcb60f14886ac8fae48e9e66e8aed17a25006698769b2a3c5bf419",
+  "02-expected-pay.png": "621f3ecf296046f8bbc381037c1abd1cf4579ea92e473b1d01adc169a1c8e194",
+  "03-paycheck-review.png": "d17de284197570301e1a5ab59a11e1fde581be2a5c4d566a6354746a233e19b0",
+  "04-line-by-line.png": "a4b7ca7eb1740cc7bf060e429659308f88318ef14c7227118c25abbd6e8a6085",
+  "05-private.png": "d4648f039f857431262b2d9544b20ada8df28d9248c43ddec893a64054fdc13e"
+ },
+ "th": {
+  "01-paycheck-check.png": "d8f186ef60b67535a61dfa5b6f8317eb04655b141046fb4231dd8df42d4e2efc",
+  "02-expected-pay.png": "30dd681d351170ce5d9aa3d7c77d0d85f6360a1f49c2c39cd447701f94f5531f",
+  "03-paycheck-review.png": "8127dbb9ee2d58d602f0dd9878297f597995ea35f8e805eb58cb51710d26ab09",
+  "04-line-by-line.png": "1c43e314c0e5449bf09ef094e9e4142a305ede818735a08a6bc0c00862c100e7",
+  "05-private.png": "8997fdbe0da0713b8066cd2193c502b2ec3c51274ceb59a5983f5fdffb3dc55c"
+ },
+ "tr-TR": {
+  "01-paycheck-check.png": "952588f52a195fece02cbd3cc282ce700a4af29f717034fddd0940b8067d16d6",
+  "02-expected-pay.png": "ff8d1f112814937df9e484f00d086a22fbdeb21b43e472b4d9f98c860c0a85fb",
+  "03-paycheck-review.png": "996f4cc9e12af9839babdcfc2a65e9b069055d1a655c98cf239a7d8aece93bad",
+  "04-line-by-line.png": "a3bbf5f0af719703d4dfb32a6b836add981e840ad96e6464e09333d6f7831283",
+  "05-private.png": "e2d4dadf7928028148264df1da3f94438b5433dba5bbd2d4b0b89286485edf0d"
+ },
+ "uk": {
+  "01-paycheck-check.png": "0a9c648b6292a03dc4b07c215682be5ce00a6aaed0b497688907e56f4e45ca94",
+  "02-expected-pay.png": "c7edc70dbe0fecd1bfa4545c95a21a25f94dc729268c9b3e09df32d87ac98880",
+  "03-paycheck-review.png": "9d6353bdab6ac08b50decfcd76534a1a3d5071b857937b1eff84088b30c562c2",
+  "04-line-by-line.png": "59065ade154e8170513f40febd3ed149a2191b9903fcadf6937bb993b156209d",
+  "05-private.png": "b2c4e1505be779a53f3420fe04ea3856b25c9346e9932c7dbd161968f5adab9b"
+ },
+ "ur": {
+  "01-paycheck-check.png": "c59607ab0d1d34286b5f5e53d8e1714d8005a1a1f9d078d9951e439b7dd5947b",
+  "02-expected-pay.png": "c207b1fa60d36302cef3b6b3f597ff18b242d11642bbffa217d16642b8cfbefe",
+  "03-paycheck-review.png": "d41c7a8ecf6e931852c46f0b946fddc6ad9e471afab79dfe246b2d6533f352b0",
+  "04-line-by-line.png": "e2c384e7573745e38269d87e8e6c6dc7fa769952a02fdbf9d92697aa202c0aa4",
+  "05-private.png": "e21bf216532cf90db4e94ebd35aa5037c0758fae7bca1f292a8ad52967049a66"
+ },
+ "vi": {
+  "01-paycheck-check.png": "49956cd0d51167452b14ea4430e01c19fa23792d14476184f933f1bab455e440",
+  "02-expected-pay.png": "3f62e5494e3df1d2ed6f627985e96710e83cf7b9aef31d9c18802ba079917765",
+  "03-paycheck-review.png": "000a9e9e21aa28d6bd6c2f0abf6feee7cd7289aa5b3a70ce4d10aca49c1ce395",
+  "04-line-by-line.png": "2962312d5421ab945e24d2279f565afe6b53e99e151afa6c41b008d4069bb63d",
+  "05-private.png": "cf7a1f55db9eb2536a8a43e21ff0383f8a210a3d19ea64dd2f1d373c6b8d3a53"
+ },
+ "zh-CN": {
+  "01-paycheck-check.png": "b490ed7af5898e892603e8ee847a592b8453308b633f33626004066fa3ab6317",
+  "02-expected-pay.png": "3b1d4c4c66f714fa658adbe4b108178b5445454a2770116294468c935e2d2aff",
+  "03-paycheck-review.png": "ce67dc5eae1530561502ce1057f01c7357a5875758e5d8d6635b675b468c3f30",
+  "04-line-by-line.png": "e55f0e32860b035bff6d04e06e3e295cad6dece7439c3f69729ea213aea43a10",
+  "05-private.png": "265e09a0c3669ec98ac859487d889ce097f4b8d9d2b40b13448a355f17c622a4"
+ },
+ "zh-HK": {
+  "01-paycheck-check.png": "550c368c8a0a873b05a941ea6f90dda088b168897f28c64c8c290ae8445d649d",
+  "02-expected-pay.png": "185018314761d32d7202897b7419afab4a0882a4aca55cb03dfb082f155f381a",
+  "03-paycheck-review.png": "0aad2d0dbb8fec2afe66e816be6694fb27ba33645c08a2a43f8f697f49d94257",
+  "04-line-by-line.png": "7c46890332aab9ed7a259719f71968f534dc55a97032649e52065771ab38386a",
+  "05-private.png": "6e32eb62555b7f3a9735ef3c4446af8ea3c6ffe1434fb194b7693854abd567e5"
+ },
+ "zh-TW": {
+  "01-paycheck-check.png": "550c368c8a0a873b05a941ea6f90dda088b168897f28c64c8c290ae8445d649d",
+  "02-expected-pay.png": "185018314761d32d7202897b7419afab4a0882a4aca55cb03dfb082f155f381a",
+  "03-paycheck-review.png": "80fb80516f484fa57298911c9d8dcf8481503cde608262a78651516eb4b6a354",
+  "04-line-by-line.png": "7c46890332aab9ed7a259719f71968f534dc55a97032649e52065771ab38386a",
+  "05-private.png": "2c7703a9ace8631f71d40904db854a625dfbaad94fe24e280767c8fa380e1e13"
+ }
+}

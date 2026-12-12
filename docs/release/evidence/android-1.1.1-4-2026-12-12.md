@@ -59,3 +59,11 @@ to be uploaded. After the draft was staged, they replied "Yes, send 1.1.1", whic
   en-US master and checked by the validator, a script check and a spot review of es-US and de-DE.
   Native speakers have not reviewed them. Screenshots and the feature graphic stay English in
   every language.
+- Localized phone screenshots, at the owner's request: edit `08006943470584967347` replaced the
+  screenshots in all 70 translated languages with five frames each (350 images), leaving en-US
+  unchanged. The frames reuse the same five English Android captures; only the headline, caption
+  and small print are translated, and the small print says the app screens are in English. Strings
+  shared with the iOS 1.2.0 screenshots were reused unchanged. AI agents translated the rest;
+  native speakers have not reviewed them. Every language's readback matches
+  `assets/store/source/android/1.1.1/localized-exports-sha256.json`; the PNGs are in the private
+  release bundle.

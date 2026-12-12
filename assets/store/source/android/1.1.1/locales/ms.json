@@ -1,0 +1,40 @@
+{
+ "locale": "ms",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Gaji anda betul?",
+   "caption": "Bandingkan slip gaji dengan jam anda bekerja.",
+   "qualifier": "Data ilustrasi · Skrin apl dalam bahasa Inggeris"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Tahu gaji sebelum hari gaji",
+   "caption": "Rekod syif. Lihat anggaran gaji kasar.",
+   "qualifier": "Data ilustrasi · Skrin apl dalam bahasa Inggeris"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Semak setiap slip gaji",
+   "caption": "Masukkan angka slip gaji. Anda sahkan setiap satu.",
+   "qualifier": "Data ilustrasi · Skrin apl dalam bahasa Inggeris"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Setiap angka dijelaskan",
+   "caption": "Jejak setiap baris ke kerja dan slip gaji anda.",
+   "qualifier": "Data ilustrasi · Skrin apl dalam bahasa Inggeris"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Gaji anda kekal pada telefon",
+   "caption": "Tiada akaun. Tiada pelayan data gaji.",
+   "qualifier": "Data ilustrasi · Skrin apl dalam bahasa Inggeris"
+  }
+ ]
+}

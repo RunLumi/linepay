@@ -1,0 +1,40 @@
+{
+ "locale": "ja-JP",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "その給料、合ってる？",
+   "caption": "給与明細と働いた時間を照らし合わせよう。",
+   "qualifier": "表示はサンプルデータです · アプリ画面は英語です"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "給料日の前に、見込み額を",
+   "caption": "シフトを記録。見込みの総支給額がわかる。",
+   "qualifier": "表示はサンプルデータです · アプリ画面は英語です"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "毎回の給与を確認",
+   "caption": "明細の金額を入力。確認はあなたが。",
+   "qualifier": "表示はサンプルデータです · アプリ画面は英語です"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "すべての数字に根拠を",
+   "caption": "各行を勤務記録と明細にたどれます。",
+   "qualifier": "表示はサンプルデータです · アプリ画面は英語です"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "給与データは端末内に",
+   "caption": "アカウント不要。給与サーバーなし。",
+   "qualifier": "表示はサンプルデータです · アプリ画面は英語です"
+  }
+ ]
+}

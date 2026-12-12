@@ -1,0 +1,40 @@
+{
+ "locale": "ro",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Salariul tău e corect?",
+   "caption": "Compară fluturașul cu orele lucrate.",
+   "qualifier": "Date ilustrative · Ecranele aplicației în engleză"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Află salariul dinainte",
+   "caption": "Notează turele. Vezi brutul estimat.",
+   "qualifier": "Date ilustrative · Ecranele aplicației în engleză"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Verifică fiecare salariu",
+   "caption": "Introdu cifrele din fluturaș. Tu confirmi fiecare.",
+   "qualifier": "Date ilustrative · Ecranele aplicației în engleză"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Fiecare cifră, explicată",
+   "caption": "Urmărește fiecare rând până la muncă și fluturaș.",
+   "qualifier": "Date ilustrative · Ecranele aplicației în engleză"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Salariul rămâne pe telefon",
+   "caption": "Fără cont. Fără server pentru date salariale.",
+   "qualifier": "Date ilustrative · Ecranele aplicației în engleză"
+  }
+ ]
+}

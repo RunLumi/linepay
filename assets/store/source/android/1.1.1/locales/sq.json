@@ -1,0 +1,10 @@
+{
+ "locale": "sq",
+ "frames": [
+  {"id": "01-paycheck-check", "raw": "04-history.png", "headline": "A është i saktë rroga juaj?", "caption": "Krahasoni fletëpagesën me orët që keni punuar.", "qualifier": "Të dhëna ilustruese · Ekrane në anglisht"},
+  {"id": "02-expected-pay", "raw": "01-today.png", "headline": "Njihni pagën para pagesës", "caption": "Regjistroni turnet. Shihni pagën bruto të pritshme.", "qualifier": "Të dhëna ilustruese · Ekrane në anglisht"},
+  {"id": "03-paycheck-review", "raw": "03-check-result.png", "headline": "Kontrolloni çdo pagë", "caption": "Futni shifrat e fletëpagesës. Ju i konfirmoni një nga një.", "qualifier": "Të dhëna ilustruese · Ekrane në anglisht"},
+  {"id": "04-line-by-line", "raw": "05-lines.png", "headline": "Çdo numër i shpjeguar", "caption": "Ndiqni çdo rresht te puna juaj dhe fletëpagesa.", "qualifier": "Të dhëna ilustruese · Ekrane në anglisht"},
+  {"id": "05-private", "raw": "06-settings.png", "headline": "Paga mbetet në telefon", "caption": "Pa llogari. Pa server për të dhënat e pagës.", "qualifier": "Të dhëna ilustruese · Ekrane në anglisht"}
+ ]
+}

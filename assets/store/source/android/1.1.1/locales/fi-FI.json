@@ -1,0 +1,40 @@
+{
+ "locale": "fi-FI",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Onko palkkasi oikein?",
+   "caption": "Vertaa palkkalaskelmaa tekemiisi työtunteihin.",
+   "qualifier": "Havainnollistavaa dataa · Sovelluksen näytöt englanniksi"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Tiedä palkka ennen palkkapäivää",
+   "caption": "Kirjaa vuorot. Näe odotettu bruttopalkka.",
+   "qualifier": "Havainnollistavaa dataa · Sovelluksen näytöt englanniksi"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Tarkista jokainen palkka",
+   "caption": "Syötä palkkalaskelman luvut. Sinä vahvistat jokaisen.",
+   "qualifier": "Havainnollistavaa dataa · Sovelluksen näytöt englanniksi"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Jokainen luku selitetty",
+   "caption": "Jäljitä jokainen rivi työhösi ja palkkalaskelmaan.",
+   "qualifier": "Havainnollistavaa dataa · Sovelluksen näytöt englanniksi"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Palkkatiedot pysyvät puhelimessa",
+   "caption": "Ei tiliä. Ei palkkatietopalvelinta.",
+   "qualifier": "Havainnollistavaa dataa · Sovelluksen näytöt englanniksi"
+  }
+ ]
+}

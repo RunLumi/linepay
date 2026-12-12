@@ -1,0 +1,40 @@
+{
+ "locale": "de-DE",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Stimmt dein Gehalt?",
+   "caption": "Vergleiche deine Abrechnung mit deinen Arbeitsstunden.",
+   "qualifier": "Beispieldaten · App-Screens auf Englisch"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Dein Lohn vor dem Zahltag",
+   "caption": "Schichten erfassen, erwarteten Bruttolohn sehen.",
+   "qualifier": "Beispieldaten · App-Screens auf Englisch"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Prüfe jede Abrechnung",
+   "caption": "Gib die Zahlen ein. Du bestätigst jede einzelne.",
+   "qualifier": "Beispieldaten · App-Screens auf Englisch"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Jede Zahl erklärt",
+   "caption": "Jede Zeile zu Arbeit und Abrechnung zurückverfolgen.",
+   "qualifier": "Beispieldaten · App-Screens auf Englisch"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Dein Lohn bleibt am Handy",
+   "caption": "Kein Konto. Kein Server für Gehaltsdaten.",
+   "qualifier": "Beispieldaten · App-Screens auf Englisch"
+  }
+ ]
+}

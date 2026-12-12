@@ -1,0 +1,40 @@
+{
+ "locale": "sk",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Sedí vám výplata?",
+   "caption": "Porovnajte výplatnú pásku s odpracovanými hodinami.",
+   "qualifier": "Ukážkové údaje · Obrazovky aplikácie v angličtine"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Poznáte výplatu vopred",
+   "caption": "Zapisujte zmeny. Uvidíte očakávanú hrubú mzdu.",
+   "qualifier": "Ukážkové údaje · Obrazovky aplikácie v angličtine"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Skontrolujte každú výplatu",
+   "caption": "Zadajte údaje z pásky. Každý potvrdíte vy.",
+   "qualifier": "Ukážkové údaje · Obrazovky aplikácie v angličtine"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Každé číslo vysvetlené",
+   "caption": "Dohľadajte každý riadok k práci aj výplatnej páske.",
+   "qualifier": "Ukážkové údaje · Obrazovky aplikácie v angličtine"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Výplata zostáva v telefóne",
+   "caption": "Bez účtu. Bez servera s údajmi o výplate.",
+   "qualifier": "Ukážkové údaje · Obrazovky aplikácie v angličtine"
+  }
+ ]
+}

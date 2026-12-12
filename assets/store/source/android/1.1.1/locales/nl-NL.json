@@ -1,0 +1,40 @@
+{
+ "locale": "nl-NL",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Klopt je loon?",
+   "caption": "Vergelijk je loonstrook met je gewerkte uren.",
+   "qualifier": "Illustratieve gegevens · App-schermen in het Engels"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Weet je loon vóór betaaldag",
+   "caption": "Log je diensten. Zie je verwachte brutoloon.",
+   "qualifier": "Illustratieve gegevens · App-schermen in het Engels"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Check elke loonstrook",
+   "caption": "Voer bedragen in. Jij bevestigt elk bedrag.",
+   "qualifier": "Illustratieve gegevens · App-schermen in het Engels"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Elk bedrag uitgelegd",
+   "caption": "Volg elke regel naar je werk en je loonstrook.",
+   "qualifier": "Illustratieve gegevens · App-schermen in het Engels"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Je loon blijft op je toestel",
+   "caption": "Geen account. Geen server voor loongegevens.",
+   "qualifier": "Illustratieve gegevens · App-schermen in het Engels"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "locale": "zh-CN",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "工资发对了吗？",
+   "caption": "把工资条和你的工时对一对。",
+   "qualifier": "示例数据 · 应用界面为英文"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "发薪前，先知道能拿多少",
+   "caption": "记录班次，查看预计税前工资。",
+   "qualifier": "示例数据 · 应用界面为英文"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "每张工资条都核对",
+   "caption": "录入工资条数字，每一项由你确认。",
+   "qualifier": "示例数据 · 应用界面为英文"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "每个数字都有出处",
+   "caption": "每一行都能追溯到工时和工资条。",
+   "qualifier": "示例数据 · 应用界面为英文"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "工资数据只留在手机里",
+   "caption": "无需账号，没有工资数据服务器。",
+   "qualifier": "示例数据 · 应用界面为英文"
+  }
+ ]
+}

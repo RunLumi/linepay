@@ -105,6 +105,12 @@ python3 scripts/play-api.py --allow-write images --type phoneScreenshots --set a
   `{code: fields}` file for `listing --set-file`. It patches existing languages and adds new ones
   with `update`, which needs the title and both descriptions. The Android app's screens are
   English-only, and every translated listing says so.
+- Localized screenshots keep the English Android screens and translate only the frame text. The
+  caption files are in `assets/store/source/android/1.1.1/locales/` (with `BRIEF.md` and
+  `check_captions.py`), and each frame's small print says the app screens are in English. Compose
+  each language into `OUT/<play-code>/` and upload with `images --type phoneScreenshots --set-dir OUT`,
+  which replaces only those languages. The 350 PNGs stay in the private release bundle; their
+  hashes are in `localized-exports-sha256.json`.
 - `images --set` replaces the feature graphic (exactly 1024x500) or the phone screenshots (2-8 files,
   in display order) in every listing language, and commits.
 - `icon --set` replaces the store-listing icon in every listing language with a 512x512 PNG and
