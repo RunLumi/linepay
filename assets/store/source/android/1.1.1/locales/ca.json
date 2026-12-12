@@ -1,0 +1,40 @@
+{
+ "locale": "ca",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "La teva nòmina és correcta?",
+   "caption": "Compara la nòmina amb les hores que has treballat.",
+   "qualifier": "Dades il·lustratives · Pantalles de l'app en anglès"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Coneix el sou abans de cobrar",
+   "caption": "Registra torns. Mira el brut esperat.",
+   "qualifier": "Dades il·lustratives · Pantalles de l'app en anglès"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Revisa cada nòmina",
+   "caption": "Introdueix les xifres. Tu confirmes cada una.",
+   "qualifier": "Dades il·lustratives · Pantalles de l'app en anglès"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Cada xifra, explicada",
+   "caption": "Segueix cada línia fins a la feina i la nòmina.",
+   "qualifier": "Dades il·lustratives · Pantalles de l'app en anglès"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "El teu sou queda al mòbil",
+   "caption": "Sense compte. Sense servidor de dades de sou.",
+   "qualifier": "Dades il·lustratives · Pantalles de l'app en anglès"
+  }
+ ]
+}

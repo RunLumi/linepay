@@ -1,0 +1,10 @@
+{
+ "locale": "az-AZ",
+ "frames": [
+  {"id": "01-paycheck-check", "raw": "04-history.png", "headline": "Maaşınız düzgündür?", "caption": "Maaş vərəqəsini işlədiyiniz saatlarla müqayisə edin.", "qualifier": "Nümunə məlumatlar · Tətbiq ekranları ingiliscə"},
+  {"id": "02-expected-pay", "raw": "01-today.png", "headline": "Maaşı əvvəlcədən bilin", "caption": "Növbələri qeyd edin. Gözlənilən ümumi maaşı görün.", "qualifier": "Nümunə məlumatlar · Tətbiq ekranları ingiliscə"},
+  {"id": "03-paycheck-review", "raw": "03-check-result.png", "headline": "Hər maaş vərəqəsini yoxlayın", "caption": "Vərəqə rəqəmlərini daxil edin. Hər birini siz təsdiqləyirsiniz.", "qualifier": "Nümunə məlumatlar · Tətbiq ekranları ingiliscə"},
+  {"id": "04-line-by-line", "raw": "05-lines.png", "headline": "Hər rəqəm izah olunur", "caption": "Hər sətri işinizlə və maaş vərəqəsi ilə əlaqələndirin.", "qualifier": "Nümunə məlumatlar · Tətbiq ekranları ingiliscə"},
+  {"id": "05-private", "raw": "06-settings.png", "headline": "Maaşınız telefonunuzda qalır", "caption": "Hesab yoxdur. Maaş datası üçün server yoxdur.", "qualifier": "Nümunə məlumatlar · Tətbiq ekranları ingiliscə"}
+ ]
+}

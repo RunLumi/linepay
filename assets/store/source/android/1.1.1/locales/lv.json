@@ -1,0 +1,10 @@
+{
+ "locale": "lv",
+ "frames": [
+  {"id": "01-paycheck-check", "raw": "04-history.png", "headline": "Vai alga ir pareiza?", "caption": "Salīdzini algas lapu ar nostrādātajām stundām.", "qualifier": "Ilustratīvi dati · Lietotnes ekrāni angliski"},
+  {"id": "02-expected-pay", "raw": "01-today.png", "headline": "Zini algu pirms algas dienas", "caption": "Reģistrē maiņas. Redzi paredzamo bruto algu.", "qualifier": "Ilustratīvi dati · Lietotnes ekrāni angliski"},
+  {"id": "03-paycheck-review", "raw": "03-check-result.png", "headline": "Pārbaudi katru algas lapu", "caption": "Ievadi algas lapas datus. Tu apstiprini katru.", "qualifier": "Ilustratīvi dati · Lietotnes ekrāni angliski"},
+  {"id": "04-line-by-line", "raw": "05-lines.png", "headline": "Katrs skaitlis paskaidrots", "caption": "Sasaisti katru rindu ar darbu un algas lapu.", "qualifier": "Ilustratīvi dati · Lietotnes ekrāni angliski"},
+  {"id": "05-private", "raw": "06-settings.png", "headline": "Tava alga paliek tavā tālrunī", "caption": "Bez konta. Bez servera ar algas datiem.", "qualifier": "Ilustratīvi dati · Lietotnes ekrāni angliski"}
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "locale": "am",
+ "frames": [
+  {"id": "01-paycheck-check", "raw": "04-history.png", "headline": "ደሞዝዎ ትክክል ነው?", "caption": "የደሞዝ ወረቀትዎን ከሠሩባቸው ሰዓታት ጋር ያወዳድሩ።", "qualifier": "ምሳሌ ውሂብ · የመተግበሪያ ማያዎች በእንግሊዝኛ"},
+  {"id": "02-expected-pay", "raw": "01-today.png", "headline": "ደሞዝዎን ከክፍያ ቀን በፊት ይወቁ", "caption": "ፈረቃ ይመዝግቡ። የሚጠበቀውን ጠቅላላ ደሞዝ ይመልከቱ።", "qualifier": "ምሳሌ ውሂብ · የመተግበሪያ ማያዎች በእንግሊዝኛ"},
+  {"id": "03-paycheck-review", "raw": "03-check-result.png", "headline": "እያንዳንዱን ደሞዝ ይመርምሩ", "caption": "የደሞዝ ወረቀት አሃዞችን ያስገቡ። እያንዳንዱን እርስዎ ያረጋግጣሉ።", "qualifier": "ምሳሌ ውሂብ · የመተግበሪያ ማያዎች በእንግሊዝኛ"},
+  {"id": "04-line-by-line", "raw": "05-lines.png", "headline": "እያንዳንዱ ቁጥር ተብራርቷል", "caption": "እያንዳንዱን መስመር ከሥራዎ እና ከወረቀትዎ ጋር ያያይዙ።", "qualifier": "ምሳሌ ውሂብ · የመተግበሪያ ማያዎች በእንግሊዝኛ"},
+  {"id": "05-private", "raw": "06-settings.png", "headline": "ደሞዝዎ በስልክዎ ላይ ይቆያል", "caption": "መለያ የለም። የደሞዝ ውሂብ ሰርቨር የለም።", "qualifier": "ምሳሌ ውሂብ · የመተግበሪያ ማያዎች በእንግሊዝኛ"}
+ ]
+}

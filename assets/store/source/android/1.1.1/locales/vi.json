@@ -1,0 +1,40 @@
+{
+ "locale": "vi",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Lương của bạn đúng chưa?",
+   "caption": "So phiếu lương với số giờ bạn đã làm.",
+   "qualifier": "Dữ liệu minh họa · Màn hình ứng dụng bằng tiếng Anh"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Biết lương trước ngày nhận",
+   "caption": "Ghi ca làm. Xem lương gộp dự kiến.",
+   "qualifier": "Dữ liệu minh họa · Màn hình ứng dụng bằng tiếng Anh"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Kiểm tra mọi kỳ lương",
+   "caption": "Nhập số liệu phiếu lương. Bạn xác nhận từng số.",
+   "qualifier": "Dữ liệu minh họa · Màn hình ứng dụng bằng tiếng Anh"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Mỗi con số đều rõ nguồn",
+   "caption": "Truy từng dòng về giờ làm và phiếu lương.",
+   "qualifier": "Dữ liệu minh họa · Màn hình ứng dụng bằng tiếng Anh"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Lương nằm trên điện thoại bạn",
+   "caption": "Không tài khoản. Không máy chủ dữ liệu lương.",
+   "qualifier": "Dữ liệu minh họa · Màn hình ứng dụng bằng tiếng Anh"
+  }
+ ]
+}

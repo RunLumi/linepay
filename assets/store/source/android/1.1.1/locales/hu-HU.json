@@ -1,0 +1,40 @@
+{
+ "locale": "hu-HU",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Rendben van a fizetésed?",
+   "caption": "Vesd össze a bérjegyzéket a ledolgozott órákkal.",
+   "qualifier": "Illusztratív adatok · Képernyők angolul"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Tudd a bért fizetés előtt",
+   "caption": "Rögzítsd a műszakokat. Lásd a várható bruttót.",
+   "qualifier": "Illusztratív adatok · Képernyők angolul"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Ellenőrizz minden fizetést",
+   "caption": "Add meg a bérjegyzék adatait. Te hagyod jóvá mindet.",
+   "qualifier": "Illusztratív adatok · Képernyők angolul"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Minden szám magyarázattal",
+   "caption": "Kövesd a sort a munkádig és a bérjegyzékig.",
+   "qualifier": "Illusztratív adatok · Képernyők angolul"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "A béred a telefonodon marad",
+   "caption": "Nincs fiók. Nincs béradat-szerver.",
+   "qualifier": "Illusztratív adatok · Képernyők angolul"
+  }
+ ]
+}

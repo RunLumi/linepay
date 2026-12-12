@@ -198,10 +198,34 @@ def check_images(image_type, paths):
             raise SystemExit(f"{path}: screenshots need 320-3840 px per side and at most 2:1; got {width}x{height}.")
 
 
-def replace_images(edits, args, image_type, paths):
-    """Read store images per language, or replace them in every listing language and commit."""
+def replace_images(edits, args, image_type, paths, per_language=None):
+    """Read store images per language, or replace them and commit.
+
+    `paths` go to every listing language. `per_language` ({language: [paths]}) replaces only the
+    languages it names; every other language keeps its images.
+    """
     with Edit(edits) as e:
         languages = [item["language"] for item in edits.listings().list(packageName=PACKAGE, editId=e.id).execute().get("listings", [])]
+        if per_language is not None:
+            require_write(args)
+            unknown = sorted(set(per_language) - set(languages))
+            if unknown:
+                raise SystemExit(f"no listing for {unknown}; add the listing language first.")
+            for language in sorted(per_language):
+                check_images(image_type, per_language[language])
+            from googleapiclient.http import MediaFileUpload
+
+            for language in sorted(per_language):
+                edits.images().deleteall(packageName=PACKAGE, editId=e.id, language=language, imageType=image_type).execute()
+                for path in per_language[language]:
+                    kind, _, _ = image_size(path)
+                    edits.images().upload(
+                        packageName=PACKAGE, editId=e.id, language=language, imageType=image_type,
+                        media_body=MediaFileUpload(path, mimetype=f"image/{kind}"),
+                    ).execute()
+                print("staged", image_type, language, len(per_language[language]))
+            print(f"committed {image_type} edit", e.commit())
+            return
         if not paths:
             for language in languages:
                 images = edits.images().list(packageName=PACKAGE, editId=e.id, language=language, imageType=image_type).execute()
@@ -229,7 +253,21 @@ def cmd_icon(edits, args):
 
 
 def cmd_images(edits, args):
-    """Read or replace the feature graphic or phone screenshots, in the order given."""
+    """Read or replace the feature graphic or phone screenshots, in the order given.
+
+    --set-dir DIR takes DIR/<language>/ folders and replaces only those languages, each with its
+    own images in file-name order.
+    """
+    if getattr(args, "set_dir", None):
+        if args.set:
+            raise SystemExit("use --set or --set-dir, not both.")
+        root = Path(args.set_dir)
+        per_language = {folder.name: [str(p) for p in sorted(folder.iterdir()) if p.suffix.lower() in (".png", ".jpg", ".jpeg")]
+                        for folder in sorted(root.iterdir()) if folder.is_dir()}
+        if not per_language:
+            raise SystemExit(f"{root} has no language folders.")
+        replace_images(edits, args, args.type, [], per_language)
+        return
     replace_images(edits, args, args.type, args.set or [])
 
 def main():
@@ -255,6 +293,7 @@ def main():
     images = sub.add_parser("images", help="Read or replace the feature graphic or phone screenshots.")
     images.add_argument("--type", required=True, choices=["featureGraphic", "phoneScreenshots"])
     images.add_argument("--set", nargs="+", help="Image file(s) to use, in display order, in every listing language.")
+    images.add_argument("--set-dir", help="Folder of <language>/ subfolders; replaces only those languages.")
     args = parser.parse_args()
     {"status": cmd_status, "upload": cmd_upload, "send": cmd_send, "listing": cmd_listing, "icon": cmd_icon, "images": cmd_images}[args.command](client(), args)
 

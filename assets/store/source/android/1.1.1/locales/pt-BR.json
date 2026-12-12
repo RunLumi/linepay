@@ -1,0 +1,40 @@
+{
+ "locale": "pt-BR",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Seu pagamento está certo?",
+   "caption": "Compare seu holerite com as horas que você trabalhou.",
+   "qualifier": "Dados ilustrativos · Telas do app em inglês"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Saiba quanto vai receber",
+   "caption": "Registre turnos. Veja seu bruto esperado.",
+   "qualifier": "Dados ilustrativos · Telas do app em inglês"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Confira cada holerite",
+   "caption": "Informe os valores do holerite. Você confirma cada um.",
+   "qualifier": "Dados ilustrativos · Telas do app em inglês"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Cada valor explicado",
+   "caption": "Siga cada linha até seu trabalho e seu holerite.",
+   "qualifier": "Dados ilustrativos · Telas do app em inglês"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Seu pagamento fica no celular",
+   "caption": "Sem conta. Sem servidor de dados de pagamento.",
+   "qualifier": "Dados ilustrativos · Telas do app em inglês"
+  }
+ ]
+}

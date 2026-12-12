@@ -1,0 +1,40 @@
+{
+ "locale": "hr",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Je li plaća točna?",
+   "caption": "Usporedi platnu listu s odrađenim satima.",
+   "qualifier": "Ilustrativni podaci · Prikazi aplikacije na engleskom"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Znaj plaću prije isplate",
+   "caption": "Bilježi smjene. Vidi očekivani bruto iznos.",
+   "qualifier": "Ilustrativni podaci · Prikazi aplikacije na engleskom"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Provjeri svaku plaću",
+   "caption": "Unesi iznose s platne liste. Svaki potvrđuješ ti.",
+   "qualifier": "Ilustrativni podaci · Prikazi aplikacije na engleskom"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Svaki iznos objašnjen",
+   "caption": "Prati svaki redak do rada i platne liste.",
+   "qualifier": "Ilustrativni podaci · Prikazi aplikacije na engleskom"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Plaća ostaje na tvom mobitelu",
+   "caption": "Bez računa. Bez poslužitelja za podatke o plaći.",
+   "qualifier": "Ilustrativni podaci · Prikazi aplikacije na engleskom"
+  }
+ ]
+}

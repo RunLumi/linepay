@@ -1,0 +1,40 @@
+{
+ "locale": "da-DK",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Er din løn rigtig?",
+   "caption": "Sammenlign lønsedlen med dine arbejdstimer.",
+   "qualifier": "Illustrative data · Appskærme på engelsk"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Kend din løn før lønningsdag",
+   "caption": "Log vagter. Se din forventede bruttoløn.",
+   "qualifier": "Illustrative data · Appskærme på engelsk"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Tjek hver eneste løn",
+   "caption": "Indtast tallene fra lønsedlen. Du bekræfter hvert.",
+   "qualifier": "Illustrative data · Appskærme på engelsk"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Hvert tal forklaret",
+   "caption": "Følg hver linje til dit arbejde og din lønseddel.",
+   "qualifier": "Illustrative data · Appskærme på engelsk"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Din løn bliver på telefonen",
+   "caption": "Ingen konto. Ingen server til lønoplysninger.",
+   "qualifier": "Illustrative data · Appskærme på engelsk"
+  }
+ ]
+}

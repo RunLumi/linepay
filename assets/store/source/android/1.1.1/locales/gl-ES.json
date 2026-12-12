@@ -1,0 +1,10 @@
+{
+ "locale": "gl-ES",
+ "frames": [
+  {"id": "01-paycheck-check", "raw": "04-history.png", "headline": "É correcta a túa nómina?", "caption": "Compara a nómina coas horas que traballaches.", "qualifier": "Datos ilustrativos · Pantallas en inglés"},
+  {"id": "02-expected-pay", "raw": "01-today.png", "headline": "Coñece a paga antes do pago", "caption": "Rexistra quendas. Mira a paga bruta esperada.", "qualifier": "Datos ilustrativos · Pantallas en inglés"},
+  {"id": "03-paycheck-review", "raw": "03-check-result.png", "headline": "Comproba cada nómina", "caption": "Introduce as cifras da nómina. Ti confirmas cada unha.", "qualifier": "Datos ilustrativos · Pantallas en inglés"},
+  {"id": "04-line-by-line", "raw": "05-lines.png", "headline": "Cada número explicado", "caption": "Segue cada liña ata o teu traballo e a nómina.", "qualifier": "Datos ilustrativos · Pantallas en inglés"},
+  {"id": "05-private", "raw": "06-settings.png", "headline": "A túa paga queda no móbil", "caption": "Sen conta. Sen servidor de datos da paga.", "qualifier": "Datos ilustrativos · Pantallas en inglés"}
+ ]
+}

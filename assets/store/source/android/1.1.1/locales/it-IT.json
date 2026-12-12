@@ -1,0 +1,40 @@
+{
+ "locale": "it-IT",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "La tua busta paga è giusta?",
+   "caption": "Confronta la busta paga con le ore lavorate.",
+   "qualifier": "Dati illustrativi · Schermate dell'app in inglese"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Sai quanto prenderai",
+   "caption": "Registra i turni. Vedi la paga lorda prevista.",
+   "qualifier": "Dati illustrativi · Schermate dell'app in inglese"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Controlla ogni busta paga",
+   "caption": "Inserisci le cifre. Confermi tu ogni voce.",
+   "qualifier": "Dati illustrativi · Schermate dell'app in inglese"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Ogni cifra, spiegata",
+   "caption": "Collega ogni riga al tuo lavoro e alla busta paga.",
+   "qualifier": "Dati illustrativi · Schermate dell'app in inglese"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "La tua paga resta sul telefono",
+   "caption": "Nessun account. Nessun server per i dati.",
+   "qualifier": "Dati illustrativi · Schermate dell'app in inglese"
+  }
+ ]
+}

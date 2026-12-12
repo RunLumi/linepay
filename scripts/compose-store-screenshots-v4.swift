@@ -183,7 +183,7 @@ do {
     let captions = try JSONDecoder().decode(Captions.self, from: Data(contentsOf: URL(fileURLWithPath: args[1])))
     let out = URL(fileURLWithPath: args[3], isDirectory: true)
     try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
-    let rtl = ["ar", "he", "ur"].contains { captions.locale.hasPrefix($0) }
+    let rtl = ["ar", "he", "iw", "fa", "ur"].contains { captions.locale.hasPrefix($0) }
     for frame in captions.frames {
         try compose(frame: frame, rawDir: URL(fileURLWithPath: args[2], isDirectory: true), out: out, rtl: rtl, canvas: canvas)
         print("\(captions.locale) \(frame.id)")

@@ -1,0 +1,40 @@
+{
+ "locale": "et",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Kas su palk on õige?",
+   "caption": "Võrdle palgalehte oma töötundidega.",
+   "qualifier": "Näidisandmed · Rakenduse ekraanid inglise keeles"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Tea oma palka enne palgapäeva",
+   "caption": "Märgi vahetused. Vaata oodatavat brutopalka.",
+   "qualifier": "Näidisandmed · Rakenduse ekraanid inglise keeles"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Kontrolli iga palka",
+   "caption": "Sisesta palgalehe numbrid. Kinnitad igaühe ise.",
+   "qualifier": "Näidisandmed · Rakenduse ekraanid inglise keeles"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Iga number on selgitatud",
+   "caption": "Jälgi iga rida töö ja palgalehe juurde.",
+   "qualifier": "Näidisandmed · Rakenduse ekraanid inglise keeles"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Sinu palk jääb sinu telefoni",
+   "caption": "Kontot pole. Palgaandmete serverit pole.",
+   "qualifier": "Näidisandmed · Rakenduse ekraanid inglise keeles"
+  }
+ ]
+}

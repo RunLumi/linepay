@@ -1,0 +1,40 @@
+{
+ "locale": "pt-PT",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "O seu salário está certo?",
+   "caption": "Compare o recibo de vencimento com as horas trabalhadas.",
+   "qualifier": "Dados ilustrativos · Ecrãs da app em inglês"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Saiba o que vai receber",
+   "caption": "Registe turnos. Veja o bruto esperado.",
+   "qualifier": "Dados ilustrativos · Ecrãs da app em inglês"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Confirme cada recibo",
+   "caption": "Introduza os valores do recibo. Confirma cada um.",
+   "qualifier": "Dados ilustrativos · Ecrãs da app em inglês"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Cada valor explicado",
+   "caption": "Siga cada linha até ao seu trabalho e recibo.",
+   "qualifier": "Dados ilustrativos · Ecrãs da app em inglês"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Salário só no seu telemóvel",
+   "caption": "Sem conta. Sem servidor de dados salariais.",
+   "qualifier": "Dados ilustrativos · Ecrãs da app em inglês"
+  }
+ ]
+}

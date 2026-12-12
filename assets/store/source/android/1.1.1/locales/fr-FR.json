@@ -1,0 +1,40 @@
+{
+ "locale": "fr-FR",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Votre paie est-elle juste ?",
+   "caption": "Comparez votre fiche de paie à vos heures travaillées.",
+   "qualifier": "Données fictives · Écrans de l'app en anglais"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Votre paie, avant le jour J",
+   "caption": "Notez vos shifts. Voyez votre brut estimé.",
+   "qualifier": "Données fictives · Écrans de l'app en anglais"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Vérifiez chaque fiche de paie",
+   "caption": "Saisissez les montants. Vous confirmez chacun.",
+   "qualifier": "Données fictives · Écrans de l'app en anglais"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Chaque chiffre expliqué",
+   "caption": "Reliez chaque ligne à votre travail et à votre fiche.",
+   "qualifier": "Données fictives · Écrans de l'app en anglais"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Votre paie reste sur l'appareil",
+   "caption": "Pas de compte. Pas de serveur de paie.",
+   "qualifier": "Données fictives · Écrans de l'app en anglais"
+  }
+ ]
+}

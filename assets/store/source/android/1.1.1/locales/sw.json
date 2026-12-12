@@ -1,0 +1,10 @@
+{
+ "locale": "sw",
+ "frames": [
+  {"id": "01-paycheck-check", "raw": "04-history.png", "headline": "Je, malipo yako ni sahihi?", "caption": "Linganisha hati ya mshahara na saa ulizofanya kazi.", "qualifier": "Data ya mfano · Skrini za programu kwa Kiingereza"},
+  {"id": "02-expected-pay", "raw": "01-today.png", "headline": "Jua mshahara kabla ya malipo", "caption": "Rekodi zamu. Ona mshahara ghafi unaotarajiwa.", "qualifier": "Data ya mfano · Skrini za programu kwa Kiingereza"},
+  {"id": "03-paycheck-review", "raw": "03-check-result.png", "headline": "Hakiki kila hati ya mshahara", "caption": "Weka kiasi cha hati. Wewe unathibitisha kila kimoja.", "qualifier": "Data ya mfano · Skrini za programu kwa Kiingereza"},
+  {"id": "04-line-by-line", "raw": "05-lines.png", "headline": "Kila nambari imefafanuliwa", "caption": "Fuatilia kila mstari hadi kazi yako na hati ya mshahara.", "qualifier": "Data ya mfano · Skrini za programu kwa Kiingereza"},
+  {"id": "05-private", "raw": "06-settings.png", "headline": "Mshahara wako hubaki simuni", "caption": "Hakuna akaunti. Hakuna seva ya data ya mshahara.", "qualifier": "Data ya mfano · Skrini za programu kwa Kiingereza"}
+ ]
+}

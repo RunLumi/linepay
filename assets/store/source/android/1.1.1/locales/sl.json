@@ -1,0 +1,40 @@
+{
+ "locale": "sl",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Je plača prava?",
+   "caption": "Primerjaj plačilno listo z opravljenimi urami.",
+   "qualifier": "Ilustrativni podatki · Zasloni aplikacije v angleščini"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Plačo poznaš vnaprej",
+   "caption": "Beleži izmene. Poglej pričakovani bruto znesek.",
+   "qualifier": "Ilustrativni podatki · Zasloni aplikacije v angleščini"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Preveri vsako plačo",
+   "caption": "Vnesi podatke z liste. Vsakega potrdiš sam.",
+   "qualifier": "Ilustrativni podatki · Zasloni aplikacije v angleščini"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Vsak znesek pojasnjen",
+   "caption": "Sledi vsaki vrstici do dela in plačilne liste.",
+   "qualifier": "Ilustrativni podatki · Zasloni aplikacije v angleščini"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Plača ostane v telefonu",
+   "caption": "Brez računa. Brez strežnika s podatki o plači.",
+   "qualifier": "Ilustrativni podatki · Zasloni aplikacije v angleščini"
+  }
+ ]
+}

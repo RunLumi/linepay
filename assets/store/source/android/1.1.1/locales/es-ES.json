@@ -1,0 +1,40 @@
+{
+ "locale": "es-ES",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "¿Tu nómina es correcta?",
+   "caption": "Compara tu nómina con las horas que trabajaste.",
+   "qualifier": "Datos de ejemplo · Pantallas de la app en inglés"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Tu sueldo, antes de cobrar",
+   "caption": "Registra turnos. Mira tu bruto esperado.",
+   "qualifier": "Datos de ejemplo · Pantallas de la app en inglés"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Revisa cada nómina",
+   "caption": "Introduce las cifras. Tú confirmas cada una.",
+   "qualifier": "Datos de ejemplo · Pantallas de la app en inglés"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Cada cifra, explicada",
+   "caption": "Rastrea cada línea hasta tu trabajo y tu nómina.",
+   "qualifier": "Datos de ejemplo · Pantallas de la app en inglés"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Tu sueldo queda en tu móvil",
+   "caption": "Sin cuenta. Sin servidor de datos de sueldo.",
+   "qualifier": "Datos de ejemplo · Pantallas de la app en inglés"
+  }
+ ]
+}

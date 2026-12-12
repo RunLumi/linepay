@@ -1,0 +1,40 @@
+{
+ "locale": "id",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Gajimu sudah pas?",
+   "caption": "Bandingkan slip gaji dengan jam kerjamu.",
+   "qualifier": "Data ilustrasi · Layar aplikasi dalam bahasa Inggris"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Tahu gaji sebelum gajian",
+   "caption": "Catat shift. Lihat perkiraan gaji kotor.",
+   "qualifier": "Data ilustrasi · Layar aplikasi dalam bahasa Inggris"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Cek setiap slip gaji",
+   "caption": "Isi angka slip gaji. Kamu konfirmasi tiap angka.",
+   "qualifier": "Data ilustrasi · Layar aplikasi dalam bahasa Inggris"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Tiap angka ada penjelasannya",
+   "caption": "Telusuri tiap baris ke jam kerja dan slip gaji.",
+   "qualifier": "Data ilustrasi · Layar aplikasi dalam bahasa Inggris"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Data gajimu tetap di ponselmu",
+   "caption": "Tanpa akun. Tanpa server data gaji.",
+   "qualifier": "Data ilustrasi · Layar aplikasi dalam bahasa Inggris"
+  }
+ ]
+}

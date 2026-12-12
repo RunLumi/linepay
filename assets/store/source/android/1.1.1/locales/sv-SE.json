@@ -1,0 +1,40 @@
+{
+ "locale": "sv-SE",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Stämmer din lön?",
+   "caption": "Jämför lönespecen med dina arbetade timmar.",
+   "qualifier": "Illustrativa data · Appskärmar på engelska"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Känn din lön före lönedagen",
+   "caption": "Logga pass. Se din förväntade bruttolön.",
+   "qualifier": "Illustrativa data · Appskärmar på engelska"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Kontrollera varje lön",
+   "caption": "Ange lönespecens siffror. Du bekräftar varje.",
+   "qualifier": "Illustrativa data · Appskärmar på engelska"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Varje siffra förklarad",
+   "caption": "Följ varje rad till ditt arbete och din lönespec.",
+   "qualifier": "Illustrativa data · Appskärmar på engelska"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Din lön stannar på mobilen",
+   "caption": "Inget konto. Ingen server för lönedata.",
+   "qualifier": "Illustrativa data · Appskärmar på engelska"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "locale": "fil",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "Tama ba ang sahod mo?",
+   "caption": "Ihambing ang payslip sa oras na pinasok mo.",
+   "qualifier": "Halimbawang data · Mga screen ng app sa English"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "Alamin ang sahod bago ang payday",
+   "caption": "I-log ang shifts. Tingnan ang inaasahang gross pay.",
+   "qualifier": "Halimbawang data · Mga screen ng app sa English"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "Suriin ang bawat sahod",
+   "caption": "Ilagay ang figures sa payslip. Ikaw ang magkukumpirma.",
+   "qualifier": "Halimbawang data · Mga screen ng app sa English"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "Bawat numero, may paliwanag",
+   "caption": "Sundan ang bawat linya sa trabaho at payslip mo.",
+   "qualifier": "Halimbawang data · Mga screen ng app sa English"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "Ang sahod mo, nasa telepono mo",
+   "caption": "Walang account. Walang server ng pay data.",
+   "qualifier": "Halimbawang data · Mga screen ng app sa English"
+  }
+ ]
+}

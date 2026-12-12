@@ -1,0 +1,10 @@
+{
+ "locale": "lt",
+ "frames": [
+  {"id": "01-paycheck-check", "raw": "04-history.png", "headline": "Ar tavo atlyginimas teisingas?", "caption": "Palygink algalapį su dirbtomis valandomis.", "qualifier": "Iliustraciniai duomenys · Programėlės ekranai angliškai"},
+  {"id": "02-expected-pay", "raw": "01-today.png", "headline": "Žinok algą prieš išmokėjimą", "caption": "Registruok pamainas. Matyk numatomą bruto sumą.", "qualifier": "Iliustraciniai duomenys · Programėlės ekranai angliškai"},
+  {"id": "03-paycheck-review", "raw": "03-check-result.png", "headline": "Patikrink kiekvieną atlyginimą", "caption": "Įvesk algalapio sumas. Kiekvieną patvirtini tu.", "qualifier": "Iliustraciniai duomenys · Programėlės ekranai angliškai"},
+  {"id": "04-line-by-line", "raw": "05-lines.png", "headline": "Kiekvienas skaičius paaiškintas", "caption": "Susiek kiekvieną eilutę su darbu ir algalapiu.", "qualifier": "Iliustraciniai duomenys · Programėlės ekranai angliškai"},
+  {"id": "05-private", "raw": "06-settings.png", "headline": "Tavo duomenys lieka telefone", "caption": "Be paskyros. Be serverio atlyginimo duomenims.", "qualifier": "Iliustraciniai duomenys · Programėlės ekranai angliškai"}
+ ]
+}

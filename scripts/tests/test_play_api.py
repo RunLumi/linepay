@@ -281,5 +281,27 @@ class PlayAPITests(unittest.TestCase):
         self.assertNotIn("commit", edits.log)
 
 
+    def test_set_dir_replaces_only_named_languages(self):
+        root = Path(tempfile.mkdtemp())
+        (root / "en-US").mkdir()
+        for name in ("01.png", "02.png"):
+            Path(self.png(540, 960)).rename(root / "en-US" / name)
+        edits = FakeEdits()
+        run(api.cmd_images, edits, allow_write=True, type="phoneScreenshots", set=None, set_dir=str(root))
+        self.assertEqual(2, edits.log.count(("image", "en-US", "phoneScreenshots")))
+        self.assertIn("commit", edits.log)
+
+    def test_set_dir_refuses_a_language_without_a_listing(self):
+        root = Path(tempfile.mkdtemp())
+        (root / "xx-XX").mkdir()
+        for name in ("01.png", "02.png"):
+            Path(self.png(540, 960)).rename(root / "xx-XX" / name)
+        edits = FakeEdits()
+        with self.assertRaises(SystemExit):
+            run(api.cmd_images, edits, allow_write=True, type="phoneScreenshots", set=None, set_dir=str(root))
+        self.assertNotIn("commit", edits.log)
+        self.assertFalse(any(entry[0] == "deleteall" for entry in edits.log if isinstance(entry, tuple)))
+
+
 if __name__ == "__main__":
     unittest.main()

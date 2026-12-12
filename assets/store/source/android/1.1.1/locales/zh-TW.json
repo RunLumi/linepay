@@ -1,0 +1,40 @@
+{
+ "locale": "zh-TW",
+ "frames": [
+  {
+   "id": "01-paycheck-check",
+   "raw": "04-history.png",
+   "headline": "薪水有算對嗎？",
+   "caption": "把薪資單和你的工時對一對。",
+   "qualifier": "示意資料 · App 畫面為英文"
+  },
+  {
+   "id": "02-expected-pay",
+   "raw": "01-today.png",
+   "headline": "發薪前，先知道能領多少",
+   "caption": "記錄班次，查看預估稅前薪資。",
+   "qualifier": "示意資料 · App 畫面為英文"
+  },
+  {
+   "id": "03-paycheck-review",
+   "raw": "03-check-result.png",
+   "headline": "每張薪資單都核對",
+   "caption": "輸入薪資單數字，每一項由你確認。",
+   "qualifier": "示意資料 · App 畫面為英文"
+  },
+  {
+   "id": "04-line-by-line",
+   "raw": "05-lines.png",
+   "headline": "每個數字都有依據",
+   "caption": "每一行都能追溯到工時和薪資單。",
+   "qualifier": "示意資料 · App 畫面為英文"
+  },
+  {
+   "id": "05-private",
+   "raw": "06-settings.png",
+   "headline": "薪資資料只留在手機裡",
+   "caption": "不需帳號，沒有薪資資料伺服器。",
+   "qualifier": "示意資料 · App 畫面為英文"
+  }
+ ]
+}

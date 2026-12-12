@@ -1,0 +1,10 @@
+{
+ "locale": "is-IS",
+ "frames": [
+  {"id": "01-paycheck-check", "raw": "04-history.png", "headline": "Er launaseðillinn réttur?", "caption": "Berðu launaseðilinn saman við vinnustundirnar.", "qualifier": "Dæmigögn · Skjáir á ensku"},
+  {"id": "02-expected-pay", "raw": "01-today.png", "headline": "Vittu launin fyrir útborgun", "caption": "Skráðu vaktir. Sjáðu væntanleg heildarlaun.", "qualifier": "Dæmigögn · Skjáir á ensku"},
+  {"id": "03-paycheck-review", "raw": "03-check-result.png", "headline": "Athugaðu hvern launaseðil", "caption": "Færðu inn tölur af seðlinum. Þú staðfestir hverja.", "qualifier": "Dæmigögn · Skjáir á ensku"},
+  {"id": "04-line-by-line", "raw": "05-lines.png", "headline": "Hver tala útskýrð", "caption": "Raktu hverja línu til vinnu þinnar og seðilsins.", "qualifier": "Dæmigögn · Skjáir á ensku"},
+  {"id": "05-private", "raw": "06-settings.png", "headline": "Launin haldast í símanum", "caption": "Enginn aðgangur. Enginn launagagnaþjónn.", "qualifier": "Dæmigögn · Skjáir á ensku"}
+ ]
+}

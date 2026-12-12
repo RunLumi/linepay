@@ -1,0 +1,10 @@
+{
+ "locale": "eu-ES",
+ "frames": [
+  {"id": "01-paycheck-check", "raw": "04-history.png", "headline": "Zuzena al da zure nomina?", "caption": "Alderatu nomina lan egindako orduekin.", "qualifier": "Datu ilustratiboak · Pantailak ingelesez"},
+  {"id": "02-expected-pay", "raw": "01-today.png", "headline": "Jakin soldata kobratu aurretik", "caption": "Erregistratu txandak. Ikusi espero den soldata gordina.", "qualifier": "Datu ilustratiboak · Pantailak ingelesez"},
+  {"id": "03-paycheck-review", "raw": "03-check-result.png", "headline": "Egiaztatu nomina bakoitza", "caption": "Sartu nominako zifrak. Zuk berresten duzu bakoitza.", "qualifier": "Datu ilustratiboak · Pantailak ingelesez"},
+  {"id": "04-line-by-line", "raw": "05-lines.png", "headline": "Zenbaki bakoitza azalduta", "caption": "Jarraitu lerro bakoitza zure lanarekin eta nominarekin.", "qualifier": "Datu ilustratiboak · Pantailak ingelesez"},
+  {"id": "05-private", "raw": "06-settings.png", "headline": "Soldata zure telefonoan dago", "caption": "Konturik ez. Soldata-daturik gordetzeko zerbitzaririk ez.", "qualifier": "Datu ilustratiboak · Pantailak ingelesez"}
+ ]
+}

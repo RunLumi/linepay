@@ -1,0 +1,10 @@
+{
+ "locale": "af",
+ "frames": [
+  {"id": "01-paycheck-check", "raw": "04-history.png", "headline": "Is jou salaris reg?", "caption": "Vergelyk jou salarisstrokie met jou gewerkte ure.", "qualifier": "Illustratiewe data · Appskerms in Engels"},
+  {"id": "02-expected-pay", "raw": "01-today.png", "headline": "Ken jou salaris voor betaaldag", "caption": "Teken skofte aan. Sien jou verwagte bruto salaris.", "qualifier": "Illustratiewe data · Appskerms in Engels"},
+  {"id": "03-paycheck-review", "raw": "03-check-result.png", "headline": "Kontroleer elke salarisstrokie", "caption": "Voer syfers in. Jy bevestig elkeen.", "qualifier": "Illustratiewe data · Appskerms in Engels"},
+  {"id": "04-line-by-line", "raw": "05-lines.png", "headline": "Elke syfer verduidelik", "caption": "Volg elke reël na jou werk en salarisstrokie.", "qualifier": "Illustratiewe data · Appskerms in Engels"},
+  {"id": "05-private", "raw": "06-settings.png", "headline": "Jou salaris bly op jou foon", "caption": "Geen rekening nie. Geen salarisdata-bediener nie.", "qualifier": "Illustratiewe data · Appskerms in Engels"}
+ ]
+}
