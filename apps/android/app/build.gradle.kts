@@ -40,6 +40,14 @@ android {
         buildTypes.getByName("release").signingConfig = signingConfigs.getByName("upload")
     }
 
+    buildTypes.getByName("release") {
+        // Play asks for code optimization (shrinking + obfuscation). Gson field names in
+        // saved data are protected by proguard-rules.pro.
+        isMinifyEnabled = true
+        isShrinkResources = true
+        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
