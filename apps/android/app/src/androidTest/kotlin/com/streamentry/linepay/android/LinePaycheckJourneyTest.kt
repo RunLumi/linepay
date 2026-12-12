@@ -420,6 +420,7 @@ class LinePaycheckJourneyTest {
         compose.waitForIdle()
         compose.onNodeWithTag("nav.settings").performClick()
         enter("backup.password.create", "Synthetic portable backup password")
+        resetSystemFilePicker()
         compose.onNodeWithTag("settings.export-portable").performScrollTo().performClick()
         compose.waitForIdle()
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
@@ -483,6 +484,7 @@ class LinePaycheckJourneyTest {
         compose.activityRule.scenario.recreate()
         compose.waitForIdle()
         compose.onNodeWithTag("nav.settings").performClick()
+        resetSystemFilePicker()
         compose.onNodeWithTag("settings.select-backup").performScrollTo().performClick()
         compose.waitForIdle()
         compose.waitUntil(30_000) { automation.rootInActiveWindow?.packageName?.toString()?.contains("documentsui") == true }
@@ -512,6 +514,7 @@ class LinePaycheckJourneyTest {
         compose.onNodeWithTag("navigation.back").performClick()
         compose.onNodeWithTag("nav.settings").performClick()
         enter("backup.password.create", "Synthetic portable backup password")
+        resetSystemFilePicker()
         compose.onNodeWithTag("settings.export-portable").performScrollTo().performClick()
         compose.waitForIdle()
         compose.waitUntil(30_000) { automation.rootInActiveWindow?.packageName?.toString()?.contains("documentsui") == true }
@@ -650,6 +653,22 @@ class LinePaycheckJourneyTest {
         automation.executeShellCommand("screencap -p /data/local/tmp/$filename").use { descriptor -> java.io.FileInputStream(descriptor.fileDescriptor).use { it.readBytes() } }
         val bytes = java.io.FileInputStream(automation.executeShellCommand("cat /data/local/tmp/$filename").fileDescriptor).use { it.readBytes() }
         assertTrue("Synthetic screenshot must survive app uninstall", bytes.size > 8 && bytes.copyOfRange(0, 8).contentEquals(byteArrayOf(137.toByte(), 80, 78, 71, 13, 10, 26, 10)))
+    }
+
+    /**
+     * Clears the system Files picker's remembered "last folder" before each picker launch.
+     * DocumentsUI on the API 36 Google APIs image crashes in
+     * ActionHandler.onLastAccessedStackLoaded when the folder it remembered for this app no
+     * longer resolves, which earlier tests' file cleanup can cause. The tests always navigate
+     * to Downloads themselves, so the remembered folder carries no meaning for them.
+     */
+    private fun resetSystemFilePicker() {
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        for (pkg in listOf("com.google.android.documentsui", "com.android.documentsui")) {
+            automation.executeShellCommand("pm clear $pkg").use { descriptor ->
+                java.io.FileInputStream(descriptor.fileDescriptor).use { it.readBytes() }
+            }
+        }
     }
 
     private fun systemNode(predicate: (android.view.accessibility.AccessibilityNodeInfo) -> Boolean): android.view.accessibility.AccessibilityNodeInfo {
