@@ -85,12 +85,29 @@ class FakeEdits:
 
         return Files()
 
+    def images(self):
+        outer = self
+
+        class Images:
+            def list(self, **kw):
+                return Call({"images": []})
+
+            def deleteall(self, language, imageType, **kw):
+                outer.log.append(("deleteall", language, imageType))
+                return Call({})
+
+            def upload(self, language, imageType, **kw):
+                outer.log.append(("image", language, imageType))
+                return Call({"image": {"sha256": "x"}})
+
+        return Images()
+
     def listings(self):
         outer = self
 
         class Listings:
             def list(self, **kw):
-                return Call({"listings": []})
+                return Call({"listings": [{"language": "en-US"}]})
 
             def patch(self, language, body, **kw):
                 outer.listings_state[language] = body
@@ -172,6 +189,40 @@ class PlayAPITests(unittest.TestCase):
         run(api.cmd_listing, edits, allow_write=True, set_file=str(path))
         self.assertEqual(edits.listings_state["en-US"], {"shortDescription": "Check your paycheck."})
         self.assertIn("commit", edits.log)
+
+
+    def png(self, size):
+        import struct
+        import zlib
+        row = b"\x00" + b"\x00\x80\x80" * size
+        def chunk(kind, data):
+            return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+        data = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(row * size)) + chunk(b"IEND", b""))
+        path = Path(tempfile.mkdtemp()) / f"icon-{size}.png"
+        path.write_bytes(data)
+        return str(path)
+
+    def test_icon_replaces_every_language_and_commits(self):
+        edits = FakeEdits()
+        run(api.cmd_icon, edits, allow_write=True, set=self.png(512))
+        self.assertIn(("deleteall", "en-US", "icon"), edits.log)
+        self.assertIn(("image", "en-US", "icon"), edits.log)
+        self.assertIn("commit", edits.log)
+
+    def test_icon_rejects_wrong_size_and_non_png(self):
+        bad = Path(tempfile.mkdtemp()) / "icon.jpg"
+        bad.write_bytes(b"not a png")
+        for path in (self.png(256), str(bad)):
+            edits = FakeEdits()
+            with self.subTest(path=path), self.assertRaises(SystemExit):
+                run(api.cmd_icon, edits, allow_write=True, set=path)
+            self.assertNotIn("commit", edits.log)
+            self.assertNotIn(("image", "en-US", "icon"), edits.log)
+
+    def test_icon_write_needs_allow_write(self):
+        with self.assertRaises(SystemExit):
+            run(api.cmd_icon, FakeEdits(), allow_write=False, set=self.png(512))
 
 
 if __name__ == "__main__":
