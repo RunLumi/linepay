@@ -1,0 +1,44 @@
+# Android 1.1.1 (4) production submission — December 12, 2026
+
+[1.1.0 (3) submission](android-1.1.0-3-2026-12-12.md) · [Play release and signing recovery](../android-play.md)
+
+Status: **sent for Google review; production, full rollout, United States only**. It replaces
+1.1.0 (3), which was still in review. Approval and storefront availability are not yet proven.
+
+## Authority
+
+On December 12, 2026 the owner asked for the new logo in the Android app and for a new version
+to be uploaded. After the draft was staged, they replied "Yes, send 1.1.1", which replaced
+1.1.0 in review.
+
+## Source
+
+- Built from tree `2e06e561f31d93304c250437c091383fb7fef130`: #157 (1.1.0 and the Files-picker test fix), #159 (R8)
+  and this PR's adaptive icon, with versionCode 4 and versionName 1.1.1.
+- Signed with the same recovered upload key as 1.1.0. Certificate SHA-256
+  `AF:C1:69:5B:…:08:D0:4B`.
+- R8 is on. The `mapping.txt` (SHA-256 `627a24bc7c62772d57c1a309765d3b67fdf64c949407d84ff0065912fcf26b41`) was uploaded with the bundle.
+
+| Artifact | SHA-256 |
+|---|---|
+| AAB | `d5e3cf85e48b4cc3dd4951ff0950fb176ef873fed3c809b573757025d70593f9` |
+| Release APK | `607c6ea384b0431835cc5f6df965414014c28f65541b4e12b340ad0e2d0328aa` |
+
+`aapt2` readback: versionCode 4, versionName 1.1.1, label `Paycheck Audit`, no network permission.
+
+## Verification
+
+- On the synthetic `LinePaycheck_E2E_API_36` AVD, the live 1.1.0 (3) was installed and given a
+  synthetic profile, then upgraded in place to this build. The profile loaded and nothing
+  crashed. The R8 upgrade path was also checked in #159: a profile plus shifts survived, and
+  writes reloaded after a force-stop.
+- The new adaptive icon was seen on the launcher.
+- CI `verify` passes on #157, #159 and #160 once the picker test fix is in.
+
+## Play
+
+- Uploaded through `scripts/play-api.py`. Play returned versionCode 4 with the AAB SHA-256 above.
+  The mapping was attached, and the release was staged as draft `1.1.1 (4) — new icon`.
+- Send edit `04614158501680947392` made 1.1.1 (4) production's single completed release.
+  API readback: `[1.1.1 (4) — new icon, completed, [4]]`.
+- The Play store-listing icon is unchanged and still shows the old logo.

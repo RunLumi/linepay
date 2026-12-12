@@ -1,8 +1,12 @@
 # LinePaycheck Android
 
-Android 1.1.0 (3) uses the display name **Paycheck Audit**, matching the iPhone app and the owner's
+Android 1.1.0 (3) and later use the display name **Paycheck Audit**, matching the iPhone app and the owner's
 December 12, 2026 choice (ADR 0033's brand; it supersedes the interim Lineman Pay label), while preserving
 `com.streamentry.linepay.android`. See [Play release and signing recovery](../../docs/release/android-play.md).
+
+From 1.1.1 (4) the launcher icon is an adaptive icon built from the Paycheck Audit logo
+(`apps/ios/App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png`): the artwork sits in the
+central 72dp safe zone of a 108dp layer, with its teal edge extended to fill the rest.
 
 The owner authorized native Android for the v2 work on October 16, 2026. The client uses Kotlin
 and Jetpack Compose. Payroll data remains in app-private local storage; the app has no LinePaycheck
