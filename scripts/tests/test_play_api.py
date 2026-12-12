@@ -1,0 +1,178 @@
+"""Offline checks only: a fake Play edits client; no Google account changes."""
+
+import importlib.util
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import types
+import unittest
+from argparse import Namespace
+from contextlib import redirect_stdout
+
+spec = importlib.util.spec_from_file_location("play_api", Path(__file__).parents[1] / "play-api.py")
+api = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(api)
+
+# upload() imports MediaFileUpload lazily; give it a stand-in so no Google library is needed.
+fake_http = types.ModuleType("googleapiclient.http")
+fake_http.MediaFileUpload = lambda path, **kwargs: ("media", path)
+sys.modules.setdefault("googleapiclient", types.ModuleType("googleapiclient"))
+sys.modules["googleapiclient.http"] = fake_http
+
+
+class Call:
+    def __init__(self, result):
+        self.result = result
+
+    def execute(self):
+        return self.result
+
+
+class FakeEdits:
+    """Records Play edit calls; tracks live in `self.tracks_state`."""
+
+    def __init__(self, tracks=None, bundle_version=3):
+        self.tracks_state = tracks or {}
+        self.bundle_version = bundle_version
+        self.log = []
+        self.listings_state = {}
+
+    def insert(self, **kw):
+        self.log.append("insert")
+        return Call({"id": "e1"})
+
+    def delete(self, **kw):
+        self.log.append("delete")
+        return Call({})
+
+    def commit(self, **kw):
+        self.log.append("commit")
+        return Call({"id": "e1"})
+
+    def tracks(self):
+        outer = self
+
+        class Tracks:
+            def get(self, track, **kw):
+                return Call({"track": track, "releases": outer.tracks_state.get(track, [])})
+
+            def update(self, track, body, **kw):
+                outer.log.append(("update", track))
+                outer.tracks_state[track] = body["releases"]
+                return Call(body)
+
+        return Tracks()
+
+    def bundles(self):
+        outer = self
+
+        class Bundles:
+            def upload(self, **kw):
+                outer.log.append("upload")
+                return Call({"versionCode": outer.bundle_version, "sha256": "x"})
+
+        return Bundles()
+
+    def deobfuscationfiles(self):
+        outer = self
+
+        class Files:
+            def upload(self, apkVersionCode, deobfuscationFileType, **kw):
+                outer.log.append(("mapping", apkVersionCode, deobfuscationFileType))
+                return Call({})
+
+        return Files()
+
+    def listings(self):
+        outer = self
+
+        class Listings:
+            def list(self, **kw):
+                return Call({"listings": []})
+
+            def patch(self, language, body, **kw):
+                outer.listings_state[language] = body
+                return Call(body)
+
+        return Listings()
+
+
+def run(fn, edits, **args):
+    with redirect_stdout(io.StringIO()):
+        fn(edits, Namespace(**args))
+
+
+COMPLETED_V2 = {"name": "1.0.1 (2)", "status": "completed", "versionCodes": ["2"]}
+
+
+class PlayAPITests(unittest.TestCase):
+    def notes(self):
+        handle = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False)
+        handle.write("Notes")
+        handle.close()
+        return handle.name
+
+    def test_writes_need_allow_write(self):
+        with self.assertRaises(SystemExit):
+            run(api.cmd_send, FakeEdits(), allow_write=False, version_code=3, track="production")
+
+    def test_upload_stages_draft_and_keeps_live_release(self):
+        edits = FakeEdits({"production": [COMPLETED_V2, {"status": "draft"}]})
+        run(api.cmd_upload, edits, allow_write=True, aab="a.aab", version_code=3, name="1.1.0 (3)",
+            notes_file=self.notes(), language="en-US", track="production", mapping="mapping.txt")
+        self.assertIn(("mapping", 3, "proguard"), edits.log)
+        releases = edits.tracks_state["production"]
+        self.assertEqual(releases[0], COMPLETED_V2)
+        self.assertEqual(releases[1]["status"], "draft")
+        self.assertEqual(releases[1]["versionCodes"], ["3"])
+        self.assertEqual(len(releases), 2, "stale console drafts are dropped")
+        self.assertIn("commit", edits.log)
+
+    def test_upload_rejects_long_release_name(self):
+        with self.assertRaises(SystemExit):
+            run(api.cmd_upload, FakeEdits(), allow_write=True, aab="a.aab", version_code=3, name="x" * 51,
+                notes_file=self.notes(), language="en-US", track="production", mapping=None)
+
+    def test_upload_wrong_version_discards_edit(self):
+        edits = FakeEdits(bundle_version=2)
+        with self.assertRaises(SystemExit):
+            run(api.cmd_upload, edits, allow_write=True, aab="a.aab", version_code=3, name="1.1.0 (3)",
+                notes_file=self.notes(), language="en-US", track="production", mapping="mapping.txt")
+        self.assertNotIn("commit", edits.log)
+        self.assertFalse(any(isinstance(item, tuple) and item[0] == "mapping" for item in edits.log))
+        self.assertEqual(edits.log[-1], "delete")
+
+    def test_send_makes_draft_the_single_completed_release(self):
+        draft = {"name": "1.1.0 (3)", "status": "draft", "versionCodes": ["3"]}
+        edits = FakeEdits({"production": [COMPLETED_V2, draft]})
+        run(api.cmd_send, edits, allow_write=True, version_code=3, track="production")
+        self.assertEqual(edits.tracks_state["production"], [{**draft, "status": "completed"}])
+
+    def test_send_refuses_without_matching_draft(self):
+        edits = FakeEdits({"production": [COMPLETED_V2]})
+        with self.assertRaises(SystemExit):
+            run(api.cmd_send, edits, allow_write=True, version_code=3, track="production")
+        self.assertNotIn("commit", edits.log)
+
+    def test_listing_rejects_over_limit_and_unknown_fields(self):
+        for fields in ({"title": "x" * 31}, {"video": "https://example.com"}):
+            path = Path(tempfile.mkdtemp()) / "listing.json"
+            path.write_text(json.dumps({"en-US": fields}))
+            edits = FakeEdits()
+            with self.subTest(fields=list(fields)), self.assertRaises(SystemExit):
+                run(api.cmd_listing, edits, allow_write=True, set_file=str(path))
+            self.assertNotIn("commit", edits.log)
+
+    def test_listing_patch_commits(self):
+        path = Path(tempfile.mkdtemp()) / "listing.json"
+        path.write_text(json.dumps({"en-US": {"shortDescription": "Check your paycheck."}}))
+        edits = FakeEdits()
+        run(api.cmd_listing, edits, allow_write=True, set_file=str(path))
+        self.assertEqual(edits.listings_state["en-US"], {"shortDescription": "Check your paycheck."})
+        self.assertIn("commit", edits.log)
+
+
+if __name__ == "__main__":
+    unittest.main()
