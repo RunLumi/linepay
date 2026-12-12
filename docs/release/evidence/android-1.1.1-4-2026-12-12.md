@@ -57,8 +57,8 @@ to be uploaded. After the draft was staged, they replied "Yes, send 1.1.1", whic
   from `assets/store/metadata/android/1.1.1/`, so Play now has 71 listing languages with en-US unchanged.
   Every language's readback matches its file. Translations were drafted by AI agents from the
   en-US master and checked by the validator, a script check and a spot review of es-US and de-DE.
-  Native speakers have not reviewed them. Screenshots and the feature graphic stay English in
-  every language.
+  Native speakers have not reviewed them. Screenshots and the feature graphic were English in
+  every language at this point; both were localized later (below).
 - Localized phone screenshots, at the owner's request: edit `08006943470584967347` replaced the
   screenshots in all 70 translated languages with five frames each (350 images), leaving en-US
   unchanged. The frames reuse the same five English Android captures; only the headline, caption
@@ -67,3 +67,10 @@ to be uploaded. After the draft was staged, they replied "Yes, send 1.1.1", whic
   native speakers have not reviewed them. Every language's readback matches
   `assets/store/source/android/1.1.1/localized-exports-sha256.json`; the PNGs are in the private
   release bundle.
+- Localized feature graphics, at the owner's request: edit `11863088677112275458` replaced the
+  feature graphic in all 70 translated languages, leaving en-US unchanged. Each one is built by
+  `scripts/compose-play-feature-graphic.swift` from the same header art and icon, with the checked
+  frame-1 screenshot headline and caption and the listing title's subtitle; right-to-left
+  languages use mirrored art. Native speakers have not reviewed the text. Every language's
+  readback matches `assets/store/source/android/1.1.1/localized-feature-graphics-sha256.json`; the
+  PNGs are in the private release bundle.
