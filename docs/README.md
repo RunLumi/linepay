@@ -14,7 +14,7 @@ Start with the product handbook for behavior, not a historical implementation re
 | iOS release scope and structural screens | [1.0 plan](plan/ios-1.0.md), [mockups](plan/mockups.md) |
 | What has actually been verified | [Remediation](plan/ios-1.0-remediation.md), [testing](testing/README.md), commit-specific evidence |
 | Visual and interaction system | [DESIGN.md](../DESIGN.md), [design assets](design/README.md) |
-| Storage/privacy boundaries and architectural decisions | [Architecture](architecture/README.md), [ADRs](adr/README.md) |
+| Storage/privacy boundaries and architectural decisions (including first-party anonymous usage telemetry, [ADR 0037](adr/0037-first-party-usage-telemetry.md)) | [Architecture](architecture/README.md), [ADRs](adr/README.md) |
 | Engineering and agent execution | [Engineering](engineering/README.md) |
 | Tests, manual gates, and audit history | [Testing](testing/README.md), [original readiness audit](testing/audits/linepay-1.0-readiness-audit.md) |
 | Legal risk, publisher obligations, and compliance review | [Legal](legal/README.md) |

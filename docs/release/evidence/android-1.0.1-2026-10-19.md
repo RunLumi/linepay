@@ -2,6 +2,8 @@
 
 [Android release procedure](../android-play.md) · [v3 plan](../../plan/v3.md)
 
+> Dated 2026-12-19: later builds add first-party anonymous usage statistics ([ADR 0037](../../adr/0037-first-party-usage-telemetry.md)), the Android `INTERNET` permission and a changed App Privacy / Data safety answer; this record states what was true then.
+
 Status: **1.0.1 (2) is available in internal testing; its U.S. production changes are in Google review, not publicly available**. Earlier checkpoints below retain their original scope.
 
 The owner requested Android app creation and release through Browser, and a backup of the

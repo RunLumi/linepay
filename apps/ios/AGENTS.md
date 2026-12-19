@@ -23,6 +23,8 @@ In particular:
 
 Engineering changes must also preserve the tested boundaries in `docs/engineering/ios-best-practices.md`, especially Swift 6 concurrency safety, exact money/time semantics, privacy-by-architecture, localization readiness, migration safety, and layered test coverage.
 
+First-party usage telemetry ([ADR 0037](../../docs/adr/0037-first-party-usage-telemetry.md)) lives only in `apps/ios/Packages/LinePayTelemetry`. Pay logic (`LinePayDomain`) must not import it, and only the app files listed in `scripts/tests/test_telemetry_boundary.py` may. It sends lifecycle events only, never pay data, and the Settings switch must keep matching the privacy text.
+
 For user-facing work, compilation is not completion when Simulator inspection is available. Prefer XcodeBuildMCP for the interactive build/run/screenshot/accessibility loop and Maestro for durable critical journeys.
 
 If a feature genuinely requires breaking a rule in `DESIGN.md` or `docs/engineering/ios-best-practices.md`, update the relevant decision deliberately rather than silently drifting from the system.

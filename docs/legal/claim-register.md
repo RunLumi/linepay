@@ -4,6 +4,8 @@
 > behavior that supports it, the test or record that proves it, and the limitation the user is shown.
 > A claim that cannot fill all four columns is removed or qualified before the next submission.
 > Reviewed for App Store version 1.0.5 (11) and linepaycheck.com on October 5, 2026.
+>
+> Dated 2026-12-19: rows below were reviewed for builds without telemetry. From the first build with first-party anonymous usage statistics ([ADR 0037](../adr/0037-first-party-usage-telemetry.md)), store copy may say pay data stays on the device, no account, no ads, but must not say "no tracking" or "no data collected" without the qualifier that anonymous usage statistics are sent and can be turned off. Re-review the listing, privacy page and App Privacy answers before that submission.
 
 ## App Store (1.0.5, en-US, all storefronts)
 
@@ -14,7 +16,7 @@
 | "Set daily overtime, weekday and date premiums, and their multipliers" | `PayRuleKey` `.dailyOvertime`, `.weekday`, `.date` | Domain rule tests; frame 02 | Weekly statutory overtime is a separate review, not part of the estimate |
 | "Account for callout minimums and per diem" | `.callout`, `.perDiem` rules | Domain tests | Per diem kept apart from wages |
 | "Compare your paystub … review possible differences" | Paycheck check: gross, then confirmed lines | `PaycheckAssessment` tests; frames 03, 04, 06 | "Possible", "This is not a legal finding", "Only the listed confirmed lines were compared" |
-| Private by default; no account; processing on-device | No account, analytics SDK or pay-data backend; Vision OCR on device | `App/Resources/PrivacyInfo.xcprivacy`; Settings › Privacy and data (frame 07) | Purchases, Files providers, exports and iCloud backups are separate flows the user chooses |
+| Private by default; no account; processing on-device | No account, advertising or third-party analytics SDK, or pay-data backend; Vision OCR on device; anonymous usage statistics (ADR 0037) can be turned off in Settings | `App/Resources/PrivacyInfo.xcprivacy` (Usage Data and Device ID, not linked, no tracking); Settings › Share anonymous usage statistics; Settings › Privacy and data (frame 07) | Purchases, Files providers, exports and iCloud backups are separate flows the user chooses. Never claim "no network", "no data collected" or "no tracking of any kind"; say pay data stays on the device and usage statistics are anonymous and optional |
 | Free: profile, logging, expected pay, ledger, first paycheck check | `AppModel.canRunAudit` allows one free check | `SubscriptionBehaviorTests`; `StoreKitLifecycleTests` | First check per install; later checks need Pro |
 | "LinePaycheck Pro adds a paycheck check for every pay period after your free first check" | Pro gates only `canRunAudit` | `SubscriptionStore.hasAuditAccess`; in-app paywall copy | Auto-renewing; EULA and privacy links in the description |
 | 7-day yearly trial for eligible new subscribers; local prices before purchase | App Store introductory offer on `linepay.pro.yearly` in US, CA, VN | App Store Connect offer records (release 1.0.4 evidence) | Eligibility decided by Apple; no prices in the description |

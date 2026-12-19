@@ -2,6 +2,8 @@
 
 Latest status at 21:23 ICT, September 5, 2026: **1.0 (2) submitted; WAITING_FOR_REVIEW. Not approved or publicly released.**
 
+> Dated 2026-12-19: later builds add first-party anonymous usage statistics ([ADR 0037](../../adr/0037-first-party-usage-telemetry.md)) and a changed App Privacy answer (the published Data Not Collected label below no longer fits them); this record states what was true then.
+
 Initial checkpoint at 19:49 ICT: uploaded and selected, not yet submitted. The chronological entries below preserve the work and remaining quality limitations.
 
 Reusable procedure: [Release and TestFlight through the Apple API](../api-and-testflight.md). This record is a dated snapshot, not a current-state assertion for subsequent runs.

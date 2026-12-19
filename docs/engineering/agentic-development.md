@@ -401,7 +401,7 @@ Anti-goals until real evidence requires them:
 - microservices;
 - elaborate DI/service-locator frameworks;
 - generic plugin/event-bus architecture;
-- remote feature-flag or analytics platforms.
+- remote feature-flag or analytics platforms (third-party or general-purpose). The first-party lifecycle telemetry allowed by [ADR 0037](../adr/0037-first-party-usage-telemetry.md) is not one: it has a fixed event list, no pay data, and a Settings switch.
 
 LinePaycheck should remain a small, trustworthy precision tool for expensive hours.
 

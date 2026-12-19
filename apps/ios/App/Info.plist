@@ -4,6 +4,14 @@
 <dict>
     <key>UILaunchScreen</key>
     <dict/>
+    <key>LinePayTelemetryEndpoint</key>
+    <string>$(LINEPAY_TELEMETRY_ENDPOINT)</string>
+    <key>LinePayTelemetryKey</key>
+    <string>$(LINEPAY_TELEMETRY_KEY)</string>
+    <key>LinePayTelemetryKeyID</key>
+    <string>$(LINEPAY_TELEMETRY_KEY_ID)</string>
+    <key>LinePayTelemetryEnvironment</key>
+    <string>$(LINEPAY_TELEMETRY_ENVIRONMENT)</string>
     <key>UTExportedTypeDeclarations</key>
     <array>
         <dict>

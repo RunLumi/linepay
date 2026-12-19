@@ -122,6 +122,12 @@ a required operation, resolve the missing evidence or reviewed policy—not the 
 4. Run `bash scripts/agent-doctor.sh` and `bash scripts/agent-verify.sh ui` when Maestro is available; `ui` includes the native gate, so do not redundantly run `ios` first. Record unsupported manual checks honestly. Re-run only checks invalidated by later changes.
 5. Verify the icon is opaque, the privacy manifest is bundled, permissions match behavior, StoreKit IDs match the configured products, and supported migration/recovery paths are safe.
 
+Telemetry configuration ([ADR 0037](../adr/0037-first-party-usage-telemetry.md)). Release archives are built locally, not in GitHub Actions, so export `TELEMETRY_ENDPOINT` (service base URL, `https://telemetry.runlumi.app`), `TELEMETRY_KEY` (the 32-byte AES-256 ingestion key as base64url, 43 characters; never the admin token) and `TELEMETRY_KID` (key id, for example `v1`) in the release shell. Do not `echo`, log or commit them, and keep shell tracing off. Without them the archive sends and stores nothing, which is not a valid release of this version. Run this before `xcodebuild archive`; it writes the gitignored `apps/ios/Config/Telemetry.local.xcconfig` and prints no values:
+
+```bash
+python3 scripts/telemetry_config.py write
+```
+
 Use a fresh per-run output directory; never overwrite a prior archive:
 
 ```bash
@@ -165,6 +171,15 @@ codesign --verify --deep --strict --verbose=2 \
   "$LINEPAY_RELEASE_DIR/LinePay.xcarchive/Products/Applications/LinePay.app"
 shasum -a 256 "$LINEPAY_RELEASE_DIR/export/LinePay.ipa"
 ```
+
+Before upload, confirm the archived app carries the telemetry keys, expanded and with the `production` environment (the command prints only which keys are present, never their values):
+
+```bash
+python3 scripts/telemetry_config.py verify \
+  "$LINEPAY_RELEASE_DIR/LinePay.xcarchive/Products/Applications/LinePay.app"
+```
+
+Also confirm the bundled `PrivacyInfo.xcprivacy` declares Usage Data (Product Interaction) and Device ID as not linked and not used for tracking, and that the App Store Connect App Privacy answer matches ([app-store.md](app-store.md)).
 
 Retain archive, dSYMs, export summary, IPA hash, source evidence, and gate logs. Do not rebuild merely because Apple's processing is slow.
 

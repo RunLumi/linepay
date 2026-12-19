@@ -49,3 +49,4 @@
 - [0034-portable-financial-state](0034-portable-financial-state.md)
 - [0035-android-confirmed-benefit-receipts](0035-android-confirmed-benefit-receipts.md)
 - [0036-android-confirmed-paycheck-lines](0036-android-confirmed-paycheck-lines.md)
+- [0037-first-party-usage-telemetry](0037-first-party-usage-telemetry.md)

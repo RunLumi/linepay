@@ -10,7 +10,26 @@ central 72dp safe zone of a 108dp layer, with its teal edge extended to fill the
 
 The owner authorized native Android for the v2 work on October 16, 2026. The client uses Kotlin
 and Jetpack Compose. Payroll data remains in app-private local storage; the app has no LinePaycheck
-account, backend, network permission, ad/analytics SDK, or Android automatic backup.
+account, pay-data backend, ad or third-party analytics SDK, or Android automatic backup. The only network
+use is first-party anonymous usage statistics (see below), which is why the app holds the `INTERNET` permission.
+
+## Usage statistics
+
+The separate pure-JVM `:telemetry` module sends five lifecycle events (`first_open`, `session_start`,
+`session_end`, `active_day`, `telemetry_queue_loss`) to our own server at `https://telemetry.runlumi.app`
+([ADR 0037](../../docs/adr/0037-first-party-usage-telemetry.md)). It is on by default and Settings has a
+"Share anonymous usage statistics" switch; turning it off stops sending and erases the unsent queue and the
+random install ID. Events carry only the app id, environment, platform, app version, OS version, phone or
+tablet, language, a random install ID and a duration. They never carry pay, hours, employer, agreement,
+document or file content, free text, or hardware or advertising IDs. Only `:app` may depend on `:telemetry`;
+`scripts/tests/test_telemetry_boundary_android.py` enforces that.
+
+Build configuration comes from the Gradle properties `linepay.telemetry.endpoint`, `linepay.telemetry.key` and
+`linepay.telemetry.kid`, or the environment variables `TELEMETRY_ENDPOINT` (a base URL such as
+`https://telemetry.runlumi.app`), `TELEMETRY_KEY` (the 32-byte AES-256 ingestion key as base64url, 43
+characters) and `TELEMETRY_KID` (1 to 32 of `A-Za-z0-9_-`, for example `v1`). Debug builds report as
+`development` and release builds as `production`. A build without valid values is inert: the switch is shown
+off and disabled, nothing is stored and nothing is sent. Instrumented UI tests are always inert.
 
 ## Current product slice
 

@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IOS_DIR="$ROOT/apps/ios"
 DOMAIN_DIR="$IOS_DIR/Packages/LinePayDomain"
+TELEMETRY_DIR="$IOS_DIR/Packages/LinePayTelemetry"
 PRIVACY_MANIFEST="$IOS_DIR/App/Resources/PrivacyInfo.xcprivacy"
 EXPECTED_XCODEGEN_VERSION="2.46.0"
 IOS_BUILD_JOBS="${LINEPAY_IOS_BUILD_JOBS:-2}"
@@ -101,6 +102,12 @@ if [[ -z "$DOMAIN_COVERAGE" ]]; then
     exit 1
 fi
 cp "$DOMAIN_COVERAGE" "$RESULTS_DIR/domain-coverage.json"
+
+echo "==> Test telemetry package"
+(
+    cd "$TELEMETRY_DIR"
+    swift test --jobs "$IOS_BUILD_JOBS" --parallel
+)
 
 echo "==> Test repository scripts"
 python3 -m unittest discover -s "$ROOT/scripts/tests" -v

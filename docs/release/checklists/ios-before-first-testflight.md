@@ -56,8 +56,12 @@ If paystub scanning exists:
 
 - [ ] Review `PrivacyInfo.xcprivacy` against the actual binary and dependencies.
 - [ ] Review required-reason API declarations.
-- [ ] App Store privacy answers match actual collection, not marketing intent.
-- [ ] No tracking/ad SDK exists unless an explicit decision changed the privacy architecture.
+- [ ] App Store privacy answers match actual collection, not marketing intent. With telemetry configured ([ADR 0037](../../adr/0037-first-party-usage-telemetry.md)) the answer is **Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID)**, not used to track; "Data Not Collected" is wrong for such a build.
+- [ ] `PrivacyInfo.xcprivacy` declares those two collected types (not linked, no tracking, purpose Analytics) and the required-reason API the telemetry module uses (`UserDefaults`, `CA92.1`); `NSPrivacyTracking` stays false.
+- [ ] `TELEMETRY_ENDPOINT`, `TELEMETRY_KEY` and `TELEMETRY_KID` are exported in the release shell (never printed or committed) and `python3 scripts/telemetry_config.py verify <archived LinePay.app>` passes with environment `production`.
+- [ ] The Settings switch **Share anonymous usage statistics** is on by default, turns off sending, and erases the unsent queue and install ID; the in-app privacy text, store copy and privacy policy page say what is sent and that it can be turned off.
+- [ ] Telemetry sends lifecycle events only, never pay, hours, employer, agreement, paystub, document or file-name data; `scripts/tests/test_telemetry_boundary.py` passes.
+- [ ] No third-party tracking/ad/analytics SDK exists unless an explicit decision changed the privacy architecture.
 - [ ] No secrets, real paystubs, or personally identifying wage data exist in repo/test fixtures.
 - [ ] Sensitive values are redacted from application logging.
 - [ ] Data deletion/export behavior is understandable to a user.

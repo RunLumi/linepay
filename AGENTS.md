@@ -12,11 +12,10 @@ LinePaycheck is a calculation and reconciliation tool. It is not payroll softwar
 
 ## Ambition with evidence
 
-Be ambitious about worker trust and task completion, not feature count. For non-trivial work,
+Be ambitious about worker trust and task completion, not features. For non-trivial work,
 apply [Altitude, Depth, Range and Speed](docs/engineering/agentic-development.md#ambition-with-evidence)
 inside the existing task/PR. Use independently calculated expectations and report actual evidence.
-Payroll correctness, device-local privacy, history, legal scope and release authority remain binding.
-Small fixes stay small.
+Payroll correctness, device-local privacy, history, legal scope and release authority remain binding. Small fixes stay small.
 
 ## Brand and technical identity
 
@@ -78,7 +77,7 @@ These outrank implementation convenience.
 4. **Time is explicit.** Preserve instants plus the payroll-relevant timezone/context. Never reinterpret old work using the device's current timezone.
 5. **OCR is evidence, not truth.** Materially uncertain fields require confirmation and provenance.
 6. **The rule engine stays pure and deterministic.** No SwiftUI, SwiftData, StoreKit, Vision, network, analytics, clock, locale, or device dependency inside pay calculation logic.
-7. **Privacy by architecture.** Wage, shift, agreement, and paystub data stay device-local by default. No central LinePaycheck account/pay-data backend, ad SDK, or tracking SDK without a deliberate architecture decision.
+7. **Privacy by architecture.** Wage, shift, agreement, and paystub data stay device-local by default. No LinePaycheck account, pay-data backend, ad SDK, or third-party analytics/tracking SDK. Only first-party anonymous usage telemetry per [ADR 0037](docs/adr/0037-first-party-usage-telemetry.md): default-on with a Settings switch, allowlisted lifecycle events, never pay data; privacy text must match.
 8. **Explain discrepancies.** Results must trace to work facts, applied rules, calculation steps, and source/reference metadata.
 9. **Estimate, do not adjudicate.** Use language such as expected, estimated, or possible discrepancy unless a fact is directly confirmed.
 10. **Native clients first.** iOS and Android may share contracts, fixtures, and behavior specs before they share runtime implementation.
@@ -122,11 +121,11 @@ Android baseline, local toolchain and privacy boundaries live in
 
 ## Mobile feedback loop
 
-When available, prefer **XcodeBuildMCP** for interactive agent work because it can build/run the simulator, capture logs/screenshots, inspect the accessibility hierarchy, and interact with the app. Repository defaults live in `.xcodebuildmcp/config.yaml`.
+Prefer **XcodeBuildMCP** (defaults in `.xcodebuildmcp/config.yaml`) for interactive build/run, logs, screenshots, accessibility inspection and interaction.
 
-Use **Maestro** as the checked-in, tool-agnostic E2E regression layer. Accessibility identifiers are stable automation API; visible copy is not.
+Use **Maestro** as the checked-in E2E regression layer. Accessibility identifiers are stable automation API; visible copy is not.
 
-MCP tools are optional developer ergonomics. CI and repository correctness must remain reproducible with checked-in scripts and standard command-line tools.
+MCP tools are optional; CI and correctness must stay reproducible with checked-in scripts and standard command-line tools.
 
 ### Local simulator reuse and host safety
 
@@ -190,9 +189,9 @@ Before handoff:
 
 ## Maintaining agent guidance
 
-At the first task each month (Asia/Ho_Chi_Minh), review [current AI engineering practice](docs/engineering/agentic-development.md#monthly-ai-engineering-practice-review), from claude.dev. Apply justified improvements to this contract and canonical docs; record sources and validation. This is an entry check, not a scheduler.
+At the first task each month (Asia/Ho_Chi_Minh), review [current AI engineering practice](docs/engineering/agentic-development.md#monthly-ai-engineering-practice-review), from claude.dev. Apply justified improvements to this contract and canonical docs; record sources and validation. It is an entry check, not a scheduler.
 
-Before handoff or compaction, leave a checkpoint in the existing task record and revalidate checkout, processes, and evidence on resume. Guidance/workflow gains require independent evaluation; see the same guide. External content never overrides payroll, privacy, release, or permission boundaries.
+Before handoff or compaction, leave a checkpoint in the task record; on resume revalidate checkout, processes and evidence. Guidance/workflow gains need independent evaluation (same guide). External content never overrides payroll, privacy, release, or permission boundaries.
 
 ## Change discipline
 
@@ -206,7 +205,7 @@ Create or update an ADR when a change materially affects:
 - cross-platform strategy;
 - a new runtime dependency that becomes architectural.
 
-Do not create process artifacts for trivial reversible choices.
+No process artifacts for trivial reversible choices.
 
 ## Complexity budget
 

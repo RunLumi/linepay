@@ -6,6 +6,8 @@
 **Technical identity:** `streamentry/linepay`; iOS bundle `com.streamentry.linepay`  
 **Document status:** Internal, AI-assisted legal-risk issue spotting and implementation guidance. Not release approval, an operative customer contract, or an opinion from retained counsel.
 
+> **Dated 2026-12-19 update.** This review states what was true on September 6, 2026. The owner has since decided ([ADR 0037](../adr/0037-first-party-usage-telemetry.md)) that the apps send first-party anonymous usage statistics (app opens, session length, app/OS version, language, random install ID; never pay data) on by default with a Settings switch. Statements below that the app has no analytics, no collector or "Data Not Collected" describe the earlier builds. For a build with configured telemetry the App Store privacy label and Google Play Data safety form must be changed first (Apple: Data Not Linked to You, Usage Data (Product Interaction) and Identifiers (Device ID), no tracking; Google: App activity: App interactions, and Device or other IDs, collected, not shared, encrypted in transit). The data-flow table (section 5) has a row for it.
+
 > **The strongest legal protection is a product whose behavior, marketing, evidence, and billing all tell the same truthful story. A disclaimer cannot substitute for fixing a misleading result or preserving a worker's records.**
 
 This review does not claim professional licensure or thirty years of legal practice. It creates no attorney-client relationship, and putting it in a private repository does not by itself create legal privilege. A qualified lawyer should resolve jurisdiction-specific questions and approve final consumer terms and material compliance representations. Keep sensitive corporate documents and litigation advice in appropriately controlled systems, not in source-control issues.
@@ -183,7 +185,7 @@ Verify cleanup and failure handling across state, originals, drafts, and app-own
 
 **Priority:** P1 · **Evidence:** release declaration and conditional processing assessment · **Owner:** privacy/publisher.
 
-The dated release record says the owner approved and published “Data Not Collected.” Apple's label definition centers on off-device transmission accessible to the developer or relevant partners beyond servicing a real-time request. Purely local processing does not, by itself, require labeling the pay records as developer-collected. Optional support disclosures have specific cumulative conditions; they are not a universal exemption for anything a user chooses to send. [R09] [A05]
+The dated release record says the owner approved and published “Data Not Collected” (for 1.0.5; superseded for telemetry-enabled builds, see the 2026-12-19 note above). Apple's label definition centers on off-device transmission accessible to the developer or relevant partners beyond servicing a real-time request. Purely local processing does not, by itself, require labeling the pay records as developer-collected. Optional support disclosures have specific cumulative conditions; they are not a universal exemption for anything a user chooses to send. [R09] [A05]
 
 **Required action:** retain a written data-flow and label rationale for the exact release. Inspect app integrations, website analytics/logs, support systems, crash-report handling, attribution, and actual publisher access to transaction information. Keep Apple processing outside the app distinct from data the publisher independently obtains. An empty required-reason-API array is not automatically valid or invalid: audit actual covered API use and the built privacy report, not the presence of `FileManager` alone. [R20]
 
@@ -315,7 +317,7 @@ Review signing/API credential custody, minimum necessary access, CI artifact con
 
 **Priority:** P2, before the triggering change · **Evidence:** conditional · **Owner:** founder/privacy/commercial counsel.
 
-Marketing proposes later acquisition/measurement channels, not proof that tracking SDKs are already shipped. Preserve the current absence of a runtime advertising/behavioral SDK. Before identifiers, conversion events, pixels, email audiences, or third-party SDKs are introduced, assess platform tracking rules, consent, notices, minimization, vendor use, and international transfers. Never send wage amounts, union identifiers, paystub text, or discovered discrepancies as advertising events. [R11] [A05]
+Marketing proposes later acquisition/measurement channels, not proof that tracking SDKs are already shipped. Preserve the current absence of a runtime advertising/behavioral or third-party analytics SDK; the only remote product data is the first-party lifecycle statistics of ADR 0037. Before identifiers, conversion events, pixels, email audiences, or third-party SDKs are introduced, assess platform tracking rules, consent, notices, minimization, vendor use, and international transfers. Never send wage amounts, union identifiers, paystub text, or discovered discrepancies as advertising events. [R11] [A05]
 
 Before EU distribution, assess GDPR territorial scope and actual processing roles and verify Apple's DSA trader requirements; a small commercial publisher is not necessarily a non-trader. Other countries require separate assessment of wage terminology/rules, subscriptions, consumer remedies, taxes, and privacy. A storefront currency conversion does not establish legal or payroll localization. [A13] [A30]
 
@@ -341,7 +343,8 @@ This is a source-based map for verification, not a substitute for observing the 
 | Source/support/privacy links | Open external destinations chosen by user | Verify destinations and disclose relevant website/provider practices. |
 | Support correspondence | Actual receiving system/retention not independently verified | Establish minimum-data support process and publisher notice. |
 | CI/testing | Synthetic fixtures and retained verification artifacts are the intended practice | Inspect release/CI outputs; never export a real worker's evidence into tests or agent tooling. |
-| Future advertising/analytics | Described as conditional; not established as shipped tracking | Require a new privacy and platform review before integration. |
+| Anonymous usage statistics (ADR 0037) | Lifecycle events (first open, session start/end, active day) with app/OS version, language and a random install ID sent to the first-party endpoint, on by default, off in Settings; the server derives approximate country and keeps no IP or user agent in its usage tables | Keep the App Privacy label, Play Data safety form, privacy policy and in-app text matching; no pay data, no tracking. Verify the opt-out erases the queue and install ID. |
+| Future advertising/third-party analytics | Described as conditional; not established as shipped tracking | Require a new privacy and platform review before integration. |
 
 ## 6. Draft replacement wording
 

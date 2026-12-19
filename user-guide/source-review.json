@@ -177,7 +177,7 @@
         "backup-and-restore"
       ],
       "disposition": "reviewed",
-      "blob": "c814da79be0ed8e40427d2b08df97a173bde06db",
+      "blob": "110c55f595b509cb0cde500d3542467af6a7026d",
       "reason": "Targeted October 22 portable candidate review: Reviewed password-required portable export, unlock/preview/separate replacement, frozen-receipt/work-snapshot counts and local/commerce exclusions. Updated backup-and-restore to distinguish complete iPhone backup from unsupported-kind-refusing transfer. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
     },
     {
@@ -189,17 +189,17 @@
         "benefits"
       ],
       "disposition": "reviewed",
-      "blob": "658bfb54ffea14341e4a92f4d17e3fc5570af0cf",
-      "reason": "Targeted October 22 portable candidate review: Reviewed Current workspace rules, Future default and unresolved-future-default notices plus precise rate display. Updated linked privacy/backup/profile guidance; Pro, support and benefits entry steps unchanged. No runtime or release approval inferred. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "blob": "3c960f2ee5d417205b579b90cb17f4d0d8d6af83",
+      "reason": "Targeted October 22 portable candidate review: Reviewed Current workspace rules, Future default and unresolved-future-default notices plus precise rate display. Updated linked privacy/backup/profile guidance; Pro, support and benefits entry steps unchanged. No runtime or release approval inferred. December 11 merge review: the 1.2.0 String(localized:) wrapping from main is combined with this change; English wording, controls and user steps are unchanged. December 12 localization review (1.2.1 candidate): the portable-transfer display literals passed through String-typed parameters were wrapped in String(localized:) and translated; English wording, controls, data flows and user steps are unchanged; no guide change needed. December 19 telemetry review (ADR 0037): the guide privacy page now describes the anonymous usage statistics and the Settings switch Share anonymous usage statistics; the new Settings switch and privacy-text rewrite were checked against the guide. Guide updated in privacy-and-deletion; other mapped guides unchanged."
     },
     {
       "path": "apps/ios/App/Sources/AboutLinePayView.swift",
       "guides": [
         "support"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "d548f632392e65af11084586e0e6629497409b05",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "disposition": "reviewed",
+      "blob": "4c9049de05341d26bddbb6a49975ba06963b9a35",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed. December 19 telemetry review (ADR 0037): the guide privacy page now describes the anonymous usage statistics and the Settings switch Share anonymous usage statistics; the in-app privacy policy text was rewritten to name the statistics and how to turn them off. Guide updated in privacy-and-deletion; other mapped guides unchanged."
     },
     {
       "path": "apps/ios/App/Sources/AppLinks.swift",
@@ -470,9 +470,9 @@
         "privacy-and-deletion",
         "backup-and-restore"
       ],
-      "disposition": "reviewed-no-guide-change",
-      "blob": "360aa579cf096f14fcd51e09dadbb18e7dd55601",
-      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed."
+      "disposition": "reviewed",
+      "blob": "5d68bbf85cd14d6534e96cdcb088ed9715357b0b",
+      "reason": "December 11 localization review (1.2.0 candidate): display literals passed through String-typed parameters were wrapped in String(localized:) so they reach the String Catalog, and two sentence fragments became whole sentences. English wording, controls, data flows and user steps are unchanged; no guide change needed. December 19 telemetry review (ADR 0037): the guide privacy page now describes the anonymous usage statistics and the Settings switch Share anonymous usage statistics; the local ledger text now says it is never sent anywhere. Guide updated in privacy-and-deletion; other mapped guides unchanged."
     },
     {
       "path": "apps/ios/App/Sources/AppSession.swift",

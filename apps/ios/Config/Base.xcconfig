@@ -11,5 +11,11 @@ GCC_WARN_UNUSED_FUNCTION = YES
 DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
 COPY_PHASE_STRIP = NO
 
+// First-party usage telemetry (docs/adr/0037-first-party-usage-telemetry.md). The endpoint, key
+// and key id come from a gitignored file that `python3 scripts/telemetry_config.py write` creates
+// from the TELEMETRY_* environment variables. Without it the Info.plist keys are empty and the
+// build sends and stores nothing. Never commit that file.
+#include? "Telemetry.local.xcconfig"
+
 // iPhone only for v1.
 TARGETED_DEVICE_FAMILY = 1

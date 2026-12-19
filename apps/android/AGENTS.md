@@ -11,7 +11,7 @@ The owner explicitly authorized Android as part of all v2 stages on October 16, 
 - Compose BOM 2026.06.00; compile/target SDK 36; minimum SDK 26.
 - Keep SDK, AVD, user config and Gradle caches under the ignored repository `.build` directory by default.
 - The current KGP 2.4.0 Android plugin requires temporary AGP 9 legacy-DSL/built-in-Kotlin opt-outs. Do not remove or upgrade these independently; verify the Kotlin metadata boundary and all modules before migration.
-- Android pay data remains app-private; automatic Android backup and network permission stay disabled. Manual encrypted backup and the separate opt-in local activity export are user initiated.
+- Android pay data remains app-private; automatic Android backup stays disabled. `INTERNET` is held only for first-party anonymous usage statistics (ADR 0037) sent by the `:telemetry` module: five lifecycle events, no pay data, on by default with a Settings switch. Only `:app` may depend on `:telemetry`; `:domain` and `:backup` stay network-free (`scripts/tests/test_telemetry_boundary_android.py`). Manual encrypted backup and the separate opt-in local activity export are user initiated.
 
 The general default outside that authorization remains: Android is **deferred until product demand justifies the second native client**. Do not create Android app architecture, Gradle scaffolding, shared-runtime abstractions, or feature parity work unless the user/task explicitly asks to begin Android implementation.
 
@@ -25,7 +25,7 @@ When Android work is authorized:
 
 Current Android product work uses the `:app` Compose client, app-private versioned state, and the
 separate opt-in `LocalActivityStore`. Pay-data backup is explicit and password-protected; the
-diagnostics ledger is excluded. Android automatic cloud backup and `INTERNET` permission stay off.
+diagnostics ledger is excluded. Android automatic cloud backup stays off. `INTERNET` is the only added permission and exists for the usage statistics above; never add another network path or event name without a new ADR.
 Run `bash scripts/check-android.sh unit` for strict JVM/app/release/lint verification and
 `bash scripts/agent-verify.sh android-ui` only when the synthetic `LinePaycheck_E2E_API_36` AVD is online.
 

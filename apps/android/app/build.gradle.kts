@@ -15,6 +15,17 @@ if (hasUploadSigning) {
     }
 }
 
+// First-party anonymous usage statistics (ADR 0037). Values come from Gradle properties or the
+// TELEMETRY_* environment variables, are never printed and are never committed. Missing or invalid
+// values leave the fields empty, and the app then stores and sends nothing.
+fun telemetrySetting(property: String, variable: String, pattern: Regex): String {
+    val value = (providers.gradleProperty(property).orNull ?: providers.environmentVariable(variable).orNull).orEmpty().trim()
+    return if (pattern.matches(value)) value else ""
+}
+val telemetryEndpoint = telemetrySetting("linepay.telemetry.endpoint", "TELEMETRY_ENDPOINT", Regex("[A-Za-z0-9:/._-]{1,253}"))
+val telemetryKey = telemetrySetting("linepay.telemetry.key", "TELEMETRY_KEY", Regex("[A-Za-z0-9_=-]{1,64}"))
+val telemetryKid = telemetrySetting("linepay.telemetry.kid", "TELEMETRY_KID", Regex("[A-Za-z0-9_-]{1,32}"))
+
 android {
     namespace = "com.streamentry.linepay.android"
     compileSdk = 36
@@ -26,6 +37,9 @@ android {
         versionCode = 4
         versionName = "1.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "TELEMETRY_ENDPOINT", "\"$telemetryEndpoint\"")
+        buildConfigField("String", "TELEMETRY_KEY", "\"$telemetryKey\"")
+        buildConfigField("String", "TELEMETRY_KID", "\"$telemetryKid\"")
     }
 
     if (hasUploadSigning) {
@@ -40,7 +54,10 @@ android {
         buildTypes.getByName("release").signingConfig = signingConfigs.getByName("upload")
     }
 
+    // The environment follows the build type and is not configurable: only release builds report production.
+    buildTypes.getByName("debug").buildConfigField("String", "TELEMETRY_ENVIRONMENT", "\"development\"")
     buildTypes.getByName("release") {
+        buildConfigField("String", "TELEMETRY_ENVIRONMENT", "\"production\"")
         // Play asks for code optimization (shrinking + obfuscation). Gson field names in
         // saved data are protected by proguard-rules.pro.
         isMinifyEnabled = true
@@ -80,6 +97,8 @@ dependencyLocking { lockAllConfigurations() }
 dependencies {
     implementation(project(":domain"))
     implementation(project(":backup"))
+    // Anonymous usage statistics only. Pay logic (:domain, :backup) never depends on :telemetry.
+    implementation(project(":telemetry"))
     implementation("com.google.code.gson:gson:2.11.0")
     testImplementation("junit:junit:4.13.2")
 

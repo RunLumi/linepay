@@ -2,6 +2,8 @@
 
 [1.1.0 (3) submission](android-1.1.0-3-2026-12-12.md) · [Play release and signing recovery](../android-play.md)
 
+> Dated 2026-12-19: later builds add first-party anonymous usage statistics ([ADR 0037](../../adr/0037-first-party-usage-telemetry.md)), the Android `INTERNET` permission and a changed App Privacy / Data safety answer; this record states what was true then.
+
 Status: **sent for Google review; production, full rollout, United States only**. It replaces
 1.1.0 (3), which was still in review. Approval and storefront availability are not yet proven.
 

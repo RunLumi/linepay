@@ -6,9 +6,11 @@ LinePay 1.0 will ship with **no LinePay user account, no username/password flow,
 
 This is a product feature, not merely an implementation shortcut.
 
-> **No account is a feature. No backend is the default.**
+> **No account is a feature. No pay-data backend is the default.**
 >
-> LinePay stores worker pay data locally and performs calculation and document processing on-device. A server may only be introduced when a demonstrated user requirement cannot reasonably be solved locally or through platform services.
+> LinePay stores worker pay data locally and performs calculation and document processing on-device. A server that receives pay data may only be introduced when a demonstrated user requirement cannot reasonably be solved locally or through platform services.
+
+**Amended December 19, 2026 ([ADR 0037](../adr/0037-first-party-usage-telemetry.md)).** The apps also send anonymous usage statistics (app opens, session length, app/OS version, language, a random install ID) to one first-party endpoint, on by default, with a Settings switch to turn it off. It carries no pay data, no account and no third-party SDK. Everything below about pay data is unchanged.
 
 ## Why this decision fits LinePay
 
@@ -57,9 +59,12 @@ The absence of a backend also removes a large class of operational and security 
                        │
                 Files / Share
 
-               NO LINEPAY API
+               NO PAY-DATA API
                NO USER DATABASE
                NO PAYSTUB UPLOAD
+
+     (separate, pay-data-free: first-party usage
+      statistics endpoint, off with one Settings switch)
 ```
 
 ## First-run behavior
@@ -119,7 +124,7 @@ Historical results must retain the exact rule version and source facts needed to
 
 ## Device-local observations in v2
 
-The owner retained the no-account/no-collector boundary for all v2 stages. A separate versioned local activity file records only closed milestones, counts and UTC usage days. It supports opt-out, explicit activity-only clearing and previewed manual diagnostic export through Files. No arbitrary attributes or financial/document content enter the recording API. Internal hashed deduplication identities stay local and are excluded from export; usage patterns are still personal, not anonymous.
+The owner retained the no-account/no-collector boundary for the local activity ledger in all v2 stages; that ledger is still never sent anywhere. The first-party usage statistics of ADR 0037 are a separate path that does not read it. A separate versioned local activity file records only closed milestones, counts and UTC usage days. It supports opt-out, explicit activity-only clearing and previewed manual diagnostic export through Files. No arbitrary attributes or financial/document content enter the recording API. Internal hashed deduplication identities stay local and are excluded from export; usage patterns are still personal, not anonymous.
 
 The ledger is excluded from pay backups and is not backfilled by a restore. Diagnostic failures cannot roll back committed pay data. Neither first observed open nor verified commerce observations establish App Store installs, new subscribers or global cohort conversion. [ADR 0013](../adr/0013-local-activity-and-diagnostic-export.md) owns retention, failure and deletion details.
 
@@ -225,6 +230,7 @@ Only add cross-platform synchronization when real users demonstrate that it is v
 | Bundled verified rule packs | No |
 | Read-only rule-pack downloads | Possibly a tiny CDN, not a user backend |
 | Android app | No |
+| Anonymous usage statistics (ADR 0037) | A first-party endpoint, never pay data |
 
 ## What may justify a backend later
 
@@ -247,8 +253,9 @@ Good:
 - "Your pay data stays on this device."
 - "Paystub processing happens on your iPhone."
 - "LinePay does not upload your paycheck to a LinePay server."
+- "Sends anonymous usage statistics (app opens and how long you use the app) to our own server. Never your pay, hours, employer or documents. Turn it off in Settings."
 
-Avoid absolute claims such as "nothing ever leaves your phone" if Apple platform services, optional iCloud backup, diagnostics, or future user-triggered sharing make that statement technically false.
+Avoid absolute claims such as "nothing ever leaves your phone" or "no network": Apple platform services, optional iCloud backup, user-triggered sharing and the anonymous usage statistics of ADR 0037 make them false. Say that pay data stays on the device.
 
 ## Non-goals for 1.0
 
@@ -261,7 +268,7 @@ Do not build:
 - LinePay user IDs;
 - backend API;
 - Postgres/user database;
-- remote analytics SDK;
+- third-party analytics SDK (first-party lifecycle statistics are allowed by ADR 0037);
 - server-side paystub storage;
 - payroll provider account linking;
 - employer dashboards;
@@ -273,7 +280,7 @@ Before introducing any remote service, answer all of these:
 
 1. What demonstrated user problem cannot reasonably be solved on-device or through platform services?
 2. Does the server need worker identity, or can it be anonymous/read-only content delivery?
-3. Does any wage, employer, work-history, paystub, or agreement-selection data leave the device?
+3. Does any wage, employer, work-history, paystub, or agreement-selection data leave the device? (Lifecycle statistics under ADR 0037 never include any of these.)
 4. What security, privacy, deletion, migration, availability, and operating burden is introduced?
 5. Is the resulting user value clearly greater than that burden?
 6. Is there a simpler local-first alternative?

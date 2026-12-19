@@ -57,13 +57,13 @@ Review navigational provider queries separately. Proposed exact negatives for cl
 
 Keep paid and organic evidence separate. Before scaling, collect dated US keyword-popularity suggestions, organic result positions and competing screenshots. Vendor difficulty scores are models. Product Page Optimization creative results do not prove an indexed name/title winner.
 
-Do not open more networks to compensate for a failed first-audit journey. Meta, Google and TikTok have no media allocation in this plan. A remote attribution/MMP or ad-network SDK would add a data flow excluded by the current local-only decision; channel testing does not justify silently adding one.
+Do not open more networks to compensate for a failed first-audit journey. Meta, Google and TikTok have no media allocation in this plan. A remote attribution/MMP or ad-network SDK would add a data flow excluded by the current decisions; channel testing does not justify silently adding one.
 
-## Measurement with local-only data
+## Measurement with local and first-party data
 
-The owner chose device-local activity and **manual diagnostic export**. Preserve that decision:
+The owner chose device-local activity with **manual diagnostic export**, and on December 19, 2026 added first-party anonymous usage statistics ([ADR 0037](../adr/0037-first-party-usage-telemetry.md)): app opens, session length and active days from our own endpoint, on by default, off in Settings. Preserve both decisions:
 
-- No remote product events, cross-app tracking, automatic attribution SDK or central account/pay-data backend.
+- The only remote product events are those ADR 0037 lifecycle statistics (directional active-user counts, not store installs or conversion). No other remote events, cross-app tracking, automatic attribution SDK or central account/pay-data backend.
 - Use Apple Ads and App Store Connect aggregate acquisition, proceeds and subscription reports for the information Apple actually supplies.
 - Opt-in local counters/manual exports can describe behavior on one device. Request no wage values, employer/union identity, OCR text, original documents or full backups for growth research.
 - Voluntarily shared diagnostics or interviews are a selected sample, not all installs. Record consent, sampling method and the denominator; do not join them to an advertising identity or infer a population conversion rate.

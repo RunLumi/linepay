@@ -34,7 +34,7 @@ struct LocalDiagnosticsView: View {
                 Text(
                     String(
                         localized:
-                            "These local usage counts help explain which steps were reached. No wages, payroll dates, employer or union names, documents or free-text attributes are recorded. Nothing is sent to a collector."
+                            "These local usage counts help explain which steps were reached. No wages, payroll dates, employer or union names, documents or free-text attributes are recorded. Nothing in this ledger is sent to a server."
                     )
                 ).fixedSize(horizontal: false, vertical: true)
                 Toggle(

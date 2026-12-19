@@ -146,6 +146,7 @@ struct SettingsView: View {
                         ).foregroundStyle(LinePayColor.review)
                     }
                 }
+                UsageStatisticsSection()
                 Section(header: settingsSectionHeader("About")) {
                     settingsNavigationRow(
                         "About Paycheck Audit", identifier: "settings.about", destination: .about)
@@ -391,7 +392,7 @@ struct PrivacyDataView: View {
                 Text(
                     String(
                         localized:
-                            "No LinePaycheck account, employer connection, analytics SDK or central pay-data backend. OCR and calculations run on this device."
+                            "No LinePaycheck account, employer connection, advertising or third-party analytics SDK, or central pay-data backend. OCR and calculations run on this device."
                     )
                 )
                 Text(
@@ -403,7 +404,13 @@ struct PrivacyDataView: View {
                 Text(
                     String(
                         localized:
-                            "Optional device-local activity stores closed milestone counts and usage days. Review, disable, clear or manually export it from Settings → Device-local activity; nothing is sent to a collector."
+                            "Optional device-local activity stores closed milestone counts and usage days. Review, disable, clear or manually export it from Settings → Device-local activity; this ledger is never sent anywhere."
+                    )
+                )
+                Text(
+                    String(
+                        localized:
+                            "Unless you turn it off in Settings → Share anonymous usage statistics, the app sends app opens and how long you use the app to our own server, with a random install ID. This is not linked to you, not used for tracking, and never includes your pay, hours, employer or documents."
                     )
                 )
                 Text(

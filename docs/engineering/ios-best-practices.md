@@ -221,7 +221,7 @@ LinePay's strongest security property is data minimization.
 
 - No LinePay user account in 1.0.
 - No central wage/paystub database.
-- No ads or remote analytics SDK by default.
+- No ads or third-party analytics/tracking SDK. The only remote usage data is first-party anonymous lifecycle statistics ([ADR 0037](../adr/0037-first-party-usage-telemetry.md)), kept in `LinePayTelemetry`, never importable from pay logic.
 - OCR and reconciliation stay on-device by default.
 - Never log wage amounts, paystub OCR text, employer identifiers, document contents, or notes.
 - Any dynamic user-derived unified-log value must be private/redacted.
@@ -245,7 +245,7 @@ Use `os.Logger`, not `print`, for durable diagnostics.
 - Keep a tiny category set such as `app`, `calculation`, `persistence`, `ocr`, and `storekit`.
 - Log state transitions and failures, not sensitive payloads.
 - Treat user-derived interpolation as private.
-- Do not add a remote crash/analytics SDK until its value clearly exceeds the privacy/dependency cost.
+- Do not add a third-party crash/analytics SDK until its value clearly exceeds the privacy/dependency cost and an ADR allows it.
 - Add signposts only for measured performance questions.
 
 Source: https://developer.apple.com/documentation/os/logging/
@@ -380,7 +380,7 @@ For every meaningful iOS change, ask:
 - Does mutable state have an explicit isolation owner?
 - Did UI code absorb business logic?
 - Is new persistent data versioned and migratable?
-- Is new user data logged, uploaded, or exposed to an SDK?
+- Is new user data logged, uploaded, or exposed to an SDK? Does any telemetry event or property go beyond ADR 0037's list?
 - What regression test proves the important behavior?
 - Does the primary flow work with large Dynamic Type and VoiceOver?
 - Does the feature still work without a LinePay backend unless an explicit product need says otherwise?
@@ -400,4 +400,4 @@ This audit applies the highest-leverage practices immediately:
 - makes this document mandatory through `apps/ios/AGENTS.md`;
 - retains the existing pure domain package and simple Observation architecture instead of introducing framework ceremony.
 
-Not implemented prematurely: SwiftData models/migrations, OCR architecture, remote analytics, a backend, or broad UI automation. StoreKit exists as a disabled scaffold; its next engineering step is test infrastructure, not enabling commerce.
+Not implemented prematurely: SwiftData models/migrations, OCR architecture, third-party analytics, a pay-data backend, or broad UI automation. StoreKit exists as a disabled scaffold; its next engineering step is test infrastructure, not enabling commerce.

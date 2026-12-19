@@ -53,7 +53,7 @@ Verify:
 - required-reason APIs are declared when used;
 - permissions describe the actual user-facing need;
 - no real wage/paystub data is present in logs, fixtures, screenshots, or crash metadata;
-- no analytics/tracking/backend data flow was added without deliberate architecture review.
+- no analytics/tracking/backend data flow exists beyond the first-party anonymous usage statistics of [ADR 0037](../../../docs/adr/0037-first-party-usage-telemetry.md): the manifest declares Usage Data and Device ID (not linked, no tracking), the App Privacy label and Play Data safety match, the build has `TELEMETRY_*` configured (`python3 scripts/telemetry_config.py verify <app>`), and the Settings switch and privacy text match what is sent.
 
 ## 5. Persistence safety
 

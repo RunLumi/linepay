@@ -123,8 +123,9 @@ fun SettingsScreen(
         BenefitHistoryRows(state.benefitReviews, onOpenBenefitReceipt)
 
         SectionHeading("Privacy")
-        Text("Pay, work, saved checks and rules stay in this app's private local files. There is no LinePaycheck account, pay-data server or analytics collector.")
+        Text("Pay, work, saved checks and rules stay in this app's private local files. There is no LinePaycheck account, pay-data server, advertising or third-party analytics SDK.")
         Text("Android automatic app backup is disabled. Pay data leaves this app only when you explicitly export a password-protected backup or share a report.")
+        Text("The only other thing the app sends is anonymous usage statistics (app opens and how long you use the app) to our own server, with a random install ID. They are not linked to you, not used for tracking and never include your pay, hours, employer or documents. Turn them off in Usage statistics below.")
         TextButton(
             onClick = {
                 runCatching {
@@ -133,6 +134,8 @@ fun SettingsScreen(
             },
             modifier = Modifier.testTag("settings.privacy-policy"),
         ) { Text("Read privacy policy") }
+
+        UsageStatisticsSection()
 
         SectionHeading("Device-local activity")
         androidx.compose.foundation.layout.Row(
@@ -148,7 +151,7 @@ fun SettingsScreen(
                 modifier = Modifier.testTag("settings.activity-recording"),
             )
         }
-        Text("Counts are stored separately from payroll data and are excluded from backups. No amounts, period dates, names, notes or documents are recorded.")
+        Text("Counts are stored separately from payroll data and are excluded from backups. No amounts, period dates, names, notes or documents are recorded. This ledger is never sent anywhere; you can export it yourself.")
         activity.counts.toSortedMap().forEach { (event, count) -> Text("$event · $count") }
         activityError?.let { InlineMessage(it, isError = true) }
         OutlinedButton(

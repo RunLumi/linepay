@@ -55,7 +55,7 @@ It means the critical 20% of interactions are exceptionally good:
 7. a discrepancy can be understood in under five seconds, then audited deeply if needed;
 8. historical results never mysteriously change;
 9. errors are recoverable without losing evidence;
-10. the app works without signal, signup, ads, tracking, or employer surveillance.
+10. the app works without signal, signup, ads, cross-app tracking, or employer surveillance (since 2026-12-19, [ADR 0037](../adr/0037-first-party-usage-telemetry.md) also allows anonymous first-party usage statistics that never block the app).
 
 ### Quality hierarchy
 

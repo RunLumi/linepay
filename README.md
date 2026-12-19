@@ -2,7 +2,7 @@
 
 **Private, agreement-aware paycheck auditing for linemen.**
 
-LinePaycheck records work facts, applies explicit pay rules, calculates expected pay, and helps reconcile a paystub without sending wage or paystub data to a LinePaycheck backend.
+LinePaycheck records work facts, applies explicit pay rules, calculates expected pay, and helps reconcile a paystub without sending wage or paystub data to a LinePaycheck backend. The native apps send only anonymous usage statistics (app opens and session length, never pay data) to our own server, on by default and off with one Settings switch; see [ADR 0037](docs/adr/0037-first-party-usage-telemetry.md).
 
 > Internal repository, module, scheme, and bundle identifiers intentionally remain `LinePay` / `com.streamentry.linepay` to preserve technical stability. The shipping product name is **LinePaycheck**.
 

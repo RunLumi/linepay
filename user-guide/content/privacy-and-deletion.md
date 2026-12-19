@@ -3,18 +3,26 @@ title: Control your data and original documents
 linkTitle: Privacy and deletion
 weight: 150
 group: Keep control
-description: Know what stays local, what can leave through your choices, and what deletion does not remove.
-keywords: [privacy, local, offline, deletion, originals, cleanup, security]
+description: Know what stays local, what is sent as anonymous usage statistics and how to turn it off, what can leave through your choices, and what deletion does not remove.
+keywords: [privacy, local, offline, deletion, originals, cleanup, security, usage statistics, analytics]
 ---
 ## Local by default, not disconnected from all services
 
-The app does not require a LinePaycheck account or employer connection. Work, pay rules, paystub processing, and calculations are local by default; the core app does not use a central LinePaycheck pay-data backend or analytics SDK.
+The app does not require a LinePaycheck account or employer connection. Work, pay rules, paystub processing, and calculations are local by default; the app does not use a central LinePaycheck pay-data backend, an advertising SDK or a third-party analytics or tracking SDK. Your pay, hours, employer, agreements and paystubs stay on your device.
 
-App Store purchases use Apple’s services. A Files provider can use the network to retrieve or store a selected document. You choose report exports and manual iCloud Drive backups, and iOS may also back up app data according to device settings.
+The app does send anonymous usage statistics to our own server unless you turn them off; see the next section. App Store purchases use Apple’s services. A Files provider can use the network to retrieve or store a selected document. You choose report exports and manual iCloud Drive backups, and iOS may also back up app data according to device settings.
 
 The v2 development build offers optional password protection for complete backup copies. Unprotected copies remain readable without a password. The app cannot recover or store your backup password; keep it separately and check the selected file before relying on it. Manual reports and diagnostic exports have their own sharing scope and are not automatically protected by a backup password.
 
 “Local by default” does not mean exported copies cannot leave the phone, that all services work offline, or that a lost phone’s records can be recovered without a backup. Keep your device and storage accounts appropriately protected.
+
+## Anonymous usage statistics
+
+Unless you turn it off, LinePaycheck sends anonymous usage statistics to our own server: that the app was opened, how long you use it, the app and iOS version, your language and a random install ID created on your phone. The server also derives an approximate country from the network request and does not keep your IP address with these statistics. They are not linked to you or your pay, are not used for tracking, and are not shared with advertisers or other companies.
+
+They never include your pay, hours, rates, employer, agreement, paystub, documents or file names. This is separate from **Device-local activity** below, which stays on your phone.
+
+To turn it off, open **Settings → Share anonymous usage statistics** and switch it off. LinePaycheck stops sending, erases anything not yet sent and discards the random install ID. Turning it back on starts a new random ID. Statistics already received are pseudonymous and cannot be tied to a person; they are kept for a limited time.
 
 ## Work descriptions
 
@@ -22,7 +30,7 @@ The v2 development build offers optional password protection for complete backup
 
 ## Device-local activity in the v2 development build
 
-Open **Settings → Device-local activity** to inspect or disable local milestone counts. This ledger records closed event labels, counts and UTC usage days; it does not record pay amounts, payroll dates, names, document text or arbitrary attributes. Nothing is sent to a collector. Existing subscriptions and renewals are observations, not new-customer conversion evidence.
+Open **Settings → Device-local activity** to inspect or disable local milestone counts. This ledger records closed event labels, counts and UTC usage days; it does not record pay amounts, payroll dates, names, document text or arbitrary attributes. This ledger is never sent anywhere. Existing subscriptions and renewals are observations, not new-customer conversion evidence.
 
 **Preview local diagnostic file** shows the exact JSON before you choose a Files destination. Usage days and counts can still be personal; the file is not anonymous. Share it only deliberately. **Clear only local activity** removes these observations while keeping the recording preference and your pay records. Exported copies remain in their selected locations.
 

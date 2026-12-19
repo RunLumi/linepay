@@ -280,7 +280,7 @@ struct BackupRestoreView: View {
                     Text(
                         String(
                             localized:
-                                "Data leaves this device only when you choose a destination. LinePaycheck does not upload it to its own server. Deleting local data does not delete copies saved in iCloud Drive or Files."
+                                "Your backup leaves this device only when you choose a destination. LinePaycheck does not upload it to its own server. Deleting local data does not delete copies saved in iCloud Drive or Files."
                         )
                     )
                     Text(
