@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IOS_DIR="$ROOT/apps/ios"
 DOMAIN_DIR="$IOS_DIR/Packages/LinePayDomain"
+TELEMETRY_DIR="$IOS_DIR/Packages/LinePayTelemetry"
 MODE="${1:-quick}"
 
 run_quick() {
@@ -20,6 +21,12 @@ run_quick() {
     echo "==> Test LinePayDomain"
     (
         cd "$DOMAIN_DIR"
+        swift test --parallel
+    )
+
+    echo "==> Test LinePayTelemetry"
+    (
+        cd "$TELEMETRY_DIR"
         swift test --parallel
     )
 }
@@ -46,7 +53,7 @@ case "$MODE" in
         cat >&2 <<'EOF'
 usage: bash scripts/agent-verify.sh [quick|ios|ui|android|android-ui]
 
-  quick  strict Swift formatting + pure LinePayDomain tests
+  quick  strict Swift formatting + pure LinePayDomain and LinePayTelemetry tests
   ios    full native iOS quality gate
   ui     native gate + local Maestro smoke suite
   android     strict Android domain/app build, unit tests, and lint
