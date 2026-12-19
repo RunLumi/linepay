@@ -46,7 +46,7 @@ Treat these as explicit semantics, not incidental implementation details.
 - StoreKit;
 - Vision/OCR;
 - network;
-- analytics;
+- analytics or telemetry (including the `LinePayTelemetry` module);
 - current device locale/timezone;
 - implicit current clock.
 

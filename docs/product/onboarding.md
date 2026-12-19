@@ -219,7 +219,7 @@ October 16 v2 implementation: the owner chose local-only observation and manual 
 
 At launch, use App Store Connect offer/subscription reports and privacy-safe local observation. Apple exposes completed-offer conversion and subscription lifecycle reporting [R10, R11]. A calendar-period ratio of trial starts divided by downloads is a directional proxy, not a linked install-cohort conversion rate.
 
-No new remote analytics, tracking SDK, or wage-data backend is authorized by this specification. Local counters do not provide a production funnel dashboard. If aggregate Apple reports cannot answer an experiment, document the blind spot; a minimal remote-event proposal requires an explicit privacy/data-flow decision before shipping.
+No third-party analytics, tracking SDK, or wage-data backend is authorized by this specification. Since December 19, 2026 ([ADR 0037](../adr/0037-first-party-usage-telemetry.md)) the apps send first-party anonymous lifecycle statistics (first open, session start and end, active day) on by default with a Settings switch; they give directional active-user counts only and carry no purchase, onboarding-stage or pay data. Local counters and those statistics do not provide a production funnel dashboard. If aggregate Apple reports cannot answer an experiment, document the blind spot; any further remote event (for example offer or purchase stages) requires amending ADR 0037 before shipping.
 
 | Metric | Definition and window |
 |---|---|

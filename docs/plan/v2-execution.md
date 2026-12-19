@@ -1,5 +1,7 @@
 # V2 implementation and release checkpoint
 
+> Dated 2026-12-19: this is a historical ledger. Statements here that no network data flow, analytics or network permission exists were true for the builds described; later builds add first-party anonymous usage statistics and the Android `INTERNET` permission ([ADR 0037](../adr/0037-first-party-usage-telemetry.md)).
+
 Android release follow-up, October 19: the owner requested creation/publication through Browser
 and signing recovery under `backups/`. A signed 1.0 (1) candidate, JVM/build/lint gates and
 API 36 instrumentation/Maestro passed. After explicit compliance approval, Play internal testing

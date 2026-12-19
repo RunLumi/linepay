@@ -544,7 +544,7 @@ Supporting copy, when true for the build:
 
 > Your work and paycheck details are processed on your device.
 
-Do not promise “nothing ever leaves your phone” without considering user-initiated sharing, device backups, platform services, and the actual implementation. No LinePaycheck backend is not the same as no network activity: subscription purchases use Apple services.
+Do not promise “nothing ever leaves your phone” without considering user-initiated sharing, device backups, platform services, and the actual implementation. No LinePaycheck pay-data backend is not the same as no network activity: subscription purchases use Apple services, and the apps send anonymous usage statistics (app opens and session length, never pay data) to our own server unless the worker turns them off in Settings ([ADR 0037](docs/adr/0037-first-party-usage-telemetry.md)). The trust copy above stays true because it is about paycheck data; never write “no network”, “no data collected” or “no tracking of any kind”. Where the privacy text appears, say what is sent and where to turn it off.
 
 Explain backup behavior accurately. `Restore Purchases` restores purchase access; it is not a promise to restore local work history. If the product does not yet provide data recovery, do not show backup-success language or imply support can retrieve a lost paycheck.
 
@@ -706,7 +706,7 @@ Apply that test to signature product screens, not as an excuse to reinvent Setti
 - Save failure, cancellation, interruption, and empty data are recoverable.
 - The current build actually supports every prominent promised action.
 - Existing work and the first free audit result are not hidden behind coercive presentation.
-- There is no new account requirement, pay-data upload, or unrelated design dependency.
+- There is no new account requirement, pay-data upload, or unrelated design dependency, and the usage-statistics switch and privacy text still match what the build sends.
 
 A nice screenshot cannot compensate for a failure in these checks.
 
@@ -730,7 +730,7 @@ Ask them to:
 
 Initial internal targets: at least 4 of the first 5 participants correctly identify the main result within about 5 seconds; all can find the Free path; no participant mistakes the example for a legal finding or believes purchase restoration backs up wage records. These are design targets, not achieved results or industry benchmarks. Treat any serious misunderstanding as a design defect to fix.
 
-Track task success, misunderstanding, input errors, and recovery before asking “Does it look premium?” Do not introduce tracking SDKs solely for this test.
+Track task success, misunderstanding, input errors, and recovery before asking “Does it look premium?” Do not introduce third-party tracking SDKs for this test.
 
 ## 30. Implementation order and scope control
 
