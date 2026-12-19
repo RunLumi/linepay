@@ -34,6 +34,8 @@ local.properties
 .env
 .env.*
 !.env.example
+# Telemetry endpoint/key written by scripts/telemetry_config.py (docs/adr/0037)
+apps/ios/Config/Telemetry.local.xcconfig
 *.p12
 *.mobileprovision
 *.jks

@@ -25,6 +25,8 @@ packages:
     revision: f110d97d84f7a3a2fe89b897d63c814c538f695e
   LinePayDomain:
     path: Packages/LinePayDomain
+  LinePayTelemetry:
+    path: Packages/LinePayTelemetry
 
 fileGroups:
   - README.md
@@ -103,6 +105,7 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
     dependencies:
       - package: LinePayDomain
+      - package: LinePayTelemetry
 
   LinePayAppTests:
     type: bundle.unit-test
@@ -130,6 +133,7 @@ targets:
     dependencies:
       - target: LinePay
       - package: LinePayDomain
+      - package: LinePayTelemetry
       - package: ViewInspector
 
   LinePayUITests:

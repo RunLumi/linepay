@@ -3,3 +3,6 @@
 SWIFT_OPTIMIZATION_LEVEL = -Onone
 ONLY_ACTIVE_ARCH = YES
 ENABLE_TESTABILITY = YES
+
+// Fixed by build configuration so a Debug build can never report as production.
+LINEPAY_TELEMETRY_ENVIRONMENT = development
