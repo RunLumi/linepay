@@ -20,6 +20,13 @@ Supply `LINEPAY_ANDROID_KEYSTORE`, `LINEPAY_ANDROID_STORE_PASSWORD`,
 Partial configuration refuses. Ordinary CI can still build unsigned release artifacts without
 the four variables; those artifacts are not Play upload candidates.
 
+Release builds are local, through `scripts/build-android-release.sh`, never GitHub Actions. They also
+need `TELEMETRY_ENDPOINT` (base URL, `https://telemetry.runlumi.app`), `TELEMETRY_KEY` (32-byte ingestion key
+as base64url, 43 characters) and `TELEMETRY_KID` (1 to 32 of `A-Za-z0-9_-`, for example `v1`) from the
+owner's private key backup. The script refuses, without printing the values, when one is missing or
+malformed, unless `LINEPAY_ALLOW_UNCONFIGURED_TELEMETRY=1` deliberately builds a telemetry-free binary.
+Never commit these values or paste them into logs.
+
 The owner requested a recovery bundle under repository-local `backups/`. That directory is
 Git-ignored, mode 0700, with mode 0600 files. The dated bundle contains the upload keystore,
 public certificate, `signing.env`, `signing.json`, recovery instructions and `SHA256SUMS`.
@@ -58,7 +65,22 @@ than using another interface to bypass it.
 
 Before production submission, complete the actual app-content, privacy, audience, ads,
 content-rating, financial-feature, app-access and store-listing requirements. The app has no
-account or network permission, but the publisher must review the actual Play disclosures.
+account, but it holds the `INTERNET` permission for first-party anonymous usage statistics
+([ADR 0037](../adr/0037-first-party-usage-telemetry.md)), so the publisher must review the actual Play
+disclosures. Draft Data safety answers:
+
+- Data collected: **App activity: App interactions** (app opens and session length) and **Device or other
+  IDs** (a random install ID that is not a hardware or advertising ID). Nothing else, and no financial info,
+  location, contacts, files or documents.
+- Collected, **not shared** with third parties. Processed by our own server, purpose **Analytics**.
+- Encrypted in transit (HTTPS plus an application-layer AES-256-GCM envelope).
+- Not required: users can turn it off in Settings, "Share anonymous usage statistics". It is on by default.
+- Deletion: turning it off erases the unsent queue and the install ID on the device, so the install cannot be
+  linked to earlier events. Server events are kept about 90 days and daily activity rows about 120 days; the
+  random install ID is not tied to a person, so Play's deletion-request question is answered with that
+  retention and the opt-out. Recheck these numbers against the live service before each submission.
+- Pay, hours, employer, agreement, paystub and file content never leave the device except through an export
+  the user starts.
 Use real synthetic Android screenshots and the existing brand asset. Never reuse iOS screenshots
 to imply Android features. Keep US payroll scope explicit and do not claim legal certification.
 
@@ -153,6 +175,7 @@ Full description draft:
 > A possible difference is a prompt to review the facts, not proof of underpayment.
 
 The privacy policy was updated with owner approval and its Android section was verified live
-on October 19, 2026. Platform-specific backup, local diagnostics and no-network/no-account
-behavior are described separately from the existing iPhone app. Future releases must recheck
+on October 19, 2026. Platform-specific backup, local diagnostics and no-account behavior are described
+separately from the existing iPhone app. That policy text predates the anonymous usage statistics; it must
+be updated and approved by the owner before a build with telemetry ships. Future releases must recheck
 the actual policy against their binaries and disclosures.

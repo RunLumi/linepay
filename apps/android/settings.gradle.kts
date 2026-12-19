@@ -6,4 +6,5 @@ dependencyResolutionManagement {
 rootProject.name = "LinePaycheckAndroid"
 include(":domain")
 include(":backup")
+include(":telemetry")
 include(":app")
