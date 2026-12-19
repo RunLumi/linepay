@@ -77,7 +77,7 @@ These outrank implementation convenience.
 4. **Time is explicit.** Preserve instants plus the payroll-relevant timezone/context. Never reinterpret old work using the device's current timezone.
 5. **OCR is evidence, not truth.** Materially uncertain fields require confirmation and provenance.
 6. **The rule engine stays pure and deterministic.** No SwiftUI, SwiftData, StoreKit, Vision, network, analytics, clock, locale, or device dependency inside pay calculation logic.
-7. **Privacy by architecture.** Wage, shift, agreement, and paystub data stay device-local by default. No LinePaycheck account, pay-data backend, ad SDK, or third-party analytics/tracking SDK. Only first-party anonymous usage telemetry per [ADR 0037](docs/adr/0037-first-party-usage-telemetry.md): default-on with a Settings switch, allowlisted lifecycle events, never pay data; privacy text must match.
+7. **Privacy by architecture.** Wage, shift, agreement, and paystub data stay device-local by default. No account, pay-data backend, ad SDK, or third-party analytics/tracking SDK. Only first-party anonymous usage telemetry ([ADR 0037](docs/adr/0037-first-party-usage-telemetry.md), [setup](docs/engineering/telemetry-setup.md)): default-on with a Settings switch, allowlisted events, never pay data; privacy text must match.
 8. **Explain discrepancies.** Results must trace to work facts, applied rules, calculation steps, and source/reference metadata.
 9. **Estimate, do not adjudicate.** Use language such as expected, estimated, or possible discrepancy unless a fact is directly confirmed.
 10. **Native clients first.** iOS and Android may share contracts, fixtures, and behavior specs before they share runtime implementation.
@@ -125,7 +125,7 @@ Prefer **XcodeBuildMCP** (defaults in `.xcodebuildmcp/config.yaml`) for interact
 
 Use **Maestro** as the checked-in E2E regression layer. Accessibility identifiers are stable automation API; visible copy is not.
 
-MCP tools are optional; CI and correctness must stay reproducible with checked-in scripts and standard command-line tools.
+MCP tools are optional; CI and correctness must stay reproducible with checked-in scripts and standard CLI tools.
 
 ### Local simulator reuse and host safety
 
